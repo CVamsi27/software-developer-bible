@@ -3,9 +3,9 @@
   "scope": "Current non-ignored Markdown, excluding generated/vendor trees",
   "method": "Structure is machine-inspected; semantic review requires explicit exact-hash evidence.",
   "totals": {
-    "reviewed": 992
+    "reviewed": 993
   },
-  "files": 992,
+  "files": 993,
   "orphanedReviewPaths": [],
   "entries": [
     {
@@ -31071,7 +31071,7 @@
     },
     {
       "path": "INDEX.md",
-      "sha256": "bb44efa2e5eb5b02d269db936e0baa61c6a9cedd7a58dfaeaf1d03bc435ce790",
+      "sha256": "4349241ab568f5ec12a2928d3d98b419880a972c8e8307bf51b026bd4c7d6bea",
       "genre": "learning-index",
       "status": "reviewed",
       "structure": {
@@ -31089,18 +31089,18 @@
       },
       "review": {
         "path": "INDEX.md",
-        "sha256": "bb44efa2e5eb5b02d269db936e0baa61c6a9cedd7a58dfaeaf1d03bc435ce790",
+        "sha256": "4349241ab568f5ec12a2928d3d98b419880a972c8e8307bf51b026bd4c7d6bea",
         "status": "reviewed",
         "reviewer": "root",
-        "reviewDate": "2026-11-24",
+        "reviewDate": "2026-12-07",
         "fullContentRead": true,
-        "notes": "Phase 24B: final TypeScript AST and Node.js/Architecture prose polish count/read-time sync (2026-11-24): Full read of 207 lines. Updated generated counts/read-time navigation after Phase 24B: final TypeScript AST and Node.js/Architecture prose polish.",
+        "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 207 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md.",
         "findings": []
       }
     },
     {
       "path": "README.md",
-      "sha256": "b0292130eb6914c6bdb030f178fef072e84fc33256167a4f18b53678ebf35339",
+      "sha256": "9e3fa93eb75a872b342ea6d538a1817fccd926583716160639bb28ef9312d46a",
       "genre": "operational-or-project",
       "status": "reviewed",
       "structure": {
@@ -31119,12 +31119,12 @@
       },
       "review": {
         "path": "README.md",
-        "sha256": "b0292130eb6914c6bdb030f178fef072e84fc33256167a4f18b53678ebf35339",
+        "sha256": "9e3fa93eb75a872b342ea6d538a1817fccd926583716160639bb28ef9312d46a",
         "status": "reviewed",
         "reviewer": "root",
-        "reviewDate": "2026-11-25",
+        "reviewDate": "2026-12-07",
         "fullContentRead": true,
-        "notes": "Re-read after count restamp; Full read of 112 lines. Project landing page, no version-sensitive claims, orientation only.",
+        "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 113 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md.",
         "findings": []
       }
     },
@@ -31168,7 +31168,7 @@
     },
     {
       "path": "contributing.md",
-      "sha256": "aef0e9f0f9e5e7f144a0c54ebc14b52c4b79c6d36f4e504b058ae540da62340b",
+      "sha256": "2159d4941201f002a4240e897626989df798cc17255ffc2289eadf6f9bd6313b",
       "genre": "operational-or-project",
       "status": "reviewed",
       "structure": {
@@ -31196,12 +31196,12 @@
       },
       "review": {
         "path": "contributing.md",
-        "sha256": "aef0e9f0f9e5e7f144a0c54ebc14b52c4b79c6d36f4e504b058ae540da62340b",
+        "sha256": "2159d4941201f002a4240e897626989df798cc17255ffc2289eadf6f9bd6313b",
         "status": "reviewed",
         "reviewer": "root",
-        "reviewDate": "2026-11-24",
+        "reviewDate": "2026-12-07",
         "fullContentRead": true,
-        "notes": "Phase 24A: lanes, projects, active docs, and root guides C1-C8 refinement (2026-11-24): Full read of 948 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and completeness.",
+        "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 948 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md.",
         "findings": []
       }
     },
@@ -31669,6 +31669,35 @@
         "reviewDate": "2026-11-24",
         "fullContentRead": true,
         "notes": "Wave 11C C1-C8 refinement (2026-11-24): Full read of 82 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and completeness.",
+        "findings": []
+      }
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "sha256": "f8b0aaf0fdf81394b3319bf91b9878af0b7fe5b7eced8f6b489d4db7898a4368",
+      "genre": "operational-or-project",
+      "status": "reviewed",
+      "structure": {
+        "headings": [
+          "Relationship to the Verification Harness",
+          "Phase 1 — Security, Dependency Hygiene & Publish Confidence",
+          "Phase 2 — Corpus Freshness, Link Integrity & Executable Examples",
+          "Phase 3 — Reader UX, Study Persistence & Downstream API Sync",
+          "Phase 4 — Curriculum Depth, Interview Drills & Continuous Review Coverage"
+        ],
+        "code_fences": 0,
+        "revision_questions": 0,
+        "has_summary": false,
+        "has_first_principles": false
+      },
+      "review": {
+        "path": "docs/ROADMAP.md",
+        "sha256": "f8b0aaf0fdf81394b3319bf91b9878af0b7fe5b7eced8f6b489d4db7898a4368",
+        "status": "reviewed",
+        "reviewer": "root",
+        "reviewDate": "2026-12-07",
+        "fullContentRead": true,
+        "notes": "Platform & engineering roadmap authored (2026-12-07): Full read of 78 lines. Covers security hygiene, corpus freshness, reader UX/API contracts, and browser/ledger quality checks.",
         "findings": []
       }
     },
@@ -32887,7 +32916,7 @@
     },
     {
       "path": "docs/verification-gates.md",
-      "sha256": "6914bdefb2dcb8252c3b6938a3cd50687350122b2f8880b285889e8a74cc549b",
+      "sha256": "46869dc2d383d5154e693b9fe640eb4d489a82907713ea8a6b610935fde779a5",
       "genre": "operational-or-project",
       "status": "reviewed",
       "structure": {
@@ -32902,18 +32931,18 @@
       },
       "review": {
         "path": "docs/verification-gates.md",
-        "sha256": "6914bdefb2dcb8252c3b6938a3cd50687350122b2f8880b285889e8a74cc549b",
+        "sha256": "46869dc2d383d5154e693b9fe640eb4d489a82907713ea8a6b610935fde779a5",
         "status": "reviewed",
         "reviewer": "root",
-        "reviewDate": "2026-11-24",
+        "reviewDate": "2026-12-07",
         "fullContentRead": true,
-        "notes": "Phase 10A D1-D7 rework: 20.2-nestjs/01-core-architecture count/read-time sync (2026-11-24): Full read of 137 lines. Updated generated counts/read-time navigation after Phase 10A D1-D7 rework: 20.2-nestjs/01-core-architecture.",
+        "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 137 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md.",
         "findings": []
       }
     },
     {
       "path": "lanes/INDEX.md",
-      "sha256": "c644b6e72d032c28309afec9141ec84c7489f4a6819c209b90073e97d8d489a5",
+      "sha256": "dc8e8c4ebfed6d9e8def25e5590e5d03c2599dcce038acf58f245cc7eda4c7ec",
       "genre": "learning-index",
       "status": "reviewed",
       "structure": {
@@ -32930,12 +32959,12 @@
       },
       "review": {
         "path": "lanes/INDEX.md",
-        "sha256": "c644b6e72d032c28309afec9141ec84c7489f4a6819c209b90073e97d8d489a5",
+        "sha256": "dc8e8c4ebfed6d9e8def25e5590e5d03c2599dcce038acf58f245cc7eda4c7ec",
         "status": "reviewed",
         "reviewer": "root",
-        "reviewDate": "2026-11-25",
+        "reviewDate": "2026-12-07",
         "fullContentRead": true,
-        "notes": "Re-read after count restamp; Full read of 37 lines. Lanes navigation index, no version-sensitive claims, navigation only.",
+        "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 37 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md.",
         "findings": []
       }
     },

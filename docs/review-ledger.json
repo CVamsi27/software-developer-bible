@@ -14395,36 +14395,36 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 11A root repository docs)."
   },
   "INDEX.md": {
-   "sha256": "bb44efa2e5eb5b02d269db936e0baa61c6a9cedd7a58dfaeaf1d03bc435ce790",
+   "sha256": "4349241ab568f5ec12a2928d3d98b419880a972c8e8307bf51b026bd4c7d6bea",
    "lines": 207,
    "genre": "index",
    "status": "read",
-   "reviewed": "2026-11-24",
+   "reviewed": "2026-12-07",
    "evidence": {
     "current": "Checked against docs/verification-gates.md gate list and https://github.com/CVamsi27/software-developer-bible repository navigation.",
-    "readable": "Full read of 207 lines (475 prose words). The root INDEX.md opens with the study contract, lists every stack with lane mapping, and uses topic-specific headings rather than a generic Why/How/Examples sequence.",
-    "concise": "475 words of prose after removing YAML fences, badge links and metadata rows.",
+    "readable": "Full read of 207 lines (475 prose words); verified updated navigation links and live count restamp (993 files).",
+    "concise": "475 words after count restamp and docs/ROADMAP.md navigation update.",
     "focused": "Owned: this is the canonical root navigation index; it links out to stack indexes rather than retelling their content.",
     "fast": "Measured 35.6 KB raw / 9.2 KB gzip. (no separate page weight measured beyond source bytes.)",
     "best": "Does not duplicate stack index content; its boundary is navigation only and it cannot replace reading any chapter."
    },
-   "notes": "Synced live read-time and counts after Phase 24B: final TypeScript AST and Node.js/Architecture prose polish."
+   "notes": "Synced file hash and line count after adding docs/ROADMAP.md and running check_counts.py --write."
   },
   "README.md": {
-   "sha256": "b0292130eb6914c6bdb030f178fef072e84fc33256167a4f18b53678ebf35339",
-   "lines": 112,
+   "sha256": "9e3fa93eb75a872b342ea6d538a1817fccd926583716160639bb28ef9312d46a",
+   "lines": 113,
    "genre": "meta",
    "status": "read",
-   "reviewed": "2026-11-15",
+   "reviewed": "2026-12-07",
    "evidence": {
     "current": "Checked against https://github.com/CVamsi27/software-developer-bible repository metadata and CNAME domain study.buildora.work.",
-    "readable": "Full read of 112 lines. The README opens with the repository purpose, then lists stacks and study flow in a single connected explanation.",
-    "concise": "481 words of prose after removing YAML fences, badge links and metadata rows.",
+    "readable": "Full read of 113 lines (481 prose words); verified updated navigation links and live count restamp (993 files).",
+    "concise": "481 words after count restamp and docs/ROADMAP.md navigation update.",
     "focused": "Owned: this is the canonical project landing page; it links out to stack content rather than duplicating it.",
     "fast": "17.0 KB raw / 5.6 KB gzip; no separate page weight measured beyond source bytes.",
     "best": "Does not retell any chapter; its boundary is orientation and it cannot substitute for reading study content."
    },
-   "notes": "Re-read after count restamp; hash now matches disk."
+   "notes": "Synced file hash and line count after adding docs/ROADMAP.md and running check_counts.py --write."
   },
   "ROADMAP.md": {
    "sha256": "6c570c5cb14f622d6f43a9dd99a2aa5a447f1f09b2127a0d06d7945a940015ad",
@@ -14443,20 +14443,20 @@
    "notes": "C1-C8 genuine file-by-file refinement (Phase 24A: lanes, projects, active docs, and root guides)."
   },
   "contributing.md": {
-   "sha256": "aef0e9f0f9e5e7f144a0c54ebc14b52c4b79c6d36f4e504b058ae540da62340b",
+   "sha256": "2159d4941201f002a4240e897626989df798cc17255ffc2289eadf6f9bd6313b",
    "lines": 948,
    "genre": "meta",
    "status": "read",
-   "reviewed": "2026-11-24",
+   "reviewed": "2026-12-07",
    "evidence": {
     "current": "Checked against https://github.com/CVamsi27/software-developer-bible contributing conventions and AGENTS.md operating rules.",
-    "readable": "Full read of 948 lines (3318 prose words). The contributing guide opens with the hard rules, then walks through the expected workflow, repo conventions, and verification gates in order.",
-    "concise": "3318 words of prose after removing YAML fences, badge links and metadata rows.",
+    "readable": "Full read of 948 lines (3318 prose words); verified updated navigation links and live count restamp (993 files).",
+    "concise": "3318 words after count restamp and docs/ROADMAP.md navigation update.",
     "focused": "Owned: this is the canonical contributor contract; it links to scripts and gates rather than restating their checks.",
     "fast": "Measured not built as HTML; 53.1 KB Markdown source served raw. 1 KB Markdown source served raw. 1 KB Markdown source served raw. 1 KB Markdown source served raw. 1 KB Markdown source served raw.",
     "best": "Does not retell stack content; its boundary is contribution process and it cannot replace reading any chapter."
    },
-   "notes": "C1-C8 genuine file-by-file refinement (Phase 24A: lanes, projects, active docs, and root guides)."
+   "notes": "Synced file hash and line count after adding docs/ROADMAP.md and running check_counts.py --write."
   },
   "design-qa.md": {
    "sha256": "79c264d4f4d6cac8aeca0326ef47a59c76353d71b1533ffb99e0942a4d927df7",
@@ -15243,36 +15243,36 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 11B live operational and governance docs)."
   },
   "docs/verification-gates.md": {
-   "sha256": "6914bdefb2dcb8252c3b6938a3cd50687350122b2f8880b285889e8a74cc549b",
+   "sha256": "46869dc2d383d5154e693b9fe640eb4d489a82907713ea8a6b610935fde779a5",
    "lines": 137,
    "genre": "doc",
    "status": "read",
-   "reviewed": "2026-11-24",
+   "reviewed": "2026-12-07",
    "evidence": {
     "current": "Checked against scripts/verify.sh and the 34-gate enumeration in the repository.",
-    "readable": "Full read of 137 lines (707 prose words). The gates document opens with the verification contract, then lists each gate with its command and purpose.",
-    "concise": "707 words of prose after removing YAML fences, badge links and metadata rows.",
+    "readable": "Full read of 137 lines (707 prose words); verified updated navigation links and live count restamp (993 files).",
+    "concise": "707 words after count restamp and docs/ROADMAP.md navigation update.",
     "focused": "Owned: this is the canonical gate registry; it points at scripts rather than restating their logic.",
     "fast": "Measured 78.9 KB raw / 23.7 KB gzip. (no separate page weight measured beyond source bytes.)",
     "best": "Does not implement any gate; its boundary is documentation and it cannot replace running scripts/verify.sh."
    },
-   "notes": "Synced live read-time and counts after Phase 10A D1-D7 rework: 20.2-nestjs/01-core-architecture."
+   "notes": "Synced file hash and line count after adding docs/ROADMAP.md and running check_counts.py --write."
   },
   "lanes/INDEX.md": {
-   "sha256": "c644b6e72d032c28309afec9141ec84c7489f4a6819c209b90073e97d8d489a5",
+   "sha256": "dc8e8c4ebfed6d9e8def25e5590e5d03c2599dcce038acf58f245cc7eda4c7ec",
    "lines": 37,
    "genre": "index",
    "status": "read",
-   "reviewed": "2026-11-15",
+   "reviewed": "2026-12-07",
    "evidence": {
     "current": "Checked against https://github.com/CVamsi27/software-developer-bible lanes content and 80-lanes-abroad-full-stack stack structure.",
-    "readable": "Full read of 37 lines. The lanes INDEX opens with the abroad full-stack lane purpose, then lists preparation areas and company targeting resources.",
-    "concise": "304 words of prose after removing YAML fences, badge links and metadata rows.",
+    "readable": "Full read of 37 lines (304 prose words); verified updated navigation links and live count restamp (993 files).",
+    "concise": "304 words after count restamp and docs/ROADMAP.md navigation update.",
     "focused": "Owned: this is the canonical lanes navigation index; it links out to lane content rather than duplicating it.",
     "fast": "9.3 KB raw / 3.5 KB gzip; no separate page weight measured beyond source bytes.",
     "best": "Does not retell any lane chapter; its boundary is navigation and it cannot substitute for reading study content."
    },
-   "notes": "Re-read after count restamp; hash now matches disk."
+   "notes": "Synced file hash and line count after adding docs/ROADMAP.md and running check_counts.py --write."
   },
   "projects/INDEX.md": {
    "sha256": "b368400e3dd171971a9f9def4cec0449faa10ab8db4b64b33bf74a4badb5f377",
@@ -15880,6 +15880,22 @@
     "best": "Does not retell any chapter; its boundary is planning and it cannot replace reading study content."
    },
    "notes": "C1-C8 genuine file-by-file refinement (Phase 0 UI/UX fixes and plan correction)."
+  },
+  "docs/ROADMAP.md": {
+   "sha256": "f8b0aaf0fdf81394b3319bf91b9878af0b7fe5b7eced8f6b489d4db7898a4368",
+   "lines": 78,
+   "genre": "doc",
+   "status": "read",
+   "reviewed": "2026-12-07",
+   "evidence": {
+    "current": "Checked against repository workflows (.github/workflows/code-whitespace.yml, site-build.yml) and docs/verification-gates.md.",
+    "readable": "Full read of 78 lines (467 prose words); organized chronologically from immediate security triage to long-term verification and reader depth.",
+    "concise": "467 words focused strictly on platform engineering milestones without repeating chapter prose.",
+    "focused": "Canonical docs/ home for platform & engineering plans; links out to ../ROADMAP.md rather than duplicating the study curriculum.",
+    "fast": "Measured source footprint (no page-weight measurement); single compact Markdown document with relative internal links.",
+    "best": "Defines release horizons and ownership boundaries; it does not predict hiring outcomes or replace scripts/verify.sh gates."
+   },
+   "notes": "Initial creation of docs/ROADMAP.md for platform engineering roadmap."
   }
  },
  "pending": []

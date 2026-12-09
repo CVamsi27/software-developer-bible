@@ -26,10 +26,15 @@
 #     `/api/version`, no session needed) until the deploy lands
 #     (`--await-fresh`), then judges it. Waiting is what makes the push trigger
 #     safe; without it the probe would fail on a deploy that is merely in flight.
+#     The push trigger names `main` because production only deploys `main`;
+#     a branch preview is a different host, so probing production from a pull
+#     request would always report the previous release as stale.
 name: study-live
 
 on:
   push:
+    branches:
+      - main
     paths:
       - 'scripts/check_study_live.py'
       - 'scripts/test_study_live.py'

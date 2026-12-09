@@ -352,3 +352,38 @@ test('reading progress bar activates when the document scrolls',()=>{
  assert.equal(bar.style.width,'25%');
  dom.window.close();
 });
+test('homepage roadmap mode switcher toggles between dedicated and full views and persists choice',()=>{
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8').replace(/^---[\s\S]*?---/, '');
+ const dom=boot(html,'/',['roadmap-mode.js']),w=dom.window,d=w.document;
+ const dedTab=d.querySelector('[data-roadmap-tab="dedicated"]'),fullTab=d.querySelector('[data-roadmap-tab="full"]');
+ const dedPanel=d.querySelector('[data-roadmap-panel="dedicated"]'),fullPanel=d.querySelector('[data-roadmap-panel="full"]');
+ assert.equal(dedTab.getAttribute('aria-selected'),'true');
+ assert.equal(dedPanel.hidden,false);
+ assert.equal(fullPanel.hidden,true);
+ fullTab.click();
+ assert.equal(fullTab.getAttribute('aria-selected'),'true');
+ assert.equal(dedPanel.hidden,true);
+ assert.equal(fullPanel.hidden,false);
+ assert.equal(w.localStorage.getItem('sdb-roadmap-mode-v1'),'full');
+ dom.window.close();
+ const reloaded=boot(html,'/?mode=dedicated',['roadmap-mode.js'],win=>win.localStorage.setItem('sdb-roadmap-mode-v1','full'));
+ assert.equal(reloaded.window.document.querySelector('[data-roadmap-panel="dedicated"]').hidden,false);
+ reloaded.window.close();
+});
+test('dedicated roadmap checklist persists progress and resets cleanly',()=>{
+ const html=fs.readFileSync(path.join(root,'dedicated-roadmap.html'),'utf8').replace(/^---[\s\S]*?---/, '');
+ const dom=boot('<div class="post-content">'+html+'</div>','/dedicated-roadmap.html',['roadmap-mode.js']);
+ const w=dom.window,d=w.document,boxes=d.querySelectorAll('input[type="checkbox"][data-track-id]');
+ assert.ok(boxes.length>=100,'expected full dedicated roadmap chapters, prompts, DSA problems, and capstone items');
+ boxes[0].checked=true;boxes[0].dispatchEvent(new w.Event('change',{bubbles:true}));
+ const saved=JSON.parse(w.localStorage.getItem('sdb-dedicated-progress-v1'));
+ assert.equal(saved[boxes[0].getAttribute('data-track-id')],true);
+ assert.match(d.querySelector('[data-dedicated-count]').textContent,/^1 \/ /);
+ d.querySelector('[data-dedicated-reset]').click();
+ assert.equal(boxes[0].checked,false);
+ assert.deepEqual(JSON.parse(w.localStorage.getItem('sdb-dedicated-progress-v1')),{});
+ const mockBtns=d.querySelectorAll('[data-mock-topic]');
+ assert.ok(mockBtns.length>=6,'expected mock interview topic triggers');
+ assert.match(w.StudyMockInterview.buildPrompt('Event Loop','/test'),/\[MOCK-INTERVIEW\] Topic: Event Loop/);
+ dom.window.close();
+});

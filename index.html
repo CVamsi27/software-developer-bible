@@ -7,9 +7,10 @@ title: Software Developer Bible
   <div class="home-intro-copy">
     <p class="eyebrow">LEARN · PRACTISE · RETURN</p>
     <h1>Make your next study session count.</h1>
-    <p class="home-lede">Prepare for senior full-stack interviews by understanding mechanisms, implementing focused examples and defending their failure boundaries.</p>
+    <p class="home-lede">Prepare for full-stack interviews by understanding mechanisms, implementing focused examples unaided and defending their failure boundaries.</p>
     <div class="hero-actions">
-      <a class="hero-primary" href="ROADMAP.html">Start the roadmap</a>
+      <a class="hero-primary" href="dedicated-roadmap.html">Dedicated 6-week track</a>
+      <a class="hero-secondary" href="ROADMAP.html">Full roadmap</a>
       <a class="hero-secondary" href="INDEX.html">Browse the library</a>
     </div>
   </div>
@@ -17,7 +18,7 @@ title: Software Developer Bible
     <p class="study-loop-title">How a chapter works</p>
     <ol class="study-loop">
       <li><span class="study-loop-step" aria-hidden="true">01</span><span class="study-loop-copy"><strong>Understand the mechanism</strong><span>Read the explanation and trace the worked example.</span></span></li>
-      <li><span class="study-loop-step" aria-hidden="true">02</span><span class="study-loop-copy"><strong>Implement the example</strong><span>Type it once and observe the actual output.</span></span></li>
+      <li><span class="study-loop-step" aria-hidden="true">02</span><span class="study-loop-copy"><strong>Implement the example</strong><span>Type it once without AI and observe the actual output.</span></span></li>
       <li><span class="study-loop-step" aria-hidden="true">03</span><span class="study-loop-copy"><strong>Defend the boundary</strong><span>Name the failure mode, trade-off and limit.</span></span></li>
       <li><span class="study-loop-step" aria-hidden="true">04</span><span class="study-loop-copy"><strong>Revisit with revision</strong><span>Answer the category questions without notes.</span></span></li>
     </ol>
@@ -31,45 +32,114 @@ title: Software Developer Bible
 </section>
 <div class="resume-feedback" hidden><span role="status"></span> <button type="button">Undo</button></div>
 
-<p class="home-note">Start with the role’s confirmed assessment format, then use the stack chapters and revision companions to strengthen weak areas.</p>
+<section class="roadmap-switcher" data-roadmap-switcher aria-label="Choose roadmap view">
+  <div class="roadmap-switcher-head">
+    <h2>Choose Your Study Track</h2>
+    <p class="roadmap-switcher-hint">Your selection is saved in this browser and can be switched anytime.</p>
+  </div>
+  <div class="roadmap-mode-tabs" role="tablist" aria-label="Roadmap view">
+    <button type="button" id="tab-dedicated" class="roadmap-mode-tab is-active" role="tab" aria-selected="true" aria-controls="panel-dedicated" data-roadmap-tab="dedicated">
+      <span class="roadmap-mode-badge">RECOMMENDED · JOB ASAP</span>
+      <span class="roadmap-mode-title">Dedicated 6-Week Full-Stack Track</span>
+      <span class="roadmap-mode-desc">~45 high-ROI chapters, hard JS/React/Backend/SQL problems, 60 curated DSA problems, full resource directory, and the SlotLedger capstone project.</span>
+    </button>
+    <button type="button" id="tab-full" class="roadmap-mode-tab" role="tab" aria-selected="false" aria-controls="panel-full" tabindex="-1" data-roadmap-tab="full">
+      <span class="roadmap-mode-badge">COMPLETE ENCYCLOPEDIA</span>
+      <span class="roadmap-mode-title">Full Reference Bible</span>
+      <span class="roadmap-mode-desc">Every lane, all 7 engineering stacks, platform/infra deep dives, and company targeting sheets across the full library.</span>
+    </button>
+  </div>
+  <p class="roadmap-mode-status" role="status" aria-live="polite" data-roadmap-status></p>
+</section>
 
-<h2>Pick Your Lane</h2>
+<div id="panel-dedicated" class="dedicated-home-panel" role="tabpanel" aria-labelledby="tab-dedicated" data-roadmap-panel="dedicated">
+  <aside class="dedicated-callout dedicated-callout-warn" aria-label="What to skip on the dedicated track">
+    <p class="dedicated-callout-title">Skip Until Post-Offer</p>
+    <ul>
+      <li>Skip <code>10.1.1.07-v8-execution-and-optimization</code>, compiler pipelines, Raft/Paxos consensus, Kubernetes, Terraform, Go, and new side repos.</li>
+      <li>Disable AI autocomplete for the first 25–45 minutes of every coding and DSA session—build unaided first, then verify against the matching chapter.</li>
+    </ul>
+  </aside>
 
-<table>
-  <thead>
-    <tr><th>Lane</th><th>Preparation need</th><th>Practice</th></tr>
-  </thead>
-  <tbody><tr><td><a href="00-strategy/INDEX.html">Interview Strategy</a></td><td>Everyone starts here — communication, resume, STAR</td><td>Clear explanations and supported project stories</td></tr>
-      <tr><td><a href="https://github.com/CVamsi27/software-developer-bible/blob/main/81-lanes-indian-sde-faang/INDEX.md">Indian SDE / FAANG (repository)</a></td><td>Algorithmic coding and broader SDE design</td><td>Fresh problems, complexity and design trade-offs</td></tr>
-      <tr><td><a href="80-lanes-abroad-full-stack/INDEX.html">Abroad Full-Stack</a></td><td>Practical full-stack work and relocation research</td><td>Implementation, take-homes and project defense</td></tr>
-  </tbody>
-</table>
+  <div class="dedicated-weeks-grid">
+    <section class="dedicated-card">
+      <p class="dedicated-card-kicker">Weeks 1–2 · Frontend Core</p>
+      <h3>JS/TS Async &amp; React Machine Coding</h3>
+      <p class="dedicated-card-note">Closures, <code>this</code>, event loop, Promises, <code>AbortController</code>, TS narrowing/generics, React hooks, TanStack Query, RHF + Zod.</p>
+      <p><a href="dedicated-roadmap.html#six-week-syllabus">Open Week 1–2 syllabus</a> &middot; <a href="dedicated-roadmap.html#round-react">5 React machine-coding prompts</a></p>
+    </section>
 
-<p>A role can require both lanes. Confirm the exercises, language, allowed tools and timing instead of assuming a hiring process from its country or employer name.</p>
+    <section class="dedicated-card">
+      <p class="dedicated-card-kicker">Weeks 3–4 · Backend &amp; Data</p>
+      <h3>REST APIs, Auth &amp; PostgreSQL</h3>
+      <p class="dedicated-card-note">Node/NestJS guards, cursor pagination, JWT vs cookies, RBAC/IDOR, XSS/CSRF/SQLi, composite indexes, <code>EXPLAIN ANALYZE</code>, locking, RLS &amp; Redis.</p>
+      <p><a href="dedicated-roadmap.html#round-backend-auth">Backend &amp; Auth Q&amp;A</a> &middot; <a href="dedicated-roadmap.html#round-sql-cache">5 PostgreSQL drills</a></p>
+    </section>
 
-<h2>The Study Stacks</h2>
+    <section class="dedicated-card">
+      <p class="dedicated-card-kicker">Weeks 5–6 · Design &amp; DSA</p>
+      <h3>8 System Designs &amp; 60 DSA Problems</h3>
+      <p class="dedicated-card-note">URL Shortener, Slot/Ticket Booking, Payment Gateway, Job Scheduler, Chat + 60 curated Medium/Hard DSA problems across 9 patterns.</p>
+      <p><a href="dedicated-roadmap.html#round-system-design">8 System Design cases</a> &middot; <a href="dedicated-roadmap.html#dsa-problem-set">60 DSA problem checklist</a></p>
+    </section>
 
-<table>
-  <thead>
-    <tr><th>Stack</th><th>What's inside</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><a href="10-frontend/INDEX.html">Frontend</a></td><td>JavaScript, TypeScript, React, Next.js, Forms, Animation, HTML/CSS/PWA, Mobile (RN)</td></tr>
-    <tr><td><a href="20-backend/INDEX.html">Backend</a></td><td>Node.js, NestJS, REST, Databases, <strong>Auth track</strong>, Security, Microservices, Caching, <strong>AI Engineering</strong></td></tr>
-    <tr><td><a href="30-architecture/INDEX.html">Architecture</a></td><td>System design theory and case studies, design patterns, infrastructure decisions</td></tr>
-    <tr><td><a href="40-platform/INDEX.html">Platform</a></td><td>Docker, Kubernetes, CI/CD, Observability, Git, Serverless, Monorepo, CDN</td></tr>
-    <tr><td><a href="50-quality/INDEX.html">Quality</a></td><td>Testing, accessibility, performance, production engineering</td></tr>
-    <tr><td><a href="60-realtime/INDEX.html">Real-Time</a></td><td>WebSockets, SSE, scaling patterns</td></tr>
-    <tr><td><a href="70-interview-toolkit/INDEX.html">Interview Toolkit</a></td><td>Coding patterns, behavioral practice and revision references</td></tr>
-  </tbody>
-</table>
+    <section class="dedicated-card">
+      <p class="dedicated-card-kicker">End-to-End Proof · Build Unaided</p>
+      <h3>Capstone: <em>SlotLedger</em> Booking &amp; Billing Engine</h3>
+      <p class="dedicated-card-note">Complete 7-table SQL DDL, 8-endpoint REST contract, <code>FOR UPDATE</code> locking, HMAC webhooks, outbox worker, optimistic React UI &amp; full reference directory.</p>
+      <p><a href="dedicated-roadmap.html#capstone-project">6-milestone spec</a> &middot; <a href="dedicated-roadmap.html#resources-directory">Resources directory</a></p>
+    </section>
+  </div>
 
-<h2>Company Targeting (Abroad Lane)</h2>
+  <div class="hero-actions">
+    <a class="hero-primary" href="dedicated-roadmap.html">Open full Dedicated Roadmap, Hard Problems &amp; Capstone</a>
+    <a class="hero-secondary" href="dedicated-roadmap.html#dsa-problem-set">60 DSA Problems</a>
+    <a class="hero-secondary" href="dedicated-roadmap.html#mock-interview-protocol">Mock Interview Tag</a>
+    <a class="hero-secondary" href="dedicated-roadmap.html#resources-directory">Resources Directory</a>
+  </div>
+</div>
 
-<ul>
-  <li><a href="80-lanes-abroad-full-stack/80.32-company-prep-sheets.html">Company Prep Sheets</a> — starting points to validate against current roles</li>
-  <li><a href="80-lanes-abroad-full-stack/80.34-germany-target-domain-primer.html">Germany Domain Primer</a> — healthtech (FHIR/MDR) + geospatial (PostGIS)</li>
-  <li><a href="80-lanes-abroad-full-stack/80.35-germany-target-engine.html">Germany Target Engine</a> — status-aware Munich-first pipeline</li>
-</ul>
+<div id="panel-full" role="tabpanel" aria-labelledby="tab-full" data-roadmap-panel="full" hidden>
+  <p class="home-note">Start with the role’s confirmed assessment format, then use the stack chapters and revision companions to strengthen weak areas.</p>
 
-<p><a href="INDEX.html">Full index with every file</a> &middot; <a href="README.html">README</a> &middot; <a href="ROADMAP.html">Roadmap</a></p>
+  <h2>Pick Your Lane</h2>
+
+  <table>
+    <thead>
+      <tr><th>Lane</th><th>Preparation need</th><th>Practice</th></tr>
+    </thead>
+    <tbody><tr><td><a href="00-strategy/INDEX.html">Interview Strategy</a></td><td>Everyone starts here — communication, resume, STAR</td><td>Clear explanations and supported project stories</td></tr>
+        <tr><td><a href="https://github.com/CVamsi27/software-developer-bible/blob/main/81-lanes-indian-sde-faang/INDEX.md">Indian SDE / FAANG (repository)</a></td><td>Algorithmic coding and broader SDE design</td><td>Fresh problems, complexity and design trade-offs</td></tr>
+        <tr><td><a href="80-lanes-abroad-full-stack/INDEX.html">Abroad Full-Stack</a></td><td>Practical full-stack work and relocation research</td><td>Implementation, take-homes and project defense</td></tr>
+    </tbody>
+  </table>
+
+  <p>A role can require both lanes. Confirm the exercises, language, allowed tools and timing instead of assuming a hiring process from its country or employer name.</p>
+
+  <h2>The Study Stacks</h2>
+
+  <table>
+    <thead>
+      <tr><th>Stack</th><th>What's inside</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><a href="10-frontend/INDEX.html">Frontend</a></td><td>JavaScript, TypeScript, React, Next.js, Forms, Animation, HTML/CSS/PWA, Mobile (RN)</td></tr>
+      <tr><td><a href="20-backend/INDEX.html">Backend</a></td><td>Node.js, NestJS, REST, Databases, <strong>Auth track</strong>, Security, Microservices, Caching, <strong>AI Engineering</strong></td></tr>
+      <tr><td><a href="30-architecture/INDEX.html">Architecture</a></td><td>System design theory and case studies, design patterns, infrastructure decisions</td></tr>
+      <tr><td><a href="40-platform/INDEX.html">Platform</a></td><td>Docker, Kubernetes, CI/CD, Observability, Git, Serverless, Monorepo, CDN</td></tr>
+      <tr><td><a href="50-quality/INDEX.html">Quality</a></td><td>Testing, accessibility, performance, production engineering</td></tr>
+      <tr><td><a href="60-realtime/INDEX.html">Real-Time</a></td><td>WebSockets, SSE, scaling patterns</td></tr>
+      <tr><td><a href="70-interview-toolkit/INDEX.html">Interview Toolkit</a></td><td>Coding patterns, behavioral practice and revision references</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Company Targeting (Abroad Lane)</h2>
+
+  <ul>
+    <li><a href="80-lanes-abroad-full-stack/80.32-company-prep-sheets.html">Company Prep Sheets</a> — starting points to validate against current roles</li>
+    <li><a href="80-lanes-abroad-full-stack/80.34-germany-target-domain-primer.html">Germany Domain Primer</a> — healthtech (FHIR/MDR) + geospatial (PostGIS)</li>
+    <li><a href="80-lanes-abroad-full-stack/80.35-germany-target-engine.html">Germany Target Engine</a> — status-aware Munich-first pipeline</li>
+  </ul>
+</div>
+
+<p><a href="dedicated-roadmap.html">Dedicated 6-week roadmap</a> &middot; <a href="ROADMAP.html">Full roadmap</a> &middot; <a href="INDEX.html">Full index with every file</a> &middot; <a href="README.html">README</a></p>

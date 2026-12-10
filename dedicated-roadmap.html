@@ -1,78 +1,58 @@
 ---
 layout: page
-title: Dedicated 6-Week Full-Stack Interview Roadmap
+title: Six-week full-stack roadmap
 ---
 
 <div class="dedicated-roadmap" data-dedicated-roadmap>
-  <p class="dedicated-lede">
-    A focused, fundamentals-first preparation command center for <strong>Mid-to-Senior Full-Stack / SDE-2</strong> interviews (React, TypeScript, Node.js/NestJS, PostgreSQL, Redis). Instead of reading 600 chapters sequentially, master these <strong>~45 core chapters</strong>, solve <strong>hard real-world JS/React/Backend/SQL problems + 60 curated DSA problems without AI</strong>, refer to the <strong>curated Bible &amp; external resource directory</strong>, and build <strong><em>SlotLedger</em></strong> end-to-end from scratch.
-  </p>
+  <p class="dedicated-lede">Build SlotLedger, a booking and billing app, while practising the topics you’ll be asked to explain in full-stack interviews. Start at Week 1 and use the weekly check to decide when to move on.</p>
+
+  <nav class="track-tools" aria-label="Roadmap resources">
+    <a href="#daily-loop">Daily routine</a>
+    <a href="#capstone-project">SlotLedger project</a>
+    <a href="#dsa-problem-set">Algorithm practice</a>
+    <a href="#mock-interview-protocol">Mock interview</a>
+    <a href="#resources-directory">References</a>
+  </nav>
+
+  <h2 id="six-week-overview">Six weeks at a glance</h2>
+  <div class="dedicated-weeks-grid">
+    {% for week in site.data.six_week_roadmap.weeks %}
+    <section class="dedicated-card">
+      <h3><a href="#week-{{ week.number }}">Week {{ week.number }} · {{ week.title | escape }}</a></h3>
+      <p><strong>Study</strong> {{ week.study | escape }}</p>
+      <p><strong>Practise</strong> {{ week.practice | escape }}</p>
+      <p><strong>Build</strong> {{ week.build | escape }}</p>
+      <p><strong>Check</strong> {{ week.check | escape }}</p>
+    </section>
+    {% endfor %}
+  </div>
+
+  <h2 id="daily-loop">Daily routine</h2>
+  <p>Read one chapter from your week, practise it without notes, and use it in SlotLedger. Apply to matched roles alongside your study. At the end of the day, explain one decision or bring it to a <a href="#mock-interview-protocol">ten-minute mock</a>. Use Saturday to review weak spots and keep Sunday free.</p>
+  <p>Start with JavaScript behavior you can observe in code. Save V8 compiler internals, distributed consensus and infrastructure deep dives for later.</p>
 
   <div class="dedicated-top-bar">
     <div class="dedicated-progress-box" aria-live="polite">
       <div class="dedicated-progress-head">
-        <span class="dedicated-progress-label">Overall dedicated progress</span>
+        <span class="dedicated-progress-label">Checklist on this browser</span>
         <strong data-dedicated-count>0 / 0 completed</strong>
       </div>
-      <div class="dedicated-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-dedicated-bar>
+      <div class="dedicated-progress-track" role="progressbar" aria-label="Roadmap checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-dedicated-bar>
         <span class="dedicated-progress-fill" data-dedicated-fill style="width: 0%"></span>
       </div>
     </div>
     <div class="dedicated-top-actions">
-      <a class="hero-secondary" href="index.html">Home mode switcher</a>
-      <a class="hero-secondary" href="ROADMAP.html">Full 600-chapter roadmap</a>
       <button type="button" class="dedicated-reset-btn" data-dedicated-reset>Reset checklist</button>
     </div>
   </div>
 
-  <aside class="dedicated-callout dedicated-callout-warn" aria-label="Explicitly deferred topics">
-    <p class="dedicated-callout-title">Skip Until Post-Offer (Do Not Stall Here)</p>
-    <ul>
-      <li><strong>V8 internals &amp; compiler theory</strong> (skip <code>10.1.1.07-v8-execution-and-optimization</code>, hidden classes, TurboFan, and AST pipelines until after you sign).</li>
-      <li><strong>Staff/infra-only distributed theory</strong> (Raft/Paxos consensus, multi-region active-active sharding, Kubernetes operators, Terraform, Go, and LLM eval harnesses).</li>
-      <li><strong>New side repos &amp; passive reading</strong> — turn AI autocomplete OFF for the first 25–45 minutes of every coding drill, build from a blank file first, then open the matching chapter or reference below.</li>
-    </ul>
-  </aside>
-
-  <h2 id="daily-loop">How to Run Every Day (Starts Wed 9 Dec 2026 · 10h Intensive or 6h Standard)</h2>
-  <p>Choose the <strong>10h/day Intensive Startup &amp; Europe Sprint</strong> (55.5h/wk) when dedicating full days to breaking into a high-learning startup or EU role, or the 6h/day cadence when balancing other work.</p>
-
-  <div class="dedicated-weeks-grid">
-    <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Intensive Mode · 10h Mon–Fri + 5.5h Sat (55.5h/wk)</p>
-      <h3>Startup &amp; Europe High-Velocity Daily Timetable</h3>
-      <ol class="dedicated-steps">
-        <li><strong>09:00–11:30 IST (2.5h) · Core Fundamentals &amp; Hard Coding (No AI):</strong> 45m curated chapter below + 105m blank-file implementation (core + hard JS/TS/React/Backend/SQL problems).</li>
-        <li><strong>11:45–13:45 IST (2.0h) · <em>SlotLedger</em> Capstone &amp; Production Ownership:</strong> Build 1 concrete milestone unaided (DB → API → RLS → concurrency → React UI → adversarial tests) or trace existing production code.</li>
-        <li><strong>14:00–15:00 IST · Lunch &amp; Reset.</strong></li>
-        <li><strong>15:00–16:30 IST (1.5h) · Startup, Remote &amp; Europe Applications + Founder/HM Outreach:</strong> 3–5 tailored applications + direct notes (timed to 10:30–12:00 CET Europe morning overlap).</li>
-        <li><strong>16:45–18:30 IST (1.75h) · Core &amp; Hard DSA (60 Curated Problems · Unaided TS):</strong> Solve 2–3 unseen Medium/Hard problems; state invariants and Big-O aloud.</li>
-        <li><strong>19:00–20:30 IST (1.5h) · System Design, Startup Debugging &amp; <code>[MOCK-INTERVIEW]</code> Chat Drill:</strong> 40m whiteboard architecture/debugging + 50m live mock interview &amp; communication assessment.</li>
-        <li><strong>20:30–21:15 IST (45m) · Spoken Recall, 5-Day Follow-Ups &amp; Next-Day Queue:</strong> Log real sends, follow up on 5-day threads, and lock tomorrow's top 3 startups &amp; chapter.</li>
-        <li><strong>Saturday 09:00–16:00 (5.5h with breaks):</strong> Funnel Audit + 60m Coding Mock + 60m System Design/Architecture Mock + Gap Repair. <strong>Sunday = Rest.</strong></li>
-      </ol>
-    </section>
-
-    <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Startup &amp; Europe Readiness · What Actually Gets You Hired</p>
-      <h3>Skills High-Learning Startups &amp; EU Teams Test</h3>
-      <ul>
-        <li><strong>End-to-end feature ownership:</strong> Take an ambiguous product problem from PostgreSQL schema &amp; migration → validated TypeScript API → resilient React UI → tests &amp; logs.</li>
-        <li><strong>Calm debugging under pressure:</strong> Read stack traces, isolate race conditions, run <code>EXPLAIN ANALYZE</code>, reproduce bugs with a failing test before fixing.</li>
-        <li><strong>Pragmatic "boring tech" judgment:</strong> Explain why PostgreSQL partial unique indexes, transactional outbox, and modular monoliths beat premature microservices.</li>
-        <li><strong>Crisp English communication (crucial for Remote &amp; EU teams):</strong> Answer in 90–120s chunks (bottom-line first → mechanism → edge case/trade-off), think aloud while coding, and write concise PR/RFC notes.</li>
-        <li><strong>EU Blue Card / Europe path:</strong> English-first product startups in Berlin, Munich, Amsterdam, Stockholm, and Vienna screen heavily on strict TypeScript, PostgreSQL rigor, clean take-homes, and autonomous communication.</li>
-      </ul>
-    </section>
-  </div>
-
-  <h2 id="six-week-syllabus">1. The 6-Week Core Syllabus (~45 Essential Chapters)</h2>
+  <h2 id="six-week-syllabus">Chapters by week</h2>
   <p>Check off each chapter only after coding its mechanism unaided and explaining one failure boundary without notes.</p>
 
   <div class="dedicated-weeks-grid">
     <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Week 1 · Pillar 1</p>
-      <h3>JavaScript &amp; TypeScript Core (11 chapters)</h3>
+      <p class="dedicated-card-kicker">Week 1</p>
+      <h3 id="week-1">JavaScript &amp; TypeScript Core (11 chapters)</h3>
       <p class="dedicated-card-note">Skip V8 internals (<code>10.1.1.07</code>) and move straight from Closures into <code>this</code>, prototypes, async, and TS narrowing.</p>
       <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="ch-closures"> <a href="10-frontend/10.1-javascript/01-execution-and-scope/10.1.1.06-closures.html">Closures</a></label></li>
@@ -90,8 +70,8 @@ title: Dedicated 6-Week Full-Stack Interview Roadmap
     </section>
 
     <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Week 2 · Pillar 2</p>
-      <h3>React Practical Mastery &amp; Forms (12 chapters)</h3>
+      <p class="dedicated-card-kicker">Week 2</p>
+      <h3 id="week-2">React Practical Mastery &amp; Forms (12 chapters)</h3>
       <p class="dedicated-card-note">Focus on rendering mental models, effect cleanup, server state, and live machine-coding fluency.</p>
       <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="ch-reconcile"> <a href="10-frontend/10.3-react/01-react-internals/10.3.1.03-reconciliation.html">Reconciliation &amp; Keys</a></label></li>
@@ -110,8 +90,8 @@ title: Dedicated 6-Week Full-Stack Interview Roadmap
     </section>
 
     <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Week 3 · Pillar 3</p>
-      <h3>Backend REST APIs, NestJS &amp; Auth (14 chapters)</h3>
+      <p class="dedicated-card-kicker">Week 3</p>
+      <h3 id="week-3">Backend REST APIs, NestJS &amp; Auth (14 chapters)</h3>
       <p class="dedicated-card-note">Master HTTP contracts, middleware/guards, session vs JWT trade-offs, and core web vulnerabilities.</p>
       <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="ch-node-loop"> <a href="20-backend/20.1-node.js/01-runtime-and-async/20.1.1.01-event-loop.html">Node.js Event Loop &amp; Blocking</a></label></li>
@@ -132,8 +112,8 @@ title: Dedicated 6-Week Full-Stack Interview Roadmap
     </section>
 
     <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Week 4 · Pillar 4</p>
-      <h3>PostgreSQL, SQL &amp; Caching (11 chapters)</h3>
+      <p class="dedicated-card-kicker">Week 4</p>
+      <h3 id="week-4">PostgreSQL, SQL &amp; Caching (11 chapters)</h3>
       <p class="dedicated-card-note">Own schemas, composite indexes, <code>EXPLAIN ANALYZE</code>, transactions, locking, deadlocks, and Redis cache-aside.</p>
       <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="ch-norm"> <a href="20-backend/20.4-database/01-postgresql-foundations/20.4.1.02-normalization.html">Normalization &amp; Schema Design</a></label></li>
@@ -151,8 +131,8 @@ title: Dedicated 6-Week Full-Stack Interview Roadmap
     </section>
 
     <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Week 5 · Pillar 5</p>
-      <h3>Practical SDE-2 System Design &amp; Testing (10 chapters)</h3>
+      <p class="dedicated-card-kicker">Week 5</p>
+      <h3 id="week-5">Practical SDE-2 System Design &amp; Testing (10 chapters)</h3>
       <p class="dedicated-card-note">Draw clear 35-minute designs grounded in real APIs, relational tables, outbox/queues, and caching.</p>
       <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="ch-sd-approach"> <a href="30-architecture/30.2-system-design/01-theory/30.2.1.15-how-to-approach.html">How to Approach System Design</a></label></li>
@@ -169,8 +149,8 @@ title: Dedicated 6-Week Full-Stack Interview Roadmap
     </section>
 
     <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Week 6 · Pillar 6</p>
-      <h3>Interview Execution, Stories &amp; Cheatsheets (8 chapters)</h3>
+      <p class="dedicated-card-kicker">Week 6</p>
+      <h3 id="week-6">Interview Execution, Stories &amp; Cheatsheets (8 chapters)</h3>
       <p class="dedicated-card-note">Turn technical knowledge into clear spoken answers, clean take-homes, and defensible stories.</p>
       <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="ch-star"> <a href="00-strategy/00.03-star-method.html">STAR Behavioral Structure</a> &amp; <a href="80-lanes-abroad-full-stack/80.12-story-bank.html">Story Bank</a></label></li>
@@ -483,6 +463,8 @@ title: Dedicated 6-Week Full-Stack Interview Roadmap
     </ul>
   </aside>
 
+  <p>Follow the weekly goals above. Build an in-memory booking model and a fixture-backed slot explorer in Weeks 1–2. Add the schema and authentication in Week 3, booking and caching in Week 4, payments and the completed UI in Week 5, and failure-path tests and the demo in Week 6.</p>
+
   <h3>Complete SQL Schema Blueprint (Write &amp; Run Yourself in Milestone 1)</h3>
   <div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code>-- 1. Tenants &amp; Users
 CREATE TABLE tenants (
@@ -590,7 +572,7 @@ CREATE POLICY bookings_tenant_isolation ON bookings
 
   <div class="dedicated-milestones">
     <article class="dedicated-card">
-      <p class="dedicated-card-kicker">Milestone 1 · Days 1–3 · PostgreSQL Schema &amp; Indexing</p>
+      <p class="dedicated-card-kicker">Milestone 1 · PostgreSQL Schema &amp; Indexing</p>
       <h3>7-Table Relational Model + 100k-Row Query Proof</h3>
       <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="cap-m1-1"> Run the SQL DDL above in Dockerized PostgreSQL 16 with a non-superuser app role (so RLS is enforced).</label></li>
@@ -600,7 +582,7 @@ CREATE POLICY bookings_tenant_isolation ON bookings
     </article>
 
     <article class="dedicated-card">
-      <p class="dedicated-card-kicker">Milestone 2 · Days 4–6 · Auth, Cookies, RBAC &amp; Tenant Isolation</p>
+      <p class="dedicated-card-kicker">Milestone 2 · Auth, Cookies, RBAC &amp; Tenant Isolation</p>
       <h3>Secure Login + Refresh Reuse Detection + RLS Proof</h3>
       <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="cap-m2-1"> Implement <code>register</code>, <code>login</code>, <code>refresh</code> (with family revocation on replay), and <code>logout</code>.</label></li>
@@ -610,7 +592,7 @@ CREATE POLICY bookings_tenant_isolation ON bookings
     </article>
 
     <article class="dedicated-card">
-      <p class="dedicated-card-kicker">Milestone 3 · Days 7–10 · Concurrency-Safe Booking, Cursor Pagination &amp; Redis</p>
+      <p class="dedicated-card-kicker">Milestone 3 · Concurrency-Safe Booking, Cursor Pagination &amp; Redis</p>
       <h3>Race-Proof Writes + Fast Reads + Rate Limiting</h3>
       <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="cap-m3-1"> Build <code>POST /api/bookings</code> with <code>SELECT ... FOR UPDATE</code>, stale-hold expiry, idempotency key lookup, and <code>23505 → 409 Conflict</code> mapping.</label></li>
@@ -620,7 +602,7 @@ CREATE POLICY bookings_tenant_isolation ON bookings
     </article>
 
     <article class="dedicated-card">
-      <p class="dedicated-card-kicker">Milestone 4 · Days 11–13 · Idempotent Webhooks &amp; Outbox Worker</p>
+      <p class="dedicated-card-kicker">Milestone 4 · Idempotent Webhooks &amp; Outbox Worker</p>
       <h3>Crash-Safe Payment Confirmation &amp; Background Delivery</h3>
       <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="cap-m4-1"> Build <code>POST /api/webhooks/payments</code> verifying raw-body HMAC-SHA256 via <code>crypto.timingSafeEqual</code> + 5m timestamp window.</label></li>
@@ -630,7 +612,7 @@ CREATE POLICY bookings_tenant_isolation ON bookings
     </article>
 
     <article class="dedicated-card">
-      <p class="dedicated-card-kicker">Milestone 5 · Days 14–18 · React + TypeScript Frontend (No AI)</p>
+      <p class="dedicated-card-kicker">Milestone 5 · React + TypeScript Frontend (No AI)</p>
       <h3>4 Real Interview UI Screens Powered by Your Own API</h3>
       <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="cap-m5-1"> <strong>Slot Explorer &amp; Search:</strong> Debounced search + date filter with <code>AbortController</code>, skeleton loading, empty, and retryable error states.</label></li>
@@ -640,7 +622,7 @@ CREATE POLICY bookings_tenant_isolation ON bookings
     </article>
 
     <article class="dedicated-card">
-      <p class="dedicated-card-kicker">Milestone 6 · Days 19–21 · Adversarial Tests &amp; 10-Minute Whiteboard Defense</p>
+      <p class="dedicated-card-kicker">Milestone 6 · Adversarial Tests &amp; 10-Minute Whiteboard Defense</p>
       <h3>Prove Every Claim With Executable Tests</h3>
       <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="cap-m6-1"> <strong>Double-Booking Race Test:</strong> Fire 10 parallel <code>POST /api/bookings</code> via <code>Promise.all</code> for one slot—assert exactly 1 returns <code>201</code> and 9 return <code>409</code>.</label></li>
@@ -706,8 +688,9 @@ CREATE POLICY bookings_tenant_isolation ON bookings
     </section>
   </div>
 
-  <h2 id="mock-interview-protocol">6. <code>[MOCK-INTERVIEW]</code> Tag &amp; Communication Assessment Protocol</h2>
-  <p>After finishing <strong>any chapter or topic</strong>, click <strong>Mock Interview Me [Tag]</strong> (available in the top metadata bar of every study chapter and in the quick triggers below) and paste the copied tag into chat to run a live technical + communication mock interview.</p>
+  <h2 id="mock-interview-protocol">Mock interviews</h2>
+  <p>After finishing <strong>any chapter or topic</strong>, click <strong>Mock Interview Me [Tag]</strong> (available in the top metadata bar of every study chapter and in the quick triggers below) and paste the copied tag into chat to practise answering aloud or in writing.</p>
+  <p>For a quick check, ask for one question on the topic you just studied. For a ten-minute mock, ask for up to three questions with one follow-up at a time, then record one technical correction and one change to how you explained it.</p>
 
   <div class="dedicated-weeks-grid">
     <section class="dedicated-card">

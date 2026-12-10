@@ -16,29 +16,28 @@
   function mountHomeSwitcher() {
     var root = document.querySelector('[data-roadmap-switcher]');
     if (!root || root.dataset.mounted) return;
-    root.dataset.mounted = 'true';
-
     var storage = safeStorage();
+    var tablist = root.querySelector('[role="tablist"]');
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-roadmap-tab]'));
-    var panels = Array.prototype.slice.call(document.querySelectorAll('[data-roadmap-panel]'));
-    var status = root.querySelector('[data-roadmap-status]');
-    if (!tabs.length || !panels.length) return;
+    var panels = Array.prototype.slice.call(root.querySelectorAll('[data-roadmap-panel]'));
+    if (!tablist || !tabs.length || !panels.length) return;
 
     function initialMode() {
       var param = new URLSearchParams(window.location.search).get('mode');
       if (validMode(param)) return param;
-      var saved = storage ? storage.getItem(MODE_KEY) : null;
-      if (validMode(saved)) return saved;
+      try {
+        var saved = storage && storage.getItem(MODE_KEY);
+        if (validMode(saved)) return saved;
+      } catch (_) {}
       return 'dedicated';
     }
 
-    function applyMode(mode, announce) {
+    function applyMode(mode) {
       var active = validMode(mode) ? mode : 'dedicated';
       tabs.forEach(function (tab) {
         var selected = tab.getAttribute('data-roadmap-tab') === active;
         tab.setAttribute('aria-selected', String(selected));
         tab.setAttribute('tabindex', selected ? '0' : '-1');
-        tab.classList.toggle('is-active', selected);
       });
       panels.forEach(function (panel) {
         var matches = panel.getAttribute('data-roadmap-panel') === active;
@@ -47,27 +46,27 @@
       if (storage) {
         try { storage.setItem(MODE_KEY, active); } catch (_) {}
       }
-      if (announce && status) {
-        status.textContent = active === 'dedicated'
-          ? 'Showing the Dedicated 6-Week Full-Stack Interview Track.'
-          : 'Showing the Full Reference Bible across all lanes and stacks.';
-      }
     }
 
     tabs.forEach(function (tab, index) {
+      var panel = document.getElementById(tab.getAttribute('aria-controls'));
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
       tab.addEventListener('click', function () {
-        applyMode(tab.getAttribute('data-roadmap-tab'), true);
+        applyMode(tab.getAttribute('data-roadmap-tab'));
       });
       tab.addEventListener('keydown', function (event) {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         event.preventDefault();
         var next = tabs[(index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
         next.focus();
-        applyMode(next.getAttribute('data-roadmap-tab'), true);
+        applyMode(next.getAttribute('data-roadmap-tab'));
       });
     });
 
-    applyMode(initialMode(), false);
+    applyMode(initialMode());
+    tablist.hidden = false;
+    root.dataset.mounted = 'true';
   }
 
   function mountDedicatedChecklist() {

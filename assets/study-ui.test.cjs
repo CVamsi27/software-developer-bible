@@ -191,13 +191,17 @@ test('returning home prioritizes the saved chapter and clearing is reversible',(
  const record={version:1,path:chapter,anchor:'summary',title:'Lexical Environment',section:'Summary',savedAt:Date.now()};
  const dom=boot(html,'/',['study-resume.js'],w=>w.localStorage.setItem('sdb-study-resume-v1',JSON.stringify(record))),d=dom.window.document;
  assert.equal(d.querySelectorAll('.study-loop li').length,4);
- assert.ok(d.querySelector('.home-intro .hero-actions'));
+ const resume = d.querySelector('[data-resume-link]');
+ assert.equal(new URL(resume.href).search, '?resume=1');
+ assert.ok(resume.compareDocumentPosition(d.querySelector('[data-roadmap-tab]')) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING);
  assert.equal(d.querySelector('.home-intro h1').textContent,'Continue your study.');
  assert.equal(d.querySelector('.resume-card').hidden,false);
  d.querySelector('[data-clear-resume]').click();assert.equal(d.querySelector('.resume-card').hidden,true);
- assert.equal(d.querySelector('.home-intro h1').textContent,'Make your next study session count.');
+ assert.equal(d.querySelector('.home-intro h1').textContent,'Full-stack interview prep');
+ assert.equal(d.activeElement, d.querySelector('.resume-feedback button'));
  d.querySelector('.resume-feedback button').click();assert.equal(d.querySelector('.resume-card').hidden,false);
- assert.equal(d.querySelector('.home-intro h1').textContent,'Continue your study.');dom.window.close();
+ assert.equal(d.querySelector('.home-intro h1').textContent,'Continue your study.');
+ assert.equal(d.activeElement, resume);dom.window.close();
 });
 
 test('chapter details moves only the original header badges, leaving lesson badges in place',()=>{
@@ -352,11 +356,24 @@ test('reading progress bar activates when the document scrolls',()=>{
  assert.equal(bar.style.width,'25%');
  dom.window.close();
 });
+test('both study tracks offer working links before the tab switcher mounts', () => {
+ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+ const dom = new JSDOM(html);
+ const d = dom.window.document;
+ assert.equal(d.querySelector('[role="tablist"]').hidden, true);
+ for (const href of ['dedicated-roadmap.html', 'INDEX.html']) {
+  const link = d.querySelector('[data-roadmap-panel] .hero-actions a[href="' + href + '"]');
+  assert.ok(link, href);
+  assert.equal(link.closest('[hidden]'), null);
+ }
+ dom.window.close();
+});
 test('homepage roadmap mode switcher toggles between dedicated and full views and persists choice',()=>{
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8').replace(/^---[\s\S]*?---/, '');
  const dom=boot(html,'/',['roadmap-mode.js']),w=dom.window,d=w.document;
  const dedTab=d.querySelector('[data-roadmap-tab="dedicated"]'),fullTab=d.querySelector('[data-roadmap-tab="full"]');
  const dedPanel=d.querySelector('[data-roadmap-panel="dedicated"]'),fullPanel=d.querySelector('[data-roadmap-panel="full"]');
+ assert.equal(d.querySelector('[role="tablist"]').hidden,false);
  assert.equal(dedTab.getAttribute('aria-selected'),'true');
  assert.equal(dedPanel.hidden,false);
  assert.equal(fullPanel.hidden,true);
@@ -365,6 +382,9 @@ test('homepage roadmap mode switcher toggles between dedicated and full views an
  assert.equal(dedPanel.hidden,true);
  assert.equal(fullPanel.hidden,false);
  assert.equal(w.localStorage.getItem('sdb-roadmap-mode-v1'),'full');
+ fullTab.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}));
+ assert.equal(d.activeElement,dedTab);
+ assert.equal(dedPanel.hidden,false);
  dom.window.close();
  const reloaded=boot(html,'/?mode=dedicated',['roadmap-mode.js'],win=>win.localStorage.setItem('sdb-roadmap-mode-v1','full'));
  assert.equal(reloaded.window.document.querySelector('[data-roadmap-panel="dedicated"]').hidden,false);

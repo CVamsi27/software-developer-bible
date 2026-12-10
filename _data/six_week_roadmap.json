@@ -1,0 +1,58 @@
+{
+  "weeks": [
+    {
+      "number": 1,
+      "title": "JavaScript and TypeScript",
+      "study": "Closures, the event loop, promises, cancellation and type narrowing.",
+      "practice": "Write debounce and a promise combinator from memory. Practise arrays, two pointers and sliding windows.",
+      "build": "Define SlotLedger's booking states in TypeScript and test allowed transitions with in-memory data.",
+      "check": "Explain the order of a timer and a resolved promise, then show a passing booking-state test.",
+      "drill": "round-js-ts"
+    },
+    {
+      "number": 2,
+      "title": "React",
+      "study": "Rendering, state, effect cleanup, forms and server state.",
+      "practice": "Build a debounced search screen. Practise binary search, intervals and stacks.",
+      "build": "Build the SlotLedger slot explorer against fixtures, with loading, empty and error states.",
+      "check": "Demonstrate that an older response cannot overwrite results for a newer search.",
+      "drill": "round-react"
+    },
+    {
+      "number": 3,
+      "title": "APIs and authentication",
+      "study": "Node.js, HTTP contracts, validation, sessions and tenant authorization.",
+      "practice": "Implement a validated endpoint and explain the response for each failure. Practise tree and graph traversal.",
+      "build": "Create the SlotLedger schema and tenant-scoped slots API. Connect the explorer and add authentication.",
+      "check": "Show an end-to-end slots request and a test proving that tenant A cannot read tenant B's data.",
+      "drill": "round-backend-auth"
+    },
+    {
+      "number": 4,
+      "title": "PostgreSQL and caching",
+      "study": "Indexes, execution plans, transactions, locking and Redis cache-aside.",
+      "practice": "Read an execution plan and test two concurrent transactions. Practise heaps and priority queues.",
+      "build": "Implement SlotLedger booking holds, cursor pagination and availability cache invalidation.",
+      "check": "Prove that only one of two concurrent holds succeeds. Explain when the availability cache can be stale.",
+      "drill": "round-sql-cache"
+    },
+    {
+      "number": 5,
+      "title": "System design and reliability",
+      "study": "Queues, idempotency, retries, caching boundaries and system-design trade-offs.",
+      "practice": "Design ticket booking in 35 minutes. Practise backtracking and core dynamic programming.",
+      "build": "Wire mock payment confirmation and the outbox worker into SlotLedger. Complete checkout and the admin view.",
+      "check": "Demonstrate that replaying a payment event produces one confirmation and one outbox event.",
+      "drill": "round-system-design"
+    },
+    {
+      "number": 6,
+      "title": "Interview rehearsal",
+      "study": "Project walkthroughs, behavioral stories and timed technical screens.",
+      "practice": "Rework missed problems, practise a ten-minute project defense and rehearse two stories grounded in your work.",
+      "build": "Finish SlotLedger's failure-path tests and prepare a short demo with a reproducible setup.",
+      "check": "Run a timed mock and record one technical gap, one communication fix and the next practice task.",
+      "drill": "mock-interview-protocol"
+    }
+  ]
+}

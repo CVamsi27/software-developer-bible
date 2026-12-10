@@ -34,18 +34,12 @@ title: Software Developer Bible
         </div>
       </div>
       <ol class="week-list" aria-label="Six-week syllabus">
+        {% for week in site.data.six_week_roadmap.weeks %}
         <li>
-          <span class="week-range">Weeks 1–2</span>
-          <div><a class="week-topic" href="dedicated-roadmap.html#six-week-syllabus">JavaScript, TypeScript &amp; React</a><a href="dedicated-roadmap.html#round-react">React coding prompts</a></div>
+          <span class="week-range">Week {{ week.number }}</span>
+          <div><a class="week-topic" href="dedicated-roadmap.html#week-{{ week.number }}">{{ week.title | escape }}</a></div>
         </li>
-        <li>
-          <span class="week-range">Weeks 3–4</span>
-          <div><a class="week-topic" href="dedicated-roadmap.html#round-backend-auth">APIs, authentication &amp; data</a><a href="dedicated-roadmap.html#round-sql-cache">PostgreSQL drills</a></div>
-        </li>
-        <li>
-          <span class="week-range">Weeks 5–6</span>
-          <div><a class="week-topic" href="dedicated-roadmap.html#round-system-design">System design &amp; algorithms</a><a href="dedicated-roadmap.html#dsa-problem-set">60 algorithm problems</a></div>
-        </li>
+        {% endfor %}
       </ol>
     </div>
     <nav class="track-tools" aria-label="Study plan resources">

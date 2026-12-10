@@ -69,7 +69,7 @@ PAGE = """<!DOCTYPE html>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="{THEME_SRC}"></script>
 <link rel="stylesheet" href="assets/search-ui.css?v=study-flow-23">
-<link rel="stylesheet" href="assets/reading-ui.css?v=study-flow-27">
+<link rel="stylesheet" href="assets/reading-ui.css?v=study-flow-28">
 <link rel="stylesheet" href="assets/reference-reader.css?v=reference-23">
 <script src="assets/study-state.js" defer></script>
 <script src="assets/roadmap-return.js?v=study-flow-19" defer></script>

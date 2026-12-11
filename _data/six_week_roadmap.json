@@ -17,12 +17,17 @@
         "title": "Booking rules with a clock",
         "scenario": "A hold expires at exactly 10:05. Your model needs one rule for a payment that arrives at that boundary.",
         "steps": [
-          "Create a TypeScript project with a test command. Write a small transition function that accepts the current state, an action and a timestamp supplied by the caller.",
+          "Run the TypeScript starter, then extend its transition function and tests. Supply the timestamp from the caller so the rule can be exercised at an exact deadline.",
           "Write the expected state table before implementing. Cover a valid confirmation before expiry, rejection at expiry, and repeated or invalid actions that leave state unchanged.",
           "Run the same tests with a shorter hold to expose an implementation that hardcodes the duration."
         ],
         "evidence": "Save the state-transition test, its command and the output from the expiry-boundary run.",
         "changedCase": "Move the payment one millisecond earlier. Predict the change before running the test."
+      },
+      "hiring": {
+        "requirement": "JavaScript and TypeScript fundamentals",
+        "artifact": "A booking-state test you added, with an expiry prediction and the command to reproduce it.",
+        "action": "Apply to eligible roles using a real work example you can explain. Add the test once you can walk through it."
       }
     },
     {
@@ -43,6 +48,11 @@
         ],
         "evidence": "Save the out-of-order response test and a short clip showing loading, retry and the final result.",
         "changedCase": "Switch dates while the first request is failing. Explain which request owns the error state."
+      },
+      "hiring": {
+        "requirement": "React forms, accessibility and async UI",
+        "artifact": "A mobile booking clip and a test showing that a stale response cannot replace the current search.",
+        "action": "Tailor a frontend application to one feature you built or fixed. Link the clip once it is ready."
       }
     },
     {
@@ -63,6 +73,11 @@
         ],
         "evidence": "Save a clean migration run and integration results for allowed reads, cross-tenant isolation and customer ownership.",
         "changedCase": "Reuse a pooled database connection across two tenant transactions. Assert that a transaction with no tenant context sees no booking rows."
+      },
+      "hiring": {
+        "requirement": "REST API design, authentication and data ownership",
+        "artifact": "A request trace from browser to database and tests for allowed access, a wrong school and a wrong customer.",
+        "action": "For a .NET role, explain the same request in ASP.NET Core using validation, authorization and persistence. A small C# endpoint with one test can back up the explanation."
       }
     },
     {
@@ -70,7 +85,7 @@
       "title": "PostgreSQL and caching",
       "study": "Indexes, execution plans, transactions, locking and Redis cache-aside.",
       "practice": "Read an execution plan and test two concurrent transactions. Practise heaps and priority queues.",
-      "build": "Implement SlotLedger booking holds, cursor pagination and availability cache invalidation.",
+      "build": "Implement concurrent booking holds and compare two PostgreSQL query plans. Add cursor pagination and a Redis cache only after the write is safe.",
       "check": "Prove that only one of two concurrent holds succeeds. Explain when the availability cache can be stale.",
       "drill": "round-sql-cache",
       "lab": {
@@ -79,10 +94,15 @@
         "steps": [
           "On two independent database connections, start two booking requests together with distinct idempotency keys. Read the database after both responses.",
           "Repeat an identical request with the same key, then reuse that key with a different slot. Record the difference in API behavior.",
-          "Compare query plans on identical seeded data before and after adding the index. Then disable local Redis and verify that the booking decision still uses PostgreSQL."
+          "Compare query plans on identical seeded data before and after adding the index. If you add Redis, disable it and verify that the booking decision still uses PostgreSQL."
         ],
         "evidence": "Save the race-test output, the resulting booking row count, and both query plans with dataset size and buffers read.",
         "changedCase": "Let the winning hold expire and repeat the race. Describe how the service retires the expired row."
+      },
+      "hiring": {
+        "requirement": "PostgreSQL, concurrency and query performance",
+        "artifact": "The two-request race result, the final booking row count and a before-and-after query plan on the same seeded dataset.",
+        "action": "Use the race test for full-stack roles that own data writes. Explain where the database enforces the rule."
       }
     },
     {
@@ -90,7 +110,7 @@
       "title": "System design and reliability",
       "study": "Queues, idempotency, retries, caching boundaries and system-design trade-offs.",
       "practice": "Design ticket booking in 35 minutes. Practise backtracking and core dynamic programming.",
-      "build": "Wire mock payment confirmation and the outbox worker into SlotLedger. Complete checkout and the admin view.",
+      "build": "Prove replay and worker recovery with simulated captures, then connect hosted test checkout and the staff payment review screen.",
       "check": "Demonstrate that replaying a payment event produces one confirmation and one outbox event.",
       "drill": "round-system-design",
       "lab": {
@@ -103,6 +123,11 @@
         ],
         "evidence": "Save the replay and crash-recovery test results, including the event ID and the receiver's final receipt count.",
         "changedCase": "Let the original worker finish after a new worker claims its expired lease. Check which worker may acknowledge the attempt."
+      },
+      "hiring": {
+        "requirement": "Payment integration, retries and background work",
+        "artifact": "Test-mode checkout and an automated replay or recovery test that shows one recorded outcome.",
+        "action": "For an early-stage team or contract, use one failure demo to show how you would handle a payment or notification integration."
       }
     },
     {
@@ -123,7 +148,16 @@
         ],
         "evidence": "Save the setup commands, a passing smoke test, the backlog recovery log and one follow-up from the walkthrough.",
         "changedCase": "Explain what signal would tell you that the API is healthy while the notification worker is stuck."
+      },
+      "hiring": {
+        "requirement": "End-to-end ownership and communication",
+        "artifact": "A shareable synthetic demo, clean-checkout setup, one release or recovery test and a short walkthrough of your own decisions.",
+        "action": "Bring one relevant artifact to each interview. Update your application or next mock with the specific feedback you received."
       }
     }
-  ]
+  ],
+  "hiring": {
+    "match": "Find a current posting and check level, location, work authorization and contract terms. Pick one core requirement and attach a work example you can explain or a finished SlotLedger artifact. Ask about unclear requirements before spending time on a take-home.",
+    "review": "Start applying in Week 1. Each week review submissions and replies. If eligible applications get few replies, revisit role selection and the first CV bullet. If screens stall, repeat the exact exercise or explanation that broke down."
+  }
 }

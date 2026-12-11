@@ -10673,12 +10673,12 @@
     },
     {
       "path": "examples/slotledger/README.md",
-      "sha256": "e30e9a6f146b03d3c9dcb32ff30953705a07156055e4b8f1ad1fd74e9e74d8c2",
+      "sha256": "ebf035b4cf0b523a037d6dbe1674ca5a90d0a4d0c1c47bc754ee3f24e500fe24",
       "status": "reviewed",
       "reviewer": "Codex",
       "reviewDate": "2026-12-11",
       "fullContentRead": true,
-      "notes": "Read the complete starter guide and checked its setup, demo output, unit tests and strict typecheck against a clean Node 24 copy. Later week integration checks are learner acceptance targets.",
+      "notes": "Read the complete starter guide. Rechecked its six tests, demo and strict typecheck. Checked the guest route and test checkout build order against the roadmap and the boundary between simulated and pilot evidence.",
       "findings": []
     },
     {

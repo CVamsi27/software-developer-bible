@@ -15898,18 +15898,18 @@
    "notes": "Initial creation of docs/ROADMAP.md for platform engineering roadmap."
   },
   "examples/slotledger/README.md": {
-   "sha256": "e30e9a6f146b03d3c9dcb32ff30953705a07156055e4b8f1ad1fd74e9e74d8c2",
-   "lines": 85,
+   "sha256": "ebf035b4cf0b523a037d6dbe1674ca5a90d0a4d0c1c47bc754ee3f24e500fe24",
+   "lines": 91,
    "genre": "operational",
    "status": "read",
    "reviewed": "2026-12-11",
    "evidence": {
-    "current": "Executed the documented demo, six tests and strict typecheck on Node 24 using a clean starter copy.",
-    "readable": "Full read of 85 lines. Each week has an ordered build sequence and a pass condition.",
-    "concise": "760 words. The commands and tests lead the guide, followed by one acceptance checkpoint per week.",
-    "focused": "Canonical setup and validation guide for the runnable starter. The product brief carries the workflow and pricing evidence.",
-    "fast": "no page-weight measurement in the standing ledger. The rendered guide has no custom media or runtime scripts of its own.",
-    "best": "The six unit tests cover deadline, retry and bad-input failure cases. The guide limits the starter to one hold and leaves database and provider behavior to later integration tests."
+    "current": "Executed the six booking tests, the demo and the strict typecheck after a clean Node 24 dependency install.",
+    "readable": "Full read of 91 lines. The guide establishes staff access before guest browsing and simulated capture before provider test checkout.",
+    "concise": "927 words. Each build stage ends with a pass condition, and the sample guide reuses artifacts from those stages.",
+    "focused": "Canonical starter setup and validation. The product brief owns pilot and pricing decisions, while the roadmap owns role matching.",
+    "fast": "no page-weight measurement in the standing ledger. The guide uses text and links with the shared page layout.",
+    "best": "The starter is limited to one booking. Six tests cover expiry and invalid captures; later checks guide verification at the guest-access and provider boundaries."
    }
   }
  },

@@ -3,9 +3,9 @@
   "scope": "Current non-ignored Markdown, excluding generated/vendor trees",
   "method": "Structure is machine-inspected; semantic review requires explicit exact-hash evidence.",
   "totals": {
-    "reviewed": 993
+    "reviewed": 994
   },
-  "files": 993,
+  "files": 994,
   "orphanedReviewPaths": [],
   "entries": [
     {
@@ -31071,7 +31071,7 @@
     },
     {
       "path": "INDEX.md",
-      "sha256": "4349241ab568f5ec12a2928d3d98b419880a972c8e8307bf51b026bd4c7d6bea",
+      "sha256": "bc9024f73f07bf1c04bed07bc90294199750bcdfaed2be400e7bea99e9ffa8ad",
       "genre": "learning-index",
       "status": "reviewed",
       "structure": {
@@ -31089,18 +31089,18 @@
       },
       "review": {
         "path": "INDEX.md",
-        "sha256": "4349241ab568f5ec12a2928d3d98b419880a972c8e8307bf51b026bd4c7d6bea",
+        "sha256": "bc9024f73f07bf1c04bed07bc90294199750bcdfaed2be400e7bea99e9ffa8ad",
         "status": "reviewed",
         "reviewer": "root",
-        "reviewDate": "2026-12-07",
+        "reviewDate": "2026-12-11",
         "fullContentRead": true,
-        "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 207 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md.",
+        "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 207 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md. 2026-12-11: Verified generated corpus count change against the prior reviewed text.",
         "findings": []
       }
     },
     {
       "path": "README.md",
-      "sha256": "9e3fa93eb75a872b342ea6d538a1817fccd926583716160639bb28ef9312d46a",
+      "sha256": "38720b8c44a14877ab561a63e6107fd8ff6e899b21d3b1a8cdd40f821518efe4",
       "genre": "operational-or-project",
       "status": "reviewed",
       "structure": {
@@ -31119,12 +31119,12 @@
       },
       "review": {
         "path": "README.md",
-        "sha256": "9e3fa93eb75a872b342ea6d538a1817fccd926583716160639bb28ef9312d46a",
+        "sha256": "38720b8c44a14877ab561a63e6107fd8ff6e899b21d3b1a8cdd40f821518efe4",
         "status": "reviewed",
         "reviewer": "root",
-        "reviewDate": "2026-12-07",
+        "reviewDate": "2026-12-11",
         "fullContentRead": true,
-        "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 113 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md.",
+        "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 113 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md. 2026-12-11: Verified generated corpus count change against the prior reviewed text.",
         "findings": []
       }
     },
@@ -31168,7 +31168,7 @@
     },
     {
       "path": "contributing.md",
-      "sha256": "2159d4941201f002a4240e897626989df798cc17255ffc2289eadf6f9bd6313b",
+      "sha256": "f193668b567fa061985ec2eb98d5ac36e9a3c5c09e95fd048eb50d489ed2e94f",
       "genre": "operational-or-project",
       "status": "reviewed",
       "structure": {
@@ -31196,12 +31196,12 @@
       },
       "review": {
         "path": "contributing.md",
-        "sha256": "2159d4941201f002a4240e897626989df798cc17255ffc2289eadf6f9bd6313b",
+        "sha256": "f193668b567fa061985ec2eb98d5ac36e9a3c5c09e95fd048eb50d489ed2e94f",
         "status": "reviewed",
         "reviewer": "root",
-        "reviewDate": "2026-12-07",
+        "reviewDate": "2026-12-11",
         "fullContentRead": true,
-        "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 948 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md.",
+        "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 948 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md. 2026-12-11: Verified generated corpus count change against the prior reviewed text.",
         "findings": []
       }
     },
@@ -32916,7 +32916,7 @@
     },
     {
       "path": "docs/verification-gates.md",
-      "sha256": "46869dc2d383d5154e693b9fe640eb4d489a82907713ea8a6b610935fde779a5",
+      "sha256": "54bd3fbe780c8bb866bf5f87a870cb7bc5a1ceb02454c23b2f1ec091dc563739",
       "genre": "operational-or-project",
       "status": "reviewed",
       "structure": {
@@ -32931,18 +32931,49 @@
       },
       "review": {
         "path": "docs/verification-gates.md",
-        "sha256": "46869dc2d383d5154e693b9fe640eb4d489a82907713ea8a6b610935fde779a5",
+        "sha256": "54bd3fbe780c8bb866bf5f87a870cb7bc5a1ceb02454c23b2f1ec091dc563739",
         "status": "reviewed",
         "reviewer": "root",
-        "reviewDate": "2026-12-07",
+        "reviewDate": "2026-12-11",
         "fullContentRead": true,
-        "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 137 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md.",
+        "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 137 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md. 2026-12-11: Verified generated corpus count change against the prior reviewed text.",
+        "findings": []
+      }
+    },
+    {
+      "path": "examples/slotledger/README.md",
+      "sha256": "e30e9a6f146b03d3c9dcb32ff30953705a07156055e4b8f1ad1fd74e9e74d8c2",
+      "genre": "learning-or-reference",
+      "status": "reviewed",
+      "structure": {
+        "headings": [
+          "Run the first slice",
+          "Week 1 · Own the booking rules",
+          "Week 2 · Build mobile booking",
+          "Week 3 · Give the school a workspace",
+          "Week 4 · Keep the last slot safe",
+          "Week 5 · Add test checkout and payment review",
+          "Week 6 · Rehearse the pilot"
+        ],
+        "code_fences": 1,
+        "revision_questions": 0,
+        "has_summary": false,
+        "has_first_principles": false
+      },
+      "review": {
+        "path": "examples/slotledger/README.md",
+        "sha256": "e30e9a6f146b03d3c9dcb32ff30953705a07156055e4b8f1ad1fd74e9e74d8c2",
+        "status": "reviewed",
+        "reviewer": "Codex",
+        "reviewDate": "2026-12-11",
+        "fullContentRead": true,
+        "notes": "Read the complete starter guide and checked its setup, demo output, unit tests and strict typecheck against a clean Node 24 copy. Later week integration checks are learner acceptance targets.",
         "findings": []
       }
     },
     {
       "path": "lanes/INDEX.md",
-      "sha256": "dc8e8c4ebfed6d9e8def25e5590e5d03c2599dcce038acf58f245cc7eda4c7ec",
+      "sha256": "81cd594f6776f83712a899384b9e96f21b9bf07a9905bd3c0c4ef2e250134390",
       "genre": "learning-index",
       "status": "reviewed",
       "structure": {
@@ -32959,12 +32990,12 @@
       },
       "review": {
         "path": "lanes/INDEX.md",
-        "sha256": "dc8e8c4ebfed6d9e8def25e5590e5d03c2599dcce038acf58f245cc7eda4c7ec",
+        "sha256": "81cd594f6776f83712a899384b9e96f21b9bf07a9905bd3c0c4ef2e250134390",
         "status": "reviewed",
         "reviewer": "root",
-        "reviewDate": "2026-12-07",
+        "reviewDate": "2026-12-11",
         "fullContentRead": true,
-        "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 37 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md.",
+        "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 37 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md. 2026-12-11: Verified generated corpus count change against the prior reviewed text.",
         "findings": []
       }
     },

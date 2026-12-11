@@ -407,3 +407,39 @@ test('dedicated roadmap checklist persists progress and resets cleanly',()=>{
  assert.match(w.StudyMockInterview.buildPrompt('Event Loop','/test'),/\[MOCK-INTERVIEW\] Topic: Event Loop/);
  dom.window.close();
 });
+
+test('SlotLedger demo keeps an unverified payment pending and confirms one booking on receipt', () => {
+ const html=fs.readFileSync(path.join(root,'slotledger-product.html'),'utf8');
+ const dom=boot(html,'/slotledger-product.html',['slotledger-demo.js']);
+ const d=dom.window.document;
+ d.querySelector('input[name="demo-slot"]').click();
+ d.querySelector('[data-slotledger-hold]').click();
+ d.querySelector('[data-payment-event="pending"]').click();
+ assert.equal(d.querySelector('[data-booking-state]').textContent,'Awaiting payment verification');
+ assert.equal(d.querySelector('[data-studio-status]').textContent,'Pending');
+ const verified=d.querySelector('[data-payment-event="verified"]');
+ verified.click();
+ verified.click();
+ assert.equal(d.querySelector('[data-booking-state]').textContent,'Booking confirmed');
+ assert.equal(d.querySelector('[data-studio-status]').textContent,'Confirmed');
+ assert.equal(d.querySelectorAll('[data-demo-booking]').length,1);
+ dom.window.close();
+});
+
+test('SlotLedger demo routes a late payment to review and keeps the appointment unconfirmed', () => {
+ const html=fs.readFileSync(path.join(root,'slotledger-product.html'),'utf8');
+ const dom=boot(html,'/slotledger-product.html',['slotledger-demo.js']);
+ const d=dom.window.document;
+ d.querySelector('input[name="demo-slot"]').click();
+ d.querySelector('[data-slotledger-hold]').click();
+ d.querySelector('[data-payment-event="expired"]').click();
+ assert.equal(d.querySelector('[data-booking-state]').textContent,'Time released');
+ assert.equal(d.querySelector('[data-payment-event="verified"]').disabled,true);
+ d.querySelector('[data-payment-event="late"]').click();
+ assert.equal(d.querySelector('[data-booking-state]').textContent,'Payment needs review');
+ assert.equal(d.querySelector('[data-studio-status]').textContent,'Review payment');
+ d.querySelector('[data-slotledger-reset]').click();
+ assert.equal(d.querySelector('[data-booking-state]').textContent,'Choose a time');
+ assert.equal(d.querySelector('[data-demo-booking]').hidden,true);
+ dom.window.close();
+});

@@ -8,7 +8,18 @@
       "practice": "Write debounce and a promise combinator from memory. Practise arrays, two pointers and sliding windows.",
       "build": "Define SlotLedger's booking states in TypeScript and test allowed transitions with in-memory data.",
       "check": "Explain the order of a timer and a resolved promise, then show a passing booking-state test.",
-      "drill": "round-js-ts"
+      "drill": "round-js-ts",
+      "lab": {
+        "title": "Booking rules with a clock",
+        "scenario": "A hold expires at exactly 10:05. Your model needs one rule for a payment that arrives at that boundary.",
+        "steps": [
+          "Create a TypeScript project with a test command. Write a small transition function that accepts the current state, an action and a timestamp supplied by the caller.",
+          "Write the expected state table before implementing. Cover a valid confirmation before expiry, rejection at expiry, and repeated or invalid actions that leave state unchanged.",
+          "Run the same tests with a shorter hold to expose an implementation that hardcodes the duration."
+        ],
+        "evidence": "Save the state-transition test, its command and the output from the expiry-boundary run.",
+        "changedCase": "Move the payment one millisecond earlier. Predict the change before running the test."
+      }
     },
     {
       "number": 2,
@@ -17,7 +28,18 @@
       "practice": "Build a debounced search screen. Practise binary search, intervals and stacks.",
       "build": "Build the SlotLedger slot explorer against fixtures, with loading, empty and error states.",
       "check": "Demonstrate that an older response cannot overwrite results for a newer search.",
-      "drill": "round-react"
+      "drill": "round-react",
+      "lab": {
+        "title": "Search that handles out-of-order results",
+        "scenario": "A user types Monday, then Tuesday. The Monday request finishes last.",
+        "steps": [
+          "Build the slot explorer with a fixture-backed data source that can succeed, return an empty result or fail on demand.",
+          "Write a React test that controls the order in which the two responses resolve. Assert that only the Tuesday results render.",
+          "Cancel obsolete work when possible and ignore stale responses even when the data source cannot cancel. Add one keyboard navigation check."
+        ],
+        "evidence": "Save the out-of-order response test and a short clip showing loading, retry and the final result.",
+        "changedCase": "Switch dates while the first request is failing. Explain which request owns the error state."
+      }
     },
     {
       "number": 3,
@@ -26,7 +48,18 @@
       "practice": "Implement a validated endpoint and explain the response for each failure. Practise tree and graph traversal.",
       "build": "Create the SlotLedger schema and tenant-scoped slots API. Connect the explorer and add authentication.",
       "check": "Show an end-to-end slots request and a test proving that tenant A cannot read tenant B's data.",
-      "drill": "round-backend-auth"
+      "drill": "round-backend-auth",
+      "lab": {
+        "title": "Tenant-scoped API with real PostgreSQL",
+        "scenario": "Two tenants have slots on the same date. A signed-in request should only return the slots for its tenant.",
+        "steps": [
+          "Run a fresh migration against local PostgreSQL and seed two synthetic tenants. Read the API identity from the authenticated session.",
+          "Connect the React explorer and query slots under that tenant identity. Run booking-policy tests with the restricted application role.",
+          "Give the same tenant two customer identities. Verify list results include only bookings owned by the caller for the customer role."
+        ],
+        "evidence": "Save a clean migration run and integration results for allowed reads, cross-tenant isolation and customer ownership.",
+        "changedCase": "Reuse a pooled database connection across two tenant transactions. Assert that a transaction with no tenant context sees no booking rows."
+      }
     },
     {
       "number": 4,
@@ -35,7 +68,18 @@
       "practice": "Read an execution plan and test two concurrent transactions. Practise heaps and priority queues.",
       "build": "Implement SlotLedger booking holds, cursor pagination and availability cache invalidation.",
       "check": "Prove that only one of two concurrent holds succeeds. Explain when the availability cache can be stale.",
-      "drill": "round-sql-cache"
+      "drill": "round-sql-cache",
+      "lab": {
+        "title": "Concurrent booking and measurable reads",
+        "scenario": "Two buyers attempt to hold the last available slot. A cached screen may still say it is open.",
+        "steps": [
+          "On two independent database connections, start two booking requests together with distinct idempotency keys. Read the database after both responses.",
+          "Repeat an identical request with the same key, then reuse that key with a different slot. Record the difference in API behavior.",
+          "Compare query plans on identical seeded data before and after adding the index. Then disable local Redis and verify that the booking decision still uses PostgreSQL."
+        ],
+        "evidence": "Save the race-test output, the resulting booking row count, and both query plans with dataset size and buffers read.",
+        "changedCase": "Let the winning hold expire and repeat the race. Describe how the service retires the expired row."
+      }
     },
     {
       "number": 5,
@@ -44,7 +88,18 @@
       "practice": "Design ticket booking in 35 minutes. Practise backtracking and core dynamic programming.",
       "build": "Wire mock payment confirmation and the outbox worker into SlotLedger. Complete checkout and the admin view.",
       "check": "Demonstrate that replaying a payment event produces one confirmation and one outbox event.",
-      "drill": "round-system-design"
+      "drill": "round-system-design",
+      "lab": {
+        "title": "Payment replay and worker recovery",
+        "scenario": "A simulated payment arrives twice. The worker delivers the notice and exits before saving its acknowledgement.",
+        "steps": [
+          "Send a valid synthetic payment event and its duplicate. Assert one confirmed booking and one outbox row.",
+          "Simulate a worker crash after the receiver commits but before the worker marks the event sent. Retry after the lease expires with the same outbox event ID.",
+          "Send a payment after the hold expires. Record a reconciliation outcome while leaving the booking unchanged."
+        ],
+        "evidence": "Save the replay and crash-recovery test results, including the event ID and the receiver's final receipt count.",
+        "changedCase": "Let the original worker finish after a new worker claims its expired lease. Check which worker may acknowledge the attempt."
+      }
     },
     {
       "number": 6,
@@ -53,7 +108,18 @@
       "practice": "Rework missed problems, practise a ten-minute project defense and rehearse two stories grounded in your work.",
       "build": "Finish SlotLedger's failure-path tests and prepare a short demo with a reproducible setup.",
       "check": "Run a timed mock and record one technical gap, one communication fix and the next practice task.",
-      "drill": "mock-interview-protocol"
+      "drill": "mock-interview-protocol",
+      "lab": {
+        "title": "Release rehearsal and incident explanation",
+        "scenario": "A second engineer has a clean checkout and reports that confirmed bookings are missing notifications.",
+        "steps": [
+          "Write a setup guide that starts an empty database, runs migrations and seeds synthetic data. Give it a clean-checkout rehearsal.",
+          "Stop the worker, confirm a booking and inspect the outbox and structured logs. Restart the worker and show that the backlog drains.",
+          "Add a short troubleshooting runbook, a request trace and a ten-minute walkthrough. Label all measurements with their local setup and dataset."
+        ],
+        "evidence": "Save the setup commands, a passing smoke test, the backlog recovery log and one follow-up from the walkthrough.",
+        "changedCase": "Explain what signal would tell you that the API is healthy while the notification worker is stuck."
+      }
     }
   ]
 }

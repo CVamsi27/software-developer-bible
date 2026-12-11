@@ -49,8 +49,8 @@ Money is stored in integer paise. Time is passed as milliseconds so tests can ex
 
 1. Add `apps/api` and a PostgreSQL migration directory. Run the migration against a fresh local database.
 2. Seed two fictional schools. Let an authorized staff member publish slots for one paid trial.
-3. Connect the parent-facing slot list to the database. Keep school and teacher identity scoped to the booking link.
-4. Run integration tests for a staff member’s own records, a second school's records, and a reused connection with no tenant context.
+3. Verify tenant and customer isolation on the authenticated API. Run integration tests for allowed reads, cross-school reads, another customer's booking, and a reused connection with no tenant context.
+4. Connect the parent-facing slot list to a guest route for the published trial. Check that it exposes the lesson details, price and availability for the school in the link. Keep staff and booking records behind authorization.
 
 **Pass when** staff can publish a trial, the parent sees its slots, and the restricted database role keeps the schools isolated.
 
@@ -59,16 +59,16 @@ Money is stored in integer paise. Time is passed as milliseconds so tests can ex
 1. Make PostgreSQL the authority for a hold. Put the slot lock, stale-hold handling and write in the same transaction.
 2. Run two requests on independent database connections for the same slot. Assert one active booking in the database.
 3. Check identical retries and changed-slot reuse of an idempotency key.
-4. Save before-and-after query plans for the same seeded data. Check that a Redis outage leaves the hold decision available.
+4. Save before-and-after query plans for the same seeded data. If you add Redis, check that its outage leaves the hold decision available.
 
 **Pass when** one successful response corresponds to one active booking and retries return the prior result without creating another hold.
 
 ## Week 5 · Add test checkout and payment review
 
-1. Add a hosted checkout adapter in the provider's test mode. Bind the provider reference to the booking and quoted amount.
-2. Verify captures in the server adapter before calling the domain. A browser redirect prompts a status check.
-3. Store the confirmation and notification work together. Add a staff view for late and mismatched payments.
-4. Test an unpaid expiry, payment replay, out-of-order events and a worker crash after the receiver accepts a notice.
+1. Start with simulated events. Verify the capture before calling the domain. Store the confirmation and notification work in the same transaction.
+2. Test an unpaid expiry, payment replay, out-of-order events and a worker crash after the receiver accepts a notice.
+3. Connect hosted test checkout. Bind the provider reference to the booking and quoted amount. Use a booking-scoped credential to load status from the server after refresh or checkout return.
+4. Add a staff view for late and mismatched payments. Test that status access for one booking cannot read another booking.
 
 **Pass when** one eligible capture confirms the lesson, late or mismatched captures are visible to staff, and a retried notification has one receiver-side effect.
 
@@ -82,4 +82,10 @@ Money is stored in integer paise. Time is passed as milliseconds so tests can ex
 
 **Pass when** a second person can run the workflow, the payment results agree with the provider log, and you have evidence to decide whether to run a paid pilot.
 
-See the [product brief](../../slotledger-product.html) for the screen states, pilot design and price experiment, and the [engineering roadmap](../../dedicated-roadmap.html) for the weekly lab references.
+## Prepare a project sample for interviews
+
+Publish a synthetic demo or a short recording and one link to the relevant test or pull request. Include the setup command and a brief architecture diagram that follows a request from the browser to the database. Show one failure case, the check you used and the design decision it changed. Describe your own contribution and label fixture, provider test-mode and pilot results accurately. Check that a reviewer can open every link without seeing customer data or credentials.
+
+Use the role matches in the [six-week roadmap](../../dedicated-roadmap.html) to choose one artifact for each application. For an API role, show the request trace and authorization test. For a frontend role, show the mobile flow and stale-response test. During the walkthrough, rerun one check and explain what would happen if you changed one assumption.
+
+See the [product brief](../../slotledger-product.html) for the screen states, pilot design and price experiment.

@@ -8,6 +8,7 @@ title: Six-week full-stack roadmap
 
   <nav class="track-tools" aria-label="Roadmap resources">
     <a href="#daily-loop">Daily routine</a>
+    <a href="#role-match">Match a job</a>
     <a href="#capstone-project">SlotLedger project</a>
     <a href="#dsa-problem-set">Algorithm practice</a>
     <a href="#mock-interview-protocol">Mock interview</a>
@@ -30,7 +31,20 @@ title: Six-week full-stack roadmap
 
   <h2 id="daily-loop">Daily routine</h2>
   <p>Read one chapter from your week, practise it without notes, and use it in SlotLedger. Apply to matched roles alongside your study. At the end of the day, explain one decision or bring it to a <a href="#mock-interview-protocol">ten-minute mock</a>. Use Saturday to review weak spots and keep Sunday free.</p>
-  <p>Start with JavaScript behavior you can observe in code. Save V8 compiler internals, distributed consensus and infrastructure deep dives for later.</p>
+  <p>Start with the week’s lab and its check. Read the chapters you need to finish it. Use the hard problem bank after the weekly check passes or when a scheduled interview covers those problems. Save V8 compiler internals, distributed consensus and infrastructure deep dives for later.</p>
+
+  <h2 id="role-match">Match a job requirement to your work</h2>
+  <p>{{ site.data.six_week_roadmap.hiring.match | escape }}</p>
+  <p>{{ site.data.six_week_roadmap.hiring.review | escape }}</p>
+  <div class="dedicated-weeks-grid">
+    {% for week in site.data.six_week_roadmap.weeks %}
+    <section class="dedicated-card" id="role-match-week-{{ week.number }}">
+      <h3><a href="#slotledger-week-{{ week.number }}">Week {{ week.number }} · {{ week.hiring.requirement | escape }}</a></h3>
+      <p><strong>Evidence to share</strong> {{ week.hiring.artifact | escape }}</p>
+      <p><strong>Application action</strong> {{ week.hiring.action | escape }}</p>
+    </section>
+    {% endfor %}
+  </div>
 
   <div class="dedicated-top-bar">
     <div class="dedicated-progress-box" aria-live="polite">
@@ -94,6 +108,7 @@ title: Six-week full-stack roadmap
       <p class="dedicated-card-kicker">Week 3</p>
       <h3 id="week-3">Backend REST APIs, NestJS &amp; Auth (14 chapters)</h3>
       <p class="dedicated-card-note">Master HTTP contracts, middleware/guards, session vs JWT trade-offs, and core web vulnerabilities.</p>
+      <p class="dedicated-card-note">For a React/.NET opening, trace one REST request through ASP.NET Core and write a test for one rejected request. Keep the rest of SlotLedger on the stack you picked. <a href="https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-web-api?view=aspnetcore-10.0">Microsoft’s ASP.NET Core API tutorial</a></p>
       <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="ch-node-loop"> <a href="20-backend/20.1-node.js/01-runtime-and-async/20.1.1.01-event-loop.html">Node.js Event Loop &amp; Blocking</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-nest-di"> <a href="20-backend/20.2-nestjs/01-core-architecture/20.2.1.04-dependency-injection.html">NestJS Dependency Injection</a></label></li>
@@ -455,6 +470,7 @@ title: Six-week full-stack roadmap
   <p><a href="{{ site.data.six_week_roadmap.product.path }}">Open the product brief and interactive demo</a> for the pilot scope, screen states, pricing experiment and release checks. Build the labs with two synthetic schools and simulated payments before connecting a pilot school’s payment provider.</p>
   <p>Use TypeScript throughout, React for the browser, and Node with Express or NestJS for the API. Start Week 1 with a single TypeScript package. Add a browser app in Week 2. Add PostgreSQL migrations and an API in Week 3. Add Redis and a worker only when their labs need them.</p>
   <p>Make one failing test or reproducible example for each lab before implementing the feature. Save the command, observed output, fix and changed-case result alongside the relevant commit. Keep the first implementation small enough to explain every state change.</p>
+  <p>The minimum pilot is one school publishing a trial, a parent booking it, and staff seeing the confirmed lesson or resolving a payment exception. Start with the checked booking workflow. Add a cache, advanced pagination or a separate C# exercise when it serves a measured need or an upcoming interview.</p>
 
   <div class="dedicated-weeks-grid">
     {% for week in site.data.six_week_roadmap.weeks %}
@@ -575,7 +591,8 @@ CREATE POLICY bookings_tenant_isolation ON bookings
   <p>Use a parameterized call to <code>set_config('app.tenant_id', $1, true)</code> after opening each tenant transaction. The last argument makes the setting transaction-local. Execute every query for that request on the same checked-out connection. A missing or reset tenant setting denies access to booking rows.</p>
   <p>Compare the same query and representative parameters on the same fixture data before and after an index change. Capture actual rows, buffers and timings. PostgreSQL may choose a sequential scan for a small table or a wide result, so explain the observed plan.</p>
 
-  <h3>API contract</h3>
+  <h3>API contract for the authenticated labs</h3>
+  <p>The product adds a guest route for published trial availability. Return only the public lesson details, price and open times for the school in the shared link. After a guest creates a hold, use a separate, expiring credential scoped to that booking to read its status or return from checkout. Keep staff routes behind tenant authorization.</p>
   <p>Derive the caller's tenant and role from the session. Registration creates customer accounts for seeded tenants in the local build. Use one test currency throughout. Booking, cancellation and simulated payment confirmation acquire the same slot lock before reading the booking. Take the expiry decision using database time after acquiring that lock.</p>
   <table>
     <thead>
@@ -599,7 +616,8 @@ CREATE POLICY bookings_tenant_isolation ON bookings
   <p>Within one transaction, store the payment event and either confirm the hold and insert an outbox event, or record a reconciliation outcome. Late payments or mismatched amounts leave the booking unchanged. Invalidate availability after each committed state change. A stale cache may affect what the browser shows, while PostgreSQL still decides whether a hold succeeds.</p>
   <p>The worker claims a pending event with <code>FOR UPDATE SKIP LOCKED</code>, persists a lease with an incremented version, and commits before delivery. It updates the event only while its lease version still owns the claim. A crash after delivery can cause another delivery attempt. Give the receiver the stable outbox ID and make its receipt and side effect atomic so a retry has one effect.</p>
 
-  <h3>Implementation checklist</h3>
+  <h3>Follow-up implementation drills</h3>
+  <p>Use these drills to extend a working weekly lab. Start with the seat race, access tests and payment replay. Refresh-token rotation, Redis rate limiting and larger load tests are follow-ups after the core path works.</p>
   <div class="dedicated-milestones">
     <article class="dedicated-card">
       <p class="dedicated-card-kicker">Milestone 1 · PostgreSQL Schema &amp; Indexing</p>

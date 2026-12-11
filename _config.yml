@@ -43,6 +43,7 @@ exclude:
   # checkout; Jekyll 3.9's default excludes don't cover it and it would crawl
   # the jekyll gem's own site_template/_posts and die on its ERB date.
   - vendor
+  - examples/slotledger/node_modules
   # Never publish (docs/deployment.md) — the CI gate in site-build.yml
   # asserts nothing personal ever appears in _site/.
   - 81-lanes-indian-sde-faang

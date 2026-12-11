@@ -451,7 +451,8 @@ title: Six-week full-stack roadmap
   </div>
 
   <h2 id="capstone-project">Build SlotLedger</h2>
-  <p>Build a booking app for two synthetic tenants. A customer finds a slot, holds it, and confirms it through a simulated payment. Staff can review bookings. PostgreSQL decides who gets a slot. Redis speeds up availability reads, and a worker delivers confirmation notices.</p>
+  <p>Build a paid trial-lesson booking product for independent music schools. A parent opens a link shared by the school, chooses a teacher and time, and pays on the school’s checkout. Staff can see exactly which lessons are confirmed and which payments need attention.</p>
+  <p><a href="{{ site.data.six_week_roadmap.product.path }}">Open the product brief and interactive demo</a> for the pilot scope, screen states, pricing experiment and release checks. Build the labs with two synthetic schools and simulated payments before connecting a pilot school’s payment provider.</p>
   <p>Use TypeScript throughout, React for the browser, and Node with Express or NestJS for the API. Start Week 1 with a single TypeScript package. Add a browser app in Week 2. Add PostgreSQL migrations and an API in Week 3. Add Redis and a worker only when their labs need them.</p>
   <p>Make one failing test or reproducible example for each lab before implementing the feature. Save the command, observed output, fix and changed-case result alongside the relevant commit. Keep the first implementation small enough to explain every state change.</p>
 

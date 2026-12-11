@@ -46,6 +46,7 @@ on:
     paths:
       - '**/*.md'
       - 'scripts/**'
+      - 'examples/slotledger/**'
       - '.github/workflows/**'
       - 'search.html'
       - 'docs/2026-10-25-fullstack-review-records.json'
@@ -54,6 +55,7 @@ on:
     paths:
       - '**/*.md'
       - 'scripts/**'
+      - 'examples/slotledger/**'
       - '.github/workflows/**'
       - 'search.html'
       - 'docs/2026-10-25-fullstack-review-records.json'
@@ -85,6 +87,13 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/curriculum-tools" --no-package-lock --ignore-scripts typescript@5.9.3
           echo "CURRICULUM_TSC=$RUNNER_TEMP/curriculum-tools/node_modules/typescript/bin/tsc" >> "$GITHUB_ENV"
+
+      - name: Test and typecheck the SlotLedger starter
+        working-directory: examples/slotledger
+        run: |
+          npm ci --ignore-scripts
+          npm test
+          npm run typecheck
 
       - name: Code-whitespace gate
         run: |

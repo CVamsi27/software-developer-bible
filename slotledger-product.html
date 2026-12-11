@@ -1,0 +1,139 @@
+---
+layout: page
+title: SlotLedger
+---
+<link rel="stylesheet" href="{{ '/assets/slotledger-product.css' | relative_url }}">
+<script src="{{ '/assets/slotledger-demo.js' | relative_url }}" defer></script>
+
+<div class="slotledger-product">
+  <p class="slotledger-lede">{{ site.data.six_week_roadmap.product.positioning | escape }}</p>
+  <p>A parent opens a link the school shares in chat, picks a trial lesson and pays. The school sees a confirmed booking or a clear item to follow up on. Start with music schools that already charge for trials, coordinate two to five teachers, and reconcile payments by hand.</p>
+  <p>Existing schedulers handle paid bookings. Zoho Bookings already integrates with Razorpay and WhatsApp, and Calendly supports collecting payments through Stripe or PayPal. Test whether a faster trial-lesson setup and a clearer payment follow-up queue save enough time for this particular buyer to switch. <a href="https://www.zoho.com/bookings/integrations/">Zoho Bookings integrations</a> · <a href="https://help.zoho.com/portal/en/kb/bookings-2-0/integrations/connectors/articles/integrate-zoho-bookings-with-whatsapp">Zoho WhatsApp integration</a> · <a href="https://calendly.com/help/payments-faq">Calendly Payments</a></p>
+  <p>Prepaid trials already exist in the target market. Aum Piano Studio advertises prepaid trial lessons, and the Indian School of Music advertises a paid demo for India. Use these workflows to inform interviews about scheduling and payment follow-up. <a href="https://www.aumpianostudio.com/book-a-trial-lesson">Aum Piano Studio trial booking</a> · <a href="https://indianschoolofmusic.com/book-demo">Indian School of Music demo</a></p>
+  <nav class="slotledger-links" aria-label="SlotLedger brief">
+    <a href="#try-it">Interactive demo</a>
+    <a href="#pilot-scope">Pilot scope</a>
+    <a href="#revenue-test">Revenue test</a>
+    <a href="#build-order">Build order</a>
+    <a href="examples/slotledger/README.html">Starter guide</a>
+  </nav>
+
+  <h2 id="try-it">Follow a trial booking</h2>
+  <p>Choose a time, then simulate a payment event. The booking screen and staff queue update together. The demo uses sample data and simulated payments.</p>
+  <div class="slotledger-demo" data-slotledger-demo>
+    <noscript><p>Enable JavaScript to try the booking and payment states.</p></noscript>
+    <div class="slotledger-demo-grid">
+      <section class="slotledger-demo-panel" aria-labelledby="demo-booking-title">
+        <div class="slotledger-panel-heading">
+          <div>
+            <p class="slotledger-small">Demo Music School</p>
+            <h3 id="demo-booking-title">Piano trial lesson</h3>
+          </div>
+          <span class="slotledger-price">₹600</span>
+        </div>
+        <p class="slotledger-small">25 minutes · Times in IST</p>
+
+        <form data-slotledger-form>
+          <fieldset data-slotledger-times>
+            <legend>Thursday, 17 December</legend>
+            <div class="slotledger-times">
+              <label><input type="radio" name="demo-slot" value="16:30" required> 16:30</label>
+              <label><input type="radio" name="demo-slot" value="17:30"> 17:30</label>
+              <label><input type="radio" name="demo-slot" value="18:00"> 18:00</label>
+            </div>
+          </fieldset>
+          <button type="submit" class="slotledger-primary" data-slotledger-hold disabled>Hold time for checkout</button>
+        </form>
+
+        <div class="slotledger-booking-state" role="status" aria-atomic="true">
+          <strong data-booking-state>Choose a time</strong>
+          <p data-booking-detail>See the full price before starting checkout.</p>
+        </div>
+      </section>
+
+      <section class="slotledger-demo-panel" aria-labelledby="demo-staff-title">
+        <p class="slotledger-small">Staff workspace</p>
+        <h3 id="demo-staff-title">Trial bookings</h3>
+        <p class="slotledger-small" data-empty-queue>Held and paid trials appear here.</p>
+        <div class="slotledger-staff-row" data-demo-booking hidden>
+          <div>
+            <strong>Demo booking SL-001</strong>
+            <p class="slotledger-small"><span data-studio-time></span> · Piano trial</p>
+          </div>
+          <span class="slotledger-status" data-studio-status>Pending</span>
+          <p data-studio-next>Check the payment status before contacting the parent.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="slotledger-demo-controls" aria-label="Simulate a payment event">
+      <p>Simulate a payment event</p>
+      <div>
+        <button type="button" data-payment-event="pending" disabled>Return before verification</button>
+        <button type="button" data-payment-event="verified" disabled>Verify on-time payment</button>
+        <button type="button" data-payment-event="expired" disabled>Expire unpaid hold</button>
+        <button type="button" data-payment-event="late" disabled>Receive a late payment</button>
+        <button type="button" data-slotledger-reset disabled>Reset demo</button>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="pilot-scope">What one school can do in the pilot</h2>
+  <ol>
+    <li><strong>The owner publishes a trial.</strong> Pick one lesson type, add teacher availability, set the price in rupees and write a plain-language cancellation and refund policy. Copy a public booking link.</li>
+    <li><strong>A parent books from the link.</strong> Show the school, teacher, duration, local date and time, and price before asking for the parent's contact email. Hold the selected time on the server, then open hosted checkout. Keep the page usable from a phone and by keyboard.</li>
+    <li><strong>The parent sees a verified result.</strong> Show a booking reference and next steps on confirmation. Send a receipt or confirmation notice. Keep the status page usable after a refresh or a slow return from checkout.</li>
+    <li><strong>Staff resolve exceptions.</strong> List upcoming trials and their payment status. Put late and unmatched payments in a review queue with the provider reference and a next action. Confirm refunds from the merchant dashboard and record their reference.</li>
+  </ol>
+  <p>Start with one trial type per school, a shared staff queue, email confirmation and a booking link staff can paste into their existing chats. Put memberships, class packs, calendar sync, automated chat messages and marketplace payouts behind evidence of demand.</p>
+
+  <h3>Booking and payment states</h3>
+  <table>
+    <thead><tr><th>Observed state</th><th>Parent sees</th><th>Staff action</th></tr></thead>
+    <tbody>
+      <tr><td>Hold active, payment result unknown</td><td>Awaiting payment verification</td><td>Check provider status if the hold expires or the payment stays pending.</td></tr>
+      <tr><td>Captured amount verified for the booking before its hold expires</td><td>Booking confirmed, with time and reference</td><td>Prepare for the lesson.</td></tr>
+      <tr><td>Hold expired without a verified payment</td><td>Time released. Choose another time if you haven’t paid.</td><td>Review any payment that arrives after expiry.</td></tr>
+      <tr><td>Late or mismatched payment</td><td>Payment needs review. The school will follow up.</td><td>Check the provider reference and resolve the refund or arrange a new time.</td></tr>
+    </tbody>
+  </table>
+  <p>Show the hold deadline using server time. Confirm only when the server verifies the capture while the hold is still active. Record the provider’s capture time, where available, to help staff reconcile late events. Send captures processed after expiry or payments that cannot be matched to staff review.</p>
+
+  <h3>Before taking payments</h3>
+  <p>Use one provider-approved merchant account for the first school so lesson money settles to that school. SlotLedger bills the school for software separately. Start in the provider’s test mode. Verify the account, amount, currency and payment reference through a signed provider event or the provider API. Treat browser redirects as a cue to query status. Limit access to booking status, protect staff pages with tenant authorization, and store only the contact and payment references needed to run the trial.</p>
+  <p>Have the pilot owner approve the checkout terms, support contact and refund workflow. Test duplicate payment events, a late payment, an expired unpaid hold and a dropped confirmation notice. Run one approved low-value live booking and refund before inviting families. Confirm the provider supports the intended merchant connection before adding self-service onboarding for other schools. <a href="https://razorpay.com/blog/payment-gateway-testing">Razorpay test mode and verification</a> · <a href="https://razorpay.com/route/">Razorpay linked accounts and payouts</a></p>
+
+  <h2 id="revenue-test">Test willingness to pay</h2>
+  <p>Offer a 14-day assisted pilot followed by <strong>₹999 per school per month for up to three instructors</strong>. This is a price to test. The school sets the lesson price separately and pays its provider fees under its own terms. Invoice the first school manually before building recurring billing.</p>
+  <table>
+    <thead><tr><th>Paying schools</th><th>Monthly software revenue at ₹999</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>₹999</td></tr>
+      <tr><td>5</td><td>₹4,995</td></tr>
+      <tr><td>20</td><td>₹19,980</td></tr>
+    </tbody>
+  </table>
+  <p>These examples are gross subscription revenue before hosting, billing costs, support time and taxes. Track onboarding and support time per school. A school with low trial volume or a working scheduler may have little reason to change.</p>
+  <ol>
+    <li>Speak with five owners who already sell paid trials. Ask each to show how they handled their last three bookings and one payment mismatch. Record time spent and manual steps with their permission.</li>
+    <li>Offer two schools the same priced pilot. Ask who would own setup and refunds. A pilot agreement counts as interest. A paid invoice counts as revenue.</li>
+    <li>Run the pilot for 14 days or 20 intended booking attempts, whichever takes longer. Count each unique hold that enters checkout once. Use the first 20 for the initial comparison. Track how many confirmed bookings needed staff intervention, the time staff spent per booking, and unresolved payments.</li>
+    <li>Continue if at least 16 of 20 intended bookings confirm without staff intervention, every captured payment is accounted for, and at least one owner pays the first invoice. If time matching or payment follow-up dominates the failures, fix that workflow before adding another segment.</li>
+  </ol>
+
+  <h2 id="build-order">Build one workflow across six weeks</h2>
+  <p>Start with the <a href="examples/slotledger/README.html">runnable starter and step-by-step validation guide</a>. Run <code>npm test</code> in <code>examples/slotledger</code> to check the booking rules before adding a browser or database.</p>
+  <table>
+    <thead><tr><th>Week</th><th>What the school can try</th></tr></thead>
+    <tbody>
+      <tr><td><a href="dedicated-roadmap.html#slotledger-week-1">1 · Booking rules</a></td><td>Predict the outcome for an on-time payment, an expired hold, and a late payment.</td></tr>
+      <tr><td><a href="dedicated-roadmap.html#slotledger-week-2">2 · Mobile booking</a></td><td>Open a sample booking link and pick a date and time. Observe a slow response and recover from an error.</td></tr>
+      <tr><td><a href="dedicated-roadmap.html#slotledger-week-3">3 · Staff workspace</a></td><td>Sign in, create slots for a trial lesson, and confirm that records from a second school stay isolated.</td></tr>
+      <tr><td><a href="dedicated-roadmap.html#slotledger-week-4">4 · Safe availability</a></td><td>Open the last slot on two phones and prove only one can hold it.</td></tr>
+      <tr><td><a href="dedicated-roadmap.html#slotledger-week-5">5 · Checkout and exceptions</a></td><td>Walk through the hosted test checkout and resolve a simulated late payment from the staff queue.</td></tr>
+      <tr><td><a href="dedicated-roadmap.html#slotledger-week-6">6 · Pilot rehearsal</a></td><td>Set up a school, rehearse a booking and refund, and walk through outage recovery with a second person.</td></tr>
+    </tbody>
+  </table>
+  <p>Prove tenant isolation with the lab’s authenticated API. Then add guest booking with scoped access to one booking and test that the holder can return from checkout or reload without a staff login. Use the hosted provider’s test mode for the product rehearsal after the local payment simulator passes.</p>
+  <p>Use <a href="dedicated-roadmap.html#capstone-project">the engineering labs</a> for implementation and test design. Keep the first customer’s workflow and constraints in the product README, along with the demo, setup commands and verified pilot results.</p>
+</div>

@@ -1,5 +1,9 @@
 {
   "startDate": "2026-12-11",
+  "product": {
+    "path": "slotledger-product.html",
+    "positioning": "Paid trial lessons for independent music schools."
+  },
   "weeks": [
     {
       "number": 1,

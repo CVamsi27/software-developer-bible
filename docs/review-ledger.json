@@ -14395,36 +14395,36 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 11A root repository docs)."
   },
   "INDEX.md": {
-   "sha256": "4349241ab568f5ec12a2928d3d98b419880a972c8e8307bf51b026bd4c7d6bea",
+   "sha256": "bc9024f73f07bf1c04bed07bc90294199750bcdfaed2be400e7bea99e9ffa8ad",
    "lines": 207,
    "genre": "index",
    "status": "read",
-   "reviewed": "2026-12-07",
+   "reviewed": "2026-12-11",
    "evidence": {
-    "current": "Checked against docs/verification-gates.md gate list and https://github.com/CVamsi27/software-developer-bible repository navigation.",
+    "current": "Checked against docs/verification-gates.md gate list and https://github.com/CVamsi27/software-developer-bible repository navigation. Rechecked the generated count against the current tree.",
     "readable": "Full read of 207 lines (475 prose words); verified updated navigation links and live count restamp (993 files).",
     "concise": "475 words after count restamp and docs/ROADMAP.md navigation update.",
     "focused": "Owned: this is the canonical root navigation index; it links out to stack indexes rather than retelling their content.",
     "fast": "Measured 35.6 KB raw / 9.2 KB gzip. (no separate page weight measured beyond source bytes.)",
     "best": "Does not duplicate stack index content; its boundary is navigation only and it cannot replace reading any chapter."
    },
-   "notes": "Synced file hash and line count after adding docs/ROADMAP.md and running check_counts.py --write."
+   "notes": "Verified the count-only diff from check_counts.py against the prior reviewed text."
   },
   "README.md": {
-   "sha256": "9e3fa93eb75a872b342ea6d538a1817fccd926583716160639bb28ef9312d46a",
+   "sha256": "38720b8c44a14877ab561a63e6107fd8ff6e899b21d3b1a8cdd40f821518efe4",
    "lines": 113,
    "genre": "meta",
    "status": "read",
-   "reviewed": "2026-12-07",
+   "reviewed": "2026-12-11",
    "evidence": {
-    "current": "Checked against https://github.com/CVamsi27/software-developer-bible repository metadata and CNAME domain study.buildora.work.",
+    "current": "Checked against https://github.com/CVamsi27/software-developer-bible repository metadata and CNAME domain study.buildora.work. Rechecked the generated count against the current tree.",
     "readable": "Full read of 113 lines (481 prose words); verified updated navigation links and live count restamp (993 files).",
     "concise": "481 words after count restamp and docs/ROADMAP.md navigation update.",
     "focused": "Owned: this is the canonical project landing page; it links out to stack content rather than duplicating it.",
     "fast": "17.0 KB raw / 5.6 KB gzip; no separate page weight measured beyond source bytes.",
     "best": "Does not retell any chapter; its boundary is orientation and it cannot substitute for reading study content."
    },
-   "notes": "Synced file hash and line count after adding docs/ROADMAP.md and running check_counts.py --write."
+   "notes": "Verified the count-only diff from check_counts.py against the prior reviewed text."
   },
   "ROADMAP.md": {
    "sha256": "6c570c5cb14f622d6f43a9dd99a2aa5a447f1f09b2127a0d06d7945a940015ad",
@@ -14443,20 +14443,20 @@
    "notes": "C1-C8 genuine file-by-file refinement (Phase 24A: lanes, projects, active docs, and root guides)."
   },
   "contributing.md": {
-   "sha256": "2159d4941201f002a4240e897626989df798cc17255ffc2289eadf6f9bd6313b",
+   "sha256": "f193668b567fa061985ec2eb98d5ac36e9a3c5c09e95fd048eb50d489ed2e94f",
    "lines": 948,
    "genre": "meta",
    "status": "read",
-   "reviewed": "2026-12-07",
+   "reviewed": "2026-12-11",
    "evidence": {
-    "current": "Checked against https://github.com/CVamsi27/software-developer-bible contributing conventions and AGENTS.md operating rules.",
+    "current": "Checked against https://github.com/CVamsi27/software-developer-bible contributing conventions and AGENTS.md operating rules. Rechecked the generated count against the current tree.",
     "readable": "Full read of 948 lines (3318 prose words); verified updated navigation links and live count restamp (993 files).",
     "concise": "3318 words after count restamp and docs/ROADMAP.md navigation update.",
     "focused": "Owned: this is the canonical contributor contract; it links to scripts and gates rather than restating their checks.",
     "fast": "Measured not built as HTML; 53.1 KB Markdown source served raw. 1 KB Markdown source served raw. 1 KB Markdown source served raw. 1 KB Markdown source served raw. 1 KB Markdown source served raw.",
     "best": "Does not retell stack content; its boundary is contribution process and it cannot replace reading any chapter."
    },
-   "notes": "Synced file hash and line count after adding docs/ROADMAP.md and running check_counts.py --write."
+   "notes": "Verified the count-only diff from check_counts.py against the prior reviewed text."
   },
   "design-qa.md": {
    "sha256": "79c264d4f4d6cac8aeca0326ef47a59c76353d71b1533ffb99e0942a4d927df7",
@@ -15243,36 +15243,36 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 11B live operational and governance docs)."
   },
   "docs/verification-gates.md": {
-   "sha256": "46869dc2d383d5154e693b9fe640eb4d489a82907713ea8a6b610935fde779a5",
+   "sha256": "54bd3fbe780c8bb866bf5f87a870cb7bc5a1ceb02454c23b2f1ec091dc563739",
    "lines": 137,
    "genre": "doc",
    "status": "read",
-   "reviewed": "2026-12-07",
+   "reviewed": "2026-12-11",
    "evidence": {
-    "current": "Checked against scripts/verify.sh and the 34-gate enumeration in the repository.",
+    "current": "Checked against scripts/verify.sh and the 34-gate enumeration in the repository. Rechecked the generated count against the current tree.",
     "readable": "Full read of 137 lines (707 prose words); verified updated navigation links and live count restamp (993 files).",
     "concise": "707 words after count restamp and docs/ROADMAP.md navigation update.",
     "focused": "Owned: this is the canonical gate registry; it points at scripts rather than restating their logic.",
     "fast": "Measured 78.9 KB raw / 23.7 KB gzip. (no separate page weight measured beyond source bytes.)",
     "best": "Does not implement any gate; its boundary is documentation and it cannot replace running scripts/verify.sh."
    },
-   "notes": "Synced file hash and line count after adding docs/ROADMAP.md and running check_counts.py --write."
+   "notes": "Verified the count-only diff from check_counts.py against the prior reviewed text."
   },
   "lanes/INDEX.md": {
-   "sha256": "dc8e8c4ebfed6d9e8def25e5590e5d03c2599dcce038acf58f245cc7eda4c7ec",
+   "sha256": "81cd594f6776f83712a899384b9e96f21b9bf07a9905bd3c0c4ef2e250134390",
    "lines": 37,
    "genre": "index",
    "status": "read",
-   "reviewed": "2026-12-07",
+   "reviewed": "2026-12-11",
    "evidence": {
-    "current": "Checked against https://github.com/CVamsi27/software-developer-bible lanes content and 80-lanes-abroad-full-stack stack structure.",
+    "current": "Checked against https://github.com/CVamsi27/software-developer-bible lanes content and 80-lanes-abroad-full-stack stack structure. Rechecked the generated count against the current tree.",
     "readable": "Full read of 37 lines (304 prose words); verified updated navigation links and live count restamp (993 files).",
     "concise": "304 words after count restamp and docs/ROADMAP.md navigation update.",
     "focused": "Owned: this is the canonical lanes navigation index; it links out to lane content rather than duplicating it.",
     "fast": "9.3 KB raw / 3.5 KB gzip; no separate page weight measured beyond source bytes.",
     "best": "Does not retell any lane chapter; its boundary is navigation and it cannot substitute for reading study content."
    },
-   "notes": "Synced file hash and line count after adding docs/ROADMAP.md and running check_counts.py --write."
+   "notes": "Verified the count-only diff from check_counts.py against the prior reviewed text."
   },
   "projects/INDEX.md": {
    "sha256": "b368400e3dd171971a9f9def4cec0449faa10ab8db4b64b33bf74a4badb5f377",
@@ -15896,6 +15896,21 @@
     "best": "Defines release horizons and ownership boundaries; it does not predict hiring outcomes or replace scripts/verify.sh gates."
    },
    "notes": "Initial creation of docs/ROADMAP.md for platform engineering roadmap."
+  },
+  "examples/slotledger/README.md": {
+   "sha256": "e30e9a6f146b03d3c9dcb32ff30953705a07156055e4b8f1ad1fd74e9e74d8c2",
+   "lines": 85,
+   "genre": "operational",
+   "status": "read",
+   "reviewed": "2026-12-11",
+   "evidence": {
+    "current": "Executed the documented demo, six tests and strict typecheck on Node 24 using a clean starter copy.",
+    "readable": "Full read of 85 lines. Each week has an ordered build sequence and a pass condition.",
+    "concise": "760 words. The commands and tests lead the guide, followed by one acceptance checkpoint per week.",
+    "focused": "Canonical setup and validation guide for the runnable starter. The product brief carries the workflow and pricing evidence.",
+    "fast": "no page-weight measurement in the standing ledger. The rendered guide has no custom media or runtime scripts of its own.",
+    "best": "The six unit tests cover deadline, retry and bad-input failure cases. The guide limits the starter to one hold and leaves database and provider behavior to later integration tests."
+   }
   }
  },
  "pending": []

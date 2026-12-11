@@ -22,6 +22,7 @@ title: Six-week full-stack roadmap
       <p><strong>Study</strong> {{ week.study | escape }}</p>
       <p><strong>Practise</strong> {{ week.practice | escape }}</p>
       <p><strong>Build</strong> {{ week.build | escape }}</p>
+      <p><a href="#slotledger-week-{{ week.number }}">Open Week {{ week.number }} lab</a></p>
       <p><strong>Check</strong> {{ week.check | escape }}</p>
     </section>
     {% endfor %}
@@ -449,23 +450,32 @@ title: Six-week full-stack roadmap
     </section>
   </div>
 
-  <h2 id="capstone-project">4. End-to-End Capstone Project: Build <em>SlotLedger</em> Unaided</h2>
-  <p>
-    Build <strong>one small, razor-sharp production-style app (~2,500 lines total, zero AI code generation)</strong> that forces you to write every core concept with your own hands. <strong>SlotLedger</strong> is a multi-tenant appointment booking, slot-hold, and payment-confirmation engine (<code>React + TypeScript + Node/Express or NestJS + PostgreSQL + Redis</code>). Keep it deliberately small—<strong>7 tables, 8 endpoints, 4 React screens</strong>—so you can explain <strong>every single line, SQL query, index, lock, and React hook</strong> on a whiteboard.
-  </p>
+  <h2 id="capstone-project">Build SlotLedger</h2>
+  <p>Build a booking app for two synthetic tenants. A customer finds a slot, holds it, and confirms it through a simulated payment. Staff can review bookings. PostgreSQL decides who gets a slot. Redis speeds up availability reads, and a worker delivers confirmation notices.</p>
+  <p>Use TypeScript throughout, React for the browser, and Node with Express or NestJS for the API. Start Week 1 with a single TypeScript package. Add a browser app in Week 2. Add PostgreSQL migrations and an API in Week 3. Add Redis and a worker only when their labs need them.</p>
+  <p>Make one failing test or reproducible example for each lab before implementing the feature. Save the command, observed output, fix and changed-case result alongside the relevant commit. Keep the first implementation small enough to explain every state change.</p>
 
-  <aside class="dedicated-callout" aria-label="Capstone architecture overview">
-    <p class="dedicated-callout-title">Exact Project Layout &amp; Build Rules</p>
-    <ul>
-      <li><strong>Repo layout:</strong> <code>slotledger/</code> → <code>packages/shared</code> (Zod schemas &amp; error types), <code>apps/api</code> (Node/Express or NestJS + raw <code>pg</code> SQL pool), <code>apps/worker</code> (outbox poller), <code>apps/web</code> (Vite + React + TS + RHF + TanStack Query), <code>sql/migrations/</code>, <code>tests/</code>, <code>docker-compose.yml</code> (Postgres 16 + Redis 7).</li>
-      <li><strong>No AI code generation:</strong> Write every file by hand; consult official docs and this Bible only after trying yourself.</li>
-      <li><strong>Every milestone ends with a failing-then-passing proof test:</strong> Double-booking race, duplicate parallel webhook, cross-tenant IDOR/RLS leak, and slow query before/after index.</li>
-    </ul>
-  </aside>
+  <div class="dedicated-weeks-grid">
+    {% for week in site.data.six_week_roadmap.weeks %}
+    <section class="dedicated-card" aria-labelledby="slotledger-week-{{ week.number }}">
+      <h3 id="slotledger-week-{{ week.number }}">Week {{ week.number }} · {{ week.lab.title | escape }}</h3>
+      <p>{{ week.lab.scenario | escape }}</p>
+      <ol>
+        {% for step in week.lab.steps %}
+        <li>{{ step | escape }}</li>
+        {% endfor %}
+      </ol>
+      <p><strong>Save as evidence</strong> {{ week.lab.evidence | escape }}</p>
+      <p><strong>Change one condition</strong> {{ week.lab.changedCase | escape }}</p>
+      <p><a href="#week-{{ week.number }}">Read Week {{ week.number }} chapters</a></p>
+    </section>
+    {% endfor %}
+  </div>
 
-  <p>Follow the weekly goals above. Build an in-memory booking model and a fixture-backed slot explorer in Weeks 1–2. Add the schema and authentication in Week 3, booking and caching in Week 4, payments and the completed UI in Week 5, and failure-path tests and the demo in Week 6.</p>
+  <p>For the final rehearsal, review <a href="40-platform/40.4-observability/01-pillars/40.4.1.01-logging.html">structured logging</a>, <a href="40-platform/40.4-observability/02-errors-and-health/40.4.2.02-health-checks.html">health checks</a>, and <a href="50-quality/50.1-testing/05-advanced/50.1.5.01-performance-load-testing.html">load testing</a>.</p>
 
-  <h3>Complete SQL Schema Blueprint (Write &amp; Run Yourself in Milestone 1)</h3>
+  <h3>Database reference</h3>
+  <p>Use the tables as a reference after designing your own schema. Composite foreign keys tie the booking, slot and customer to the same tenant. Row-Level Security (RLS) restricts booking rows. The application still checks ownership for customer requests and applies tenant predicates to other tables. Run migrations as a separate role and test requests as an application role without <code>BYPASSRLS</code>.</p>
   <div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code>-- 1. Tenants &amp; Users
 CREATE TABLE tenants (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -480,10 +490,11 @@ CREATE TABLE users (
   email TEXT NOT NULL,
   password_hash TEXT NOT NULL,
   role TEXT NOT NULL CHECK (role IN ('ADMIN', 'STAFF', 'CUSTOMER')),
-  UNIQUE (tenant_id, email)
+  UNIQUE (tenant_id, email),
+  UNIQUE (tenant_id, id)
 );
 
--- 2. Rotating Refresh Token Families (instant logout + reuse revocation)
+-- 2. Rotating refresh token families
 CREATE TABLE refresh_tokens (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -500,23 +511,27 @@ CREATE TABLE slots (
   starts_at TIMESTAMPTZ NOT NULL,
   ends_at TIMESTAMPTZ NOT NULL,
   price_cents INT NOT NULL CHECK (price_cents &gt;= 0),
-  CHECK (ends_at &gt; starts_at)
+  CHECK (ends_at &gt; starts_at),
+  UNIQUE (tenant_id, id)
 );
 CREATE INDEX slots_tenant_start_idx ON slots (tenant_id, starts_at);
 
 CREATE TABLE bookings (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   tenant_id UUID NOT NULL REFERENCES tenants(id),
-  slot_id UUID NOT NULL REFERENCES slots(id),
-  customer_id UUID NOT NULL REFERENCES users(id),
+  slot_id UUID NOT NULL,
+  customer_id UUID NOT NULL,
+  quoted_price_cents INT NOT NULL CHECK (quoted_price_cents &gt;= 0),
   status TEXT NOT NULL CHECK (status IN ('HELD', 'CONFIRMED', 'CANCELLED', 'EXPIRED')),
   hold_expires_at TIMESTAMPTZ NOT NULL,
   idempotency_key TEXT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  UNIQUE (tenant_id, idempotency_key)
+  FOREIGN KEY (tenant_id, slot_id) REFERENCES slots (tenant_id, id),
+  FOREIGN KEY (tenant_id, customer_id) REFERENCES users (tenant_id, id),
+  UNIQUE (tenant_id, customer_id, idempotency_key)
 );
 
--- Unbreakable concurrency invariant: at most ONE active hold/confirmation per slot
+-- At most one active hold or confirmation for each slot
 CREATE UNIQUE INDEX bookings_one_active_slot
   ON bookings (tenant_id, slot_id)
   WHERE status IN ('HELD', 'CONFIRMED');
@@ -531,6 +546,7 @@ CREATE TABLE payment_events (
   provider_event_id TEXT UNIQUE NOT NULL,
   booking_id UUID NOT NULL REFERENCES bookings(id),
   payload JSONB NOT NULL,
+  outcome TEXT NOT NULL CHECK (outcome IN ('CONFIRMED', 'RECONCILE')),
   received_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -542,42 +558,55 @@ CREATE TABLE outbox_events (
   status TEXT NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'SENT', 'DEAD')),
   attempts INT NOT NULL DEFAULT 0,
   next_run_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  locked_until TIMESTAMPTZ
+  locked_until TIMESTAMPTZ,
+  lease_version BIGINT NOT NULL DEFAULT 0
 );
 CREATE INDEX outbox_pending_idx ON outbox_events (next_run_at) WHERE status = 'PENDING';
 
--- 5. Row-Level Security (applied inside transaction with SET LOCAL app.tenant_id)
+-- 5. Booking RLS. Set the tenant on the same connection inside the transaction.
 ALTER TABLE bookings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE bookings FORCE ROW LEVEL SECURITY;
 CREATE POLICY bookings_tenant_isolation ON bookings
-  USING (tenant_id = current_setting('app.tenant_id', true)::uuid);
+  USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid)
+  WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);
 </code></pre></div></div>
 
-  <h3>Exact 8-Endpoint REST API Contract</h3>
+  <p>Use a parameterized call to <code>set_config('app.tenant_id', $1, true)</code> after opening each tenant transaction. The last argument makes the setting transaction-local. Execute every query for that request on the same checked-out connection. A missing or reset tenant setting denies access to booking rows.</p>
+  <p>Compare the same query and representative parameters on the same fixture data before and after an index change. Capture actual rows, buffers and timings. PostgreSQL may choose a sequential scan for a small table or a wide result, so explain the observed plan.</p>
+
+  <h3>API contract</h3>
+  <p>Derive the caller's tenant and role from the session. Registration creates customer accounts for seeded tenants in the local build. Use one test currency throughout. Booking, cancellation and simulated payment confirmation acquire the same slot lock before reading the booking. Take the expiry decision using database time after acquiring that lock.</p>
   <table>
     <thead>
       <tr><th>Method &amp; Route</th><th>Auth &amp; Role</th><th>Core Engineering Invariant</th><th>Status Codes</th></tr>
     </thead>
     <tbody>
       <tr><td><code>POST /api/auth/register</code></td><td>Public</td><td>Zod validation + <code>scrypt</code>/<code>argon2</code> hash + unique <code>(tenant_id, email)</code></td><td><code>201</code>, <code>400</code>, <code>409</code></td></tr>
-      <tr><td><code>POST /api/auth/login</code></td><td>Public</td><td>15m JWT access token + rotating <code>HttpOnly; SameSite=Lax</code> refresh cookie</td><td><code>200</code>, <code>401</code>, <code>429</code></td></tr>
+      <tr><td><code>POST /api/auth/login</code></td><td>Public</td><td>Short-lived access token and rotating refresh cookie with <code>HttpOnly</code>, <code>Secure</code> over HTTPS, and <code>SameSite=Lax</code></td><td><code>200</code>, <code>401</code>, <code>429</code></td></tr>
       <tr><td><code>POST /api/auth/refresh</code></td><td>Cookie</td><td>Rotates refresh hash; if revoked token is reused, revokes whole token family</td><td><code>200</code>, <code>401</code></td></tr>
+      <tr><td><code>POST /api/auth/logout</code></td><td>Cookie</td><td>Revokes the refresh family and clears the cookie. An issued access token can remain valid until expiry.</td><td><code>204</code></td></tr>
       <tr><td><code>POST /api/slots</code></td><td><code>ADMIN</code></td><td>Validates <code>ends_at &gt; starts_at</code>, invalidates Redis availability cache</td><td><code>201</code>, <code>400</code>, <code>403</code></td></tr>
-      <tr><td><code>GET /api/slots/available</code></td><td>Authenticated</td><td>Redis cache-aside (30s TTL) + SQL anti-join excluding active bookings</td><td><code>200</code>, <code>401</code></td></tr>
-      <tr><td><code>POST /api/bookings</code></td><td><code>CUSTOMER</code></td><td>DB tx + <code>FOR UPDATE</code> on slot + expire stale hold + partial unique index + <code>Idempotency-Key</code></td><td><code>201</code>, <code>200</code>, <code>409</code>, <code>429</code></td></tr>
-      <tr><td><code>GET /api/bookings</code></td><td><code>ADMIN</code>/<code>STAFF</code>/<code>CUSTOMER</code></td><td>Keyset cursor pagination on <code>(created_at, id)</code> + tenant RLS + status/search filter</td><td><code>200</code>, <code>400</code>, <code>401</code></td></tr>
-      <tr><td><code>POST /api/webhooks/payments</code></td><td>HMAC Signature</td><td>Raw-body HMAC-SHA256 (<code>timingSafeEqual</code>) + 5m replay window + unique <code>event_id</code> + outbox insert</td><td><code>200</code>, <code>400</code>, <code>401</code></td></tr>
+      <tr><td><code>GET /api/slots/available</code></td><td>Authenticated</td><td>Redis cache-aside (30s TTL) + SQL anti-join excluding confirmed bookings and unexpired holds</td><td><code>200</code>, <code>401</code></td></tr>
+      <tr><td><code>POST /api/bookings</code></td><td><code>CUSTOMER</code></td><td>Lock slot, expire stale hold and insert. An identical retry by the same customer returns its prior booking. Reusing the key for another slot returns a conflict.</td><td><code>201</code>, <code>200</code>, <code>409</code>, <code>429</code></td></tr>
+      <tr><td><code>GET /api/bookings</code></td><td><code>ADMIN</code>/<code>STAFF</code>/<code>CUSTOMER</code></td><td>Keyset cursor on <code>(created_at, id)</code> and tenant RLS. Customers see only their own bookings.</td><td><code>200</code>, <code>400</code>, <code>401</code></td></tr>
+      <tr><td><code>POST /api/bookings/:id/cancel</code></td><td>Owner or tenant admin</td><td>Only a held booking can transition to cancelled. A repeated cancellation returns the cancelled booking.</td><td><code>200</code>, <code>404</code>, <code>409</code></td></tr>
+      <tr><td><code>POST /api/webhooks/payments</code></td><td>HMAC Signature</td><td>Verify the simulator signature and timestamp. Deduplicate by provider event ID and check the quoted amount and hold deadline before confirming.</td><td><code>200</code>, <code>400</code>, <code>401</code></td></tr>
     </tbody>
   </table>
 
+  <p>If concurrent calls contend on the same idempotency key, handle that constraint violation after rolling back. Read the winning row for the same customer and compare its slot before returning a prior success or a conflict. A conflict on the active-slot index instead means another buyer holds the slot.</p>
+  <p>Within one transaction, store the payment event and either confirm the hold and insert an outbox event, or record a reconciliation outcome. Late payments or mismatched amounts leave the booking unchanged. Invalidate availability after each committed state change. A stale cache may affect what the browser shows, while PostgreSQL still decides whether a hold succeeds.</p>
+  <p>The worker claims a pending event with <code>FOR UPDATE SKIP LOCKED</code>, persists a lease with an incremented version, and commits before delivery. It updates the event only while its lease version still owns the claim. A crash after delivery can cause another delivery attempt. Give the receiver the stable outbox ID and make its receipt and side effect atomic so a retry has one effect.</p>
+
+  <h3>Implementation checklist</h3>
   <div class="dedicated-milestones">
     <article class="dedicated-card">
       <p class="dedicated-card-kicker">Milestone 1 · PostgreSQL Schema &amp; Indexing</p>
-      <h3>7-Table Relational Model + 100k-Row Query Proof</h3>
+      <h3>Schema and query-plan comparison</h3>
       <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="cap-m1-1"> Run the SQL DDL above in Dockerized PostgreSQL 16 with a non-superuser app role (so RLS is enforced).</label></li>
-        <li><label><input type="checkbox" data-track-id="cap-m1-2"> Seed 100,000 bookings across 20 tenants via a TypeScript seed script.</label></li>
-        <li><label><input type="checkbox" data-track-id="cap-m1-3"> Save before/after <code>EXPLAIN (ANALYZE, BUFFERS)</code> output proving <code>Seq Scan</code> → <code>Index Scan</code> on <code>bookings_tenant_cursor_idx</code>.</label></li>
+        <li><label><input type="checkbox" data-track-id="cap-m1-2"> Seed bookings across multiple tenants with repeatable data. Record the size and distribution.</label></li>
+        <li><label><input type="checkbox" data-track-id="cap-m1-3"> Save both <code>EXPLAIN (ANALYZE, BUFFERS)</code> plans and explain differences in actual rows, buffers and timing.</label></li>
       </ul>
     </article>
 
@@ -586,8 +615,8 @@ CREATE POLICY bookings_tenant_isolation ON bookings
       <h3>Secure Login + Refresh Reuse Detection + RLS Proof</h3>
       <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="cap-m2-1"> Implement <code>register</code>, <code>login</code>, <code>refresh</code> (with family revocation on replay), and <code>logout</code>.</label></li>
-        <li><label><input type="checkbox" data-track-id="cap-m2-2"> Enforce RBAC (<code>ADMIN</code> vs <code>CUSTOMER</code>) and wrap DB calls in a <code>withTenantTx(tenantId, fn)</code> helper running <code>SET LOCAL app.tenant_id</code>.</label></li>
-        <li><label><input type="checkbox" data-track-id="cap-m2-3"> Write an integration test proving Tenant A gets 0 rows / 404 when querying Tenant B's booking UUID (and verify the test FAILS when RLS + WHERE clause are disabled).</label></li>
+        <li><label><input type="checkbox" data-track-id="cap-m2-2"> Enforce RBAC (<code>ADMIN</code> vs <code>CUSTOMER</code>) and wrap DB calls in a <code>withTenantTx(tenantId, fn)</code> helper that sets the tenant for the transaction.</label></li>
+        <li><label><input type="checkbox" data-track-id="cap-m2-3"> Write an integration test proving Tenant A gets 0 rows / 404 when querying Tenant B's booking UUID.</label></li>
       </ul>
     </article>
 
@@ -595,7 +624,7 @@ CREATE POLICY bookings_tenant_isolation ON bookings
       <p class="dedicated-card-kicker">Milestone 3 · Concurrency-Safe Booking, Cursor Pagination &amp; Redis</p>
       <h3>Race-Proof Writes + Fast Reads + Rate Limiting</h3>
       <ul class="dedicated-checklist">
-        <li><label><input type="checkbox" data-track-id="cap-m3-1"> Build <code>POST /api/bookings</code> with <code>SELECT ... FOR UPDATE</code>, stale-hold expiry, idempotency key lookup, and <code>23505 → 409 Conflict</code> mapping.</label></li>
+        <li><label><input type="checkbox" data-track-id="cap-m3-1"> Build <code>POST /api/bookings</code> with <code>SELECT ... FOR UPDATE</code>, stale-hold expiry, idempotency key lookup, and a conflict response for a full slot. Preserve the original booking on a valid idempotent retry.</label></li>
         <li><label><input type="checkbox" data-track-id="cap-m3-2"> Build <code>GET /api/bookings?cursor=...&amp;status=...&amp;q=...</code> using opaque Base64 cursor on <code>(created_at, id)</code> with zero N+1 queries.</label></li>
         <li><label><input type="checkbox" data-track-id="cap-m3-3"> Add Redis cache-aside on <code>GET /api/slots/available</code> + Redis atomic sliding-window rate limiter returning <code>429</code> + <code>Retry-After</code>.</label></li>
       </ul>
@@ -606,18 +635,18 @@ CREATE POLICY bookings_tenant_isolation ON bookings
       <h3>Crash-Safe Payment Confirmation &amp; Background Delivery</h3>
       <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="cap-m4-1"> Build <code>POST /api/webhooks/payments</code> verifying raw-body HMAC-SHA256 via <code>crypto.timingSafeEqual</code> + 5m timestamp window.</label></li>
-        <li><label><input type="checkbox" data-track-id="cap-m4-2"> Inside one DB transaction: insert <code>provider_event_id</code>, transition <code>HELD → CONFIRMED</code>, and insert <code>booking.confirmed</code> into <code>outbox_events</code>.</label></li>
+        <li><label><input type="checkbox" data-track-id="cap-m4-2"> Inside one DB transaction: insert <code>provider_event_id</code>, transition an eligible <code>HELD</code> booking to <code>CONFIRMED</code>, and insert <code>booking.confirmed</code> into <code>outbox_events</code>. Record ineligible results for reconciliation.</label></li>
         <li><label><input type="checkbox" data-track-id="cap-m4-3"> Build <code>apps/worker</code> polling <code>outbox_events</code> with <code>FOR UPDATE SKIP LOCKED</code>, lease expiry recovery, exponential backoff (max 3 attempts), and <code>DEAD</code> status marking.</label></li>
       </ul>
     </article>
 
     <article class="dedicated-card">
       <p class="dedicated-card-kicker">Milestone 5 · React + TypeScript Frontend (No AI)</p>
-      <h3>4 Real Interview UI Screens Powered by Your Own API</h3>
+      <h3>Sign-in, explorer, checkout and staff bookings</h3>
       <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="cap-m5-1"> <strong>Slot Explorer &amp; Search:</strong> Debounced search + date filter with <code>AbortController</code>, skeleton loading, empty, and retryable error states.</label></li>
         <li><label><input type="checkbox" data-track-id="cap-m5-2"> <strong>Multi-Step Booking Checkout:</strong> React Hook Form + shared Zod schemas, live 5-minute hold countdown, and <code>localStorage</code> draft recovery.</label></li>
-        <li><label><input type="checkbox" data-track-id="cap-m5-3"> <strong>Admin Bookings Table:</strong> Cursor-paginated, filterable table synced to URL query params with TanStack Query optimistic cancel/confirm + rollback on simulated HTTP 500.</label></li>
+        <li><label><input type="checkbox" data-track-id="cap-m5-3"> <strong>Admin Bookings Table:</strong> Cursor-paginated, filterable table synced to URL query params with an optimistic cancellation that rolls back on a simulated server error.</label></li>
       </ul>
     </article>
 
@@ -625,12 +654,14 @@ CREATE POLICY bookings_tenant_isolation ON bookings
       <p class="dedicated-card-kicker">Milestone 6 · Adversarial Tests &amp; 10-Minute Whiteboard Defense</p>
       <h3>Prove Every Claim With Executable Tests</h3>
       <ul class="dedicated-checklist">
-        <li><label><input type="checkbox" data-track-id="cap-m6-1"> <strong>Double-Booking Race Test:</strong> Fire 10 parallel <code>POST /api/bookings</code> via <code>Promise.all</code> for one slot—assert exactly 1 returns <code>201</code> and 9 return <code>409</code>.</label></li>
-        <li><label><input type="checkbox" data-track-id="cap-m6-2"> <strong>Duplicate Webhook &amp; Worker Crash Test:</strong> Fire 5 parallel identical signed webhooks—assert 1 confirmation, 1 outbox event, and 0 duplicate notifications after worker retry.</label></li>
+        <li><label><input type="checkbox" data-track-id="cap-m6-1"> <strong>Double-Booking Race Test:</strong> Fire 10 parallel <code>POST /api/bookings</code> via <code>Promise.all</code> for one slot with distinct keys and the test rate limit above ten requests. Assert one <code>201</code>, nine <code>409</code> responses, and one active booking in PostgreSQL.</label></li>
+        <li><label><input type="checkbox" data-track-id="cap-m6-2"> <strong>Duplicate Webhook &amp; Worker Crash Test:</strong> Fire 5 parallel identical signed webhooks—assert 1 confirmation, 1 outbox event, and one receiver receipt after a worker retry.</label></li>
         <li><label><input type="checkbox" data-track-id="cap-m6-3"> <strong>10-Minute Spoken Defense:</strong> Write a 1-page <code>ARCHITECTURE.md</code> with your <code>EXPLAIN ANALYZE</code> proof and record a 10-minute blank-paper walkthrough without notes.</label></li>
       </ul>
     </article>
   </div>
+
+  <p>References for the database design include <a href="https://www.postgresql.org/docs/16/ddl-constraints.html">PostgreSQL constraints</a>, <a href="https://www.postgresql.org/docs/16/using-explain.html">execution plans</a>, and <a href="https://www.postgresql.org/docs/16/sql-select.html#SQL-FOR-UPDATE-SHARE">locking rows for work queues</a>.</p>
 
   <h2 id="resources-directory">5. Complete Reference &amp; Resource Directory</h2>
   <p>Use these exact Bible interview banks alongside canonical primary documentation—avoid random 10-hour tutorial playlists.</p>

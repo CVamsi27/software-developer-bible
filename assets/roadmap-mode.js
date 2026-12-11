@@ -109,6 +109,19 @@
       if (countEl) countEl.textContent = done + ' / ' + total + ' completed (' + pct + '%)';
       if (barEl) barEl.setAttribute('aria-valuenow', String(pct));
       if (fillEl) fillEl.style.width = pct + '%';
+      Array.prototype.forEach.call(root.querySelectorAll('.roadmap-week[data-week]'), function (section) {
+        var weekBoxes = section.querySelectorAll('input[type="checkbox"][data-track-id]');
+        var weekDone = 0;
+        Array.prototype.forEach.call(weekBoxes, function (box) {
+          if (box.checked) weekDone += 1;
+        });
+        var weekTotal = weekBoxes.length;
+        var weekPct = weekTotal ? Math.round((weekDone / weekTotal) * 100) : 0;
+        var weekCount = section.querySelector('[data-week-count]');
+        var weekFill = section.querySelector('[data-week-fill]');
+        if (weekCount) weekCount.textContent = weekDone + ' / ' + weekTotal + ' done (' + weekPct + '%)';
+        if (weekFill) weekFill.style.width = weekPct + '%';
+      });
     }
 
     var saved = readState();
@@ -148,13 +161,13 @@
     var week = Math.floor((todayMs - startMs) / 604800000) + 1;
     if (week < 1) week = 1;
     if (week > 6) week = 6;
-    var card = root.querySelector('[data-week="' + week + '"]');
+    var card = root.querySelector('[data-week-card="' + week + '"]');
     var label = callout.querySelector('[data-roadmap-now-label]');
     if (label && card) {
       label.textContent = card.getAttribute('data-week-title') || label.textContent;
     }
     [
-      ['[data-roadmap-now-chapters]', '#week-' + week, 'Week ' + week + ' chapters'],
+      ['[data-roadmap-now-chapters]', '#week-' + week, 'Open Week ' + week],
       ['[data-roadmap-now-lab]', '#slotledger-week-' + week, 'Week ' + week + ' lab'],
       ['[data-roadmap-now-evidence]', '#role-match-week-' + week, 'Week ' + week + ' job evidence']
     ].forEach(function (target) {
@@ -163,15 +176,32 @@
       link.setAttribute('href', target[1]);
       link.textContent = target[2];
     });
-    Array.prototype.forEach.call(root.querySelectorAll('[data-week]'), function (section) {
-      var isCurrent = section.getAttribute('data-week') === String(week);
-      section.classList.toggle('is-current', isCurrent);
-      var kicker = section.querySelector('.dedicated-card-kicker');
+    Array.prototype.forEach.call(root.querySelectorAll('[data-week-card]'), function (overview) {
+      var isCurrent = overview.getAttribute('data-week-card') === String(week);
+      overview.classList.toggle('is-current', isCurrent);
+      var kicker = overview.querySelector('.dedicated-card-kicker');
       if (kicker) {
-        var base = 'Week ' + section.getAttribute('data-week');
+        var base = 'Week ' + overview.getAttribute('data-week-card');
         kicker.textContent = isCurrent ? base + ' · current' : base;
       }
     });
+    Array.prototype.forEach.call(root.querySelectorAll('.roadmap-week[data-week]'), function (section) {
+      section.classList.toggle('is-current', section.getAttribute('data-week') === String(week));
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-week-link]'), function (link) {
+      link.classList.toggle('is-current', link.getAttribute('data-week-link') === String(week));
+    });
+  }
+
+  function openDetailsForHash() {
+    if (!window.location.hash) return;
+    var target = document.getElementById(window.location.hash.slice(1));
+    if (!target) return;
+    var node = target;
+    while (node) {
+      if (node.tagName === 'DETAILS') node.open = true;
+      node = node.parentElement;
+    }
   }
 
   function buildMockInterviewPrompt(topic, source) {
@@ -215,7 +245,8 @@
     var defaultLabel = btn.textContent;
     btn.addEventListener('click', function () {
       var promptText = buildMockInterviewPrompt(topic, source);
-      var statusEl = document.querySelector('[data-mock-status]');
+      var panel = btn.closest ? btn.closest('.roadmap-panel') : null;
+      var statusEl = (panel && panel.querySelector('[data-mock-status]')) || document.querySelector('[data-mock-status]');
       copyPromptText(promptText, function (copied) {
         btn.textContent = copied ? 'Copied [MOCK-INTERVIEW] — paste in chat' : 'Ready — copy from protocol box';
         btn.classList.add('is-copied');
@@ -267,5 +298,7 @@
     mountDedicatedChecklist();
     mountCurrentWeek();
     mountMockInterviewTriggers();
+    openDetailsForHash();
   });
+  window.addEventListener('hashchange', openDetailsForHash);
 })();

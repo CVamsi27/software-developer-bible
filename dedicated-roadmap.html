@@ -3,48 +3,47 @@ layout: page
 title: Six-week full-stack roadmap
 ---
 
-<div class="dedicated-roadmap" data-dedicated-roadmap>
-  <p class="dedicated-lede">Build SlotLedger, a booking and billing app, while practising the topics you’ll be asked to explain in full-stack interviews. This six-week run starts {{ site.data.six_week_roadmap.startDate | date: "%A %-d %B %Y" }}. Start at Week 1 and use the weekly check to decide when to move on.</p>
+{% assign roadmap_current = site.data.six_week_roadmap.weeks[0] %}
+{% assign roadmap_now = site.time | date: "%s" | plus: 0 %}
+{% assign roadmap_start_seconds = site.data.six_week_roadmap.startDate | date: "%s" | plus: 0 %}
+{% assign roadmap_days = roadmap_now | minus: roadmap_start_seconds | divided_by: 86400 %}
+{% assign roadmap_week = roadmap_days | divided_by: 7 | plus: 1 %}
+{% if roadmap_week < 1 %}{% assign roadmap_week = 1 %}{% endif %}
+{% if roadmap_week > 6 %}{% assign roadmap_week = 6 %}{% endif %}
+{% for week in site.data.six_week_roadmap.weeks %}
+{% if week.number == roadmap_week %}{% assign roadmap_current = week %}{% endif %}
+{% endfor %}
 
-  <nav class="track-tools" aria-label="Roadmap resources">
-    <a href="#daily-loop">Daily routine</a>
-    <a href="#role-match">Match a job</a>
-    <a href="#capstone-project">SlotLedger project</a>
-    <a href="#dsa-problem-set">Algorithm practice</a>
-    <a href="#mock-interview-protocol">Mock interview</a>
+<div class="dedicated-roadmap" data-dedicated-roadmap data-roadmap-start="{{ site.data.six_week_roadmap.startDate }}">
+  <p class="dedicated-lede">Build SlotLedger, a booking and billing app, while practising what full-stack interviews ask you to explain. The six-week run starts {{ site.data.six_week_roadmap.startDate | date: "%A %-d %B %Y" }}. Work one week at a time: read the chapters, finish the lab, pass the check, then apply with the evidence.</p>
+
+  <section class="dedicated-callout" data-roadmap-now aria-labelledby="this-week-title">
+    <p class="dedicated-callout-title" id="this-week-title">Current week · <span data-roadmap-now-label>Week {{ roadmap_current.number }} · {{ roadmap_current.title | escape }}</span></p>
+    <p>Start with the chapters, then the lab. Pass the check before moving on. If you are ahead or behind, follow the week you are actually working on rather than the calendar.</p>
+    <p class="dedicated-card-links">
+      <a data-roadmap-now-chapters href="#week-{{ roadmap_current.number }}">Week {{ roadmap_current.number }} chapters</a>
+      <a data-roadmap-now-lab href="#slotledger-week-{{ roadmap_current.number }}">Week {{ roadmap_current.number }} lab</a>
+      <a data-roadmap-now-evidence href="#role-match-week-{{ roadmap_current.number }}">Week {{ roadmap_current.number }} job evidence</a>
+    </p>
+  </section>
+
+  <ol class="dedicated-steps">
+    <li><strong>Read the week's chapters.</strong> Code each mechanism once without AI, then explain one failure boundary aloud.</li>
+    <li><strong>Build the week's lab.</strong> Reproduce the failure, write the expectation, implement the fix, and save the command and output.</li>
+    <li><strong>Pass the check and apply.</strong> Put the week's evidence in your CV or application and send it to one matched role.</li>
+  </ol>
+
+  <nav class="track-tools" aria-label="Roadmap sections">
+    <a href="#six-week-overview">Six-week plan</a>
+    <a href="#daily-loop">How a week runs</a>
+    <a href="#six-week-syllabus">Chapters</a>
+    <a href="#capstone-project">Weekly labs</a>
+    <a href="#role-match">Job evidence</a>
+    <a href="#actual-interview-questions">Interview drills</a>
+    <a href="#dsa-problem-set">Algorithms</a>
+    <a href="#mock-interview-protocol">Mock interviews</a>
     <a href="#resources-directory">References</a>
   </nav>
-
-  <h2 id="six-week-overview">Six weeks at a glance</h2>
-  <div class="dedicated-weeks-grid">
-    {% for week in site.data.six_week_roadmap.weeks %}
-    <section class="dedicated-card">
-      <h3><a href="#week-{{ week.number }}">Week {{ week.number }} · {{ week.title | escape }}</a></h3>
-      <p><strong>Study</strong> {{ week.study | escape }}</p>
-      <p><strong>Practise</strong> {{ week.practice | escape }}</p>
-      <p><strong>Build</strong> {{ week.build | escape }}</p>
-      <p><a href="#slotledger-week-{{ week.number }}">Open Week {{ week.number }} lab</a></p>
-      <p><strong>Check</strong> {{ week.check | escape }}</p>
-    </section>
-    {% endfor %}
-  </div>
-
-  <h2 id="daily-loop">Daily routine</h2>
-  <p>Read one chapter from your week, practise it without notes, and use it in SlotLedger. Apply to matched roles alongside your study. At the end of the day, explain one decision or bring it to a <a href="#mock-interview-protocol">ten-minute mock</a>. Use Saturday to review weak spots and keep Sunday free.</p>
-  <p>Start with the week’s lab and its check. Read the chapters you need to finish it. Use the hard problem bank after the weekly check passes or when a scheduled interview covers those problems. Save V8 compiler internals, distributed consensus and infrastructure deep dives for later.</p>
-
-  <h2 id="role-match">Match a job requirement to your work</h2>
-  <p>{{ site.data.six_week_roadmap.hiring.match | escape }}</p>
-  <p>{{ site.data.six_week_roadmap.hiring.review | escape }}</p>
-  <div class="dedicated-weeks-grid">
-    {% for week in site.data.six_week_roadmap.weeks %}
-    <section class="dedicated-card" id="role-match-week-{{ week.number }}">
-      <h3><a href="#slotledger-week-{{ week.number }}">Week {{ week.number }} · {{ week.hiring.requirement | escape }}</a></h3>
-      <p><strong>Evidence to share</strong> {{ week.hiring.artifact | escape }}</p>
-      <p><strong>Application action</strong> {{ week.hiring.action | escape }}</p>
-    </section>
-    {% endfor %}
-  </div>
 
   <div class="dedicated-top-bar">
     <div class="dedicated-progress-box" aria-live="polite">
@@ -60,9 +59,30 @@ title: Six-week full-stack roadmap
       <button type="button" class="dedicated-reset-btn" data-dedicated-reset>Reset checklist</button>
     </div>
   </div>
-
-  <h2 id="six-week-syllabus">Chapters by week</h2>
-  <p>Check off each chapter only after coding its mechanism unaided and explaining one failure boundary without notes.</p>
+  <h2 id="six-week-overview">The six-week plan</h2>
+  <p class="dedicated-card-note">Each week has one focus, one lab and one check. Work top to bottom. Open a week to reach its chapters, lab and job evidence.</p>
+  <div class="dedicated-weeks-grid">
+    {% for week in site.data.six_week_roadmap.weeks %}
+    <section class="dedicated-card{% if week.number == roadmap_week %} is-current{% endif %}" data-week="{{ week.number }}" data-week-title="Week {{ week.number }} · {{ week.title | escape }}">
+      <p class="dedicated-card-kicker">Week {{ week.number }}{% if week.number == roadmap_week %} · current{% endif %}</p>
+      <h3><a href="#week-{{ week.number }}">{{ week.title | escape }}</a></h3>
+      <p><strong>Study</strong> {{ week.study | escape }}</p>
+      <p><strong>Practise</strong> {{ week.practice | escape }}</p>
+      <p><strong>Build</strong> {{ week.build | escape }}</p>
+      <p><strong>Check</strong> {{ week.check | escape }}</p>
+      <p class="dedicated-card-links">
+        <a href="#week-{{ week.number }}">Chapters</a>
+        <a href="#slotledger-week-{{ week.number }}">Lab</a>
+        <a href="#role-match-week-{{ week.number }}">Job evidence</a>
+      </p>
+    </section>
+    {% endfor %}
+  </div>
+  <h2 id="daily-loop">How a week runs</h2>
+  <p>Read one chapter from your week, practise it without notes, and use it in SlotLedger. Apply to matched roles alongside your study. At the end of the day, explain one decision or bring it to a <a href="#mock-interview-protocol">ten-minute mock</a>. Use Saturday to review weak spots and keep Sunday free.</p>
+  <p>Start with the week’s lab and its check. Read the chapters you need to finish it. Use the hard problem bank after the weekly check passes or when a scheduled interview covers those problems. Save V8 compiler internals, distributed consensus and infrastructure deep dives for later.</p>
+  <h2 id="six-week-syllabus">Study chapters by week</h2>
+  <p>Open the week you are on and read its chapters in order. Check a chapter off only after coding its mechanism unaided and explaining one failure boundary without notes. Then open the matching lab.</p>
 
   <div class="dedicated-weeks-grid">
     <section class="dedicated-card">
@@ -82,6 +102,7 @@ title: Six-week full-stack roadmap
         <li><label><input type="checkbox" data-track-id="ch-ts-generics"> <a href="10-frontend/10.2-typescript/02-generics-and-inference/10.2.2.01-generics.html">TS Generics &amp; Constraints</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-ts-utils"> <a href="10-frontend/10.2-typescript/03-type-transformations/10.2.3.01-utility-types.html">TS Utility Types (Pick, Omit, Partial, Record)</a></label></li>
       </ul>
+      <p class="dedicated-card-links"><a href="#slotledger-week-1">Open the Week 1 lab</a> <a href="#role-match-week-1">Job evidence</a></p>
     </section>
 
     <section class="dedicated-card">
@@ -102,6 +123,7 @@ title: Six-week full-stack roadmap
         <li><label><input type="checkbox" data-track-id="ch-rhf"> <a href="10-frontend/10.5-form-handling/10.5.01-react-hook-form.html">React Hook Form</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-zod"> <a href="10-frontend/10.5-form-handling/10.5.02-zod.html">Zod Schema Validation</a></label></li>
       </ul>
+      <p class="dedicated-card-links"><a href="#slotledger-week-2">Open the Week 2 lab</a> <a href="#role-match-week-2">Job evidence</a></p>
     </section>
 
     <section class="dedicated-card">
@@ -125,6 +147,7 @@ title: Six-week full-stack roadmap
         <li><label><input type="checkbox" data-track-id="ch-xss-csrf"> <a href="20-backend/20.5-security/02-attacks-and-defense/20.5.2.01-xss.html">XSS</a> &amp; <a href="20-backend/20.5-security/02-attacks-and-defense/20.5.2.02-csrf.html">CSRF</a> Defenses</label></li>
         <li><label><input type="checkbox" data-track-id="ch-sqli"> <a href="20-backend/20.5-security/02-attacks-and-defense/20.5.2.03-sql-injection.html">SQL Injection Prevention</a></label></li>
       </ul>
+      <p class="dedicated-card-links"><a href="#slotledger-week-3">Open the Week 3 lab</a> <a href="#role-match-week-3">Job evidence</a></p>
     </section>
 
     <section class="dedicated-card">
@@ -144,6 +167,7 @@ title: Six-week full-stack roadmap
         <li><label><input type="checkbox" data-track-id="ch-prisma"> <a href="20-backend/20.4-database/04-orm-and-access/20.4.4.01-prisma.html">Prisma Patterns &amp; Query Control</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-redis"> <a href="20-backend/20.8-caching/20.8.02-redis-fundamentals.html">Redis Fundamentals</a> &amp; <a href="20-backend/20.8-caching/20.8.01-caching-deep-dive.html">Stampede Defense</a></label></li>
       </ul>
+      <p class="dedicated-card-links"><a href="#slotledger-week-4">Open the Week 4 lab</a> <a href="#role-match-week-4">Job evidence</a></p>
     </section>
 
     <section class="dedicated-card">
@@ -162,6 +186,7 @@ title: Six-week full-stack roadmap
         <li><label><input type="checkbox" data-track-id="ch-sd-sched"> <a href="30-architecture/30.2-system-design/02-case-studies/30.2.2.25-distributed-job-scheduler.html">Case Study: Job Scheduler</a> &amp; <a href="30-architecture/30.2-system-design/02-case-studies/30.2.2.15-chat-system.html">Chat System</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-testing"> <a href="50-quality/50.1-testing/02-frameworks/50.1.2.02-vitest.html">Vitest</a> · <a href="50-quality/50.1-testing/02-frameworks/50.1.2.03-react-testing-library.html">RTL</a> · <a href="50-quality/50.1-testing/02-frameworks/50.1.2.05-playwright.html">Playwright</a></label></li>
       </ul>
+      <p class="dedicated-card-links"><a href="#slotledger-week-5">Open the Week 5 lab</a> <a href="#role-match-week-5">Job evidence</a></p>
     </section>
 
     <section class="dedicated-card">
@@ -178,294 +203,11 @@ title: Six-week full-stack roadmap
         <li><label><input type="checkbox" data-track-id="ch-docita"> <a href="projects/docita/01-architecture-decisions.html">Docita Architecture</a> &amp; <a href="projects/maq/01-product-engineering.html">MAQ Engineering Stories</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-cheats"> Cheatsheets: <a href="70-interview-toolkit/70.3-cheatsheets/70.3.01-javascript-cheat-sheet.html">JS</a> · <a href="70-interview-toolkit/70.3-cheatsheets/70.3.02-typescript-cheat-sheet.html">TS</a> · <a href="70-interview-toolkit/70.3-cheatsheets/70.3.03-react-nextjs-cheat-sheet.html">React</a> · <a href="70-interview-toolkit/70.3-cheatsheets/70.3.04-backend-cheat-sheet.html">Backend</a> · <a href="70-interview-toolkit/70.3-cheatsheets/70.3.05-system-design-cheat-sheet.html">Design</a> · <a href="70-interview-toolkit/70.3-cheatsheets/70.3.07-sql-data-modeling-cheat-sheet.html">SQL</a></label></li>
       </ul>
+      <p class="dedicated-card-links"><a href="#slotledger-week-6">Open the Week 6 lab</a> <a href="#role-match-week-6">Job evidence</a></p>
     </section>
   </div>
-
-  <h2 id="actual-interview-questions">2. Actual Interview Questions, Hard Problems &amp; Drills (By Round)</h2>
-  <p>Answer every question aloud before expanding the check. Solve both the <strong>Core Prompts</strong> and the <strong>Hard Production Challenges</strong> from a blank file without AI.</p>
-
-  <h3 id="round-js-ts">Round 1 — JavaScript &amp; TypeScript (Core + Hard Problems)</h3>
-  <div class="dedicated-qa-list">
-    <details class="dedicated-qa">
-      <summary>Q1. Explain execution order when synchronous code, <code>Promise.then</code>, <code>async/await</code>, and <code>setTimeout(..., 0)</code> run together.</summary>
-      <p>The synchronous call stack drains completely first. Then the runtime drains the <strong>entire microtask queue</strong> (<code>Promise.then</code> callbacks and code after an <code>await</code> boundary) until empty—including microtasks queued by other microtasks—before pulling a single task from the macrotask queue (<code>setTimeout</code>, I/O, UI events). A microtask loop starves rendering and timers indefinitely. See <a href="10-frontend/10.1-javascript/03-async-concurrency/10.1.3.01-event-loop.html">Event Loop</a>.</p>
-    </details>
-    <details class="dedicated-qa">
-      <summary>Q2. Why does a closure inside a loop or React handler read a stale value, and how do you fix it?</summary>
-      <p>A closure captures a reference to its lexical environment. With <code>var</code> in a loop all callbacks share one function-scoped binding (fix with <code>let</code>); in React, each render creates a distinct lexical scope with its own <code>const</code> snapshot, so timers/subscriptions created in an earlier render read old state (fix via functional state updater <code>setCount(c =&gt; c + 1)</code>, complete dependency arrays, or syncing latest callback/value into a ref). See <a href="10-frontend/10.1-javascript/01-execution-and-scope/10.1.1.06-closures.html">Closures</a>.</p>
-    </details>
-    <details class="dedicated-qa">
-      <summary>Q3. How is <code>this</code> determined in regular functions vs arrow functions?</summary>
-      <p>Regular functions resolve <code>this</code> dynamically at call time in strict precedence order: <code>new</code> binding → explicit <code>call/apply/bind</code> → implicit object method (<code>obj.fn()</code>) → default (<code>undefined</code> in strict mode). Arrow functions have no own <code>this</code> and lexically inherit the enclosing scope's <code>this</code> permanently (so <code>.call/.bind</code> cannot rebind them). See <a href="10-frontend/10.1-javascript/02-objects-prototypes-this/10.1.2.01-this.html">This Binding</a>.</p>
-    </details>
-    <details class="dedicated-qa">
-      <summary>Q4. Compare <code>Promise.all</code>, <code>Promise.allSettled</code>, <code>Promise.race</code>, and <code>Promise.any</code>—and how do you cancel an in-flight request?</summary>
-      <p><code>Promise.all</code> fails fast on first rejection; <code>allSettled</code> waits for every promise and returns status objects; <code>race</code> settles with the first settled promise (resolve or reject); <code>any</code> resolves with the first fulfillment and rejects with <code>AggregateError</code> only if all fail. Pass an <code>AbortController</code>'s <code>signal</code> into <code>fetch</code> (or combine timeout + manual cancel via <code>AbortSignal.any([userSignal, AbortSignal.timeout(5000)])</code>). See <a href="10-frontend/10.1-javascript/03-async-concurrency/10.1.3.05-abort-and-cancellation.html">Abort &amp; Cancellation</a>.</p>
-    </details>
-    <details class="dedicated-qa">
-      <summary>Q5. Why use <code>unknown</code> + discriminated unions + Zod instead of <code>any</code> in TypeScript?</summary>
-      <p><code>any</code> disables type checking and silently leaks runtime bugs downstream. <code>unknown</code> forces narrowing (<code>typeof</code>, <code>in</code>, type predicates, or Zod <code>safeParse</code>) before access. Discriminated unions let the compiler enforce exhaustive handling via <code>never</code>, while Zod validates untrusted JSON at runtime where TS types are erased. See <a href="10-frontend/10.2-typescript/01-foundations/10.2.1.03-type-narrowing.html">Type Narrowing</a> &amp; <a href="10-frontend/10.2-typescript/05-interview-prep/10.2.5.01-interview-questions.html">TS Interview Bank</a>.</p>
-    </details>
-  </div>
-  <div class="dedicated-prompts">
-    <p class="dedicated-prompts-title">Core &amp; Hard JS/TS Problems to Solve Unaided (Zero AI):</p>
-    <ul class="dedicated-checklist">
-      <li><label><input type="checkbox" data-track-id="js-p1"> <strong>[Core]</strong> Implement <code>debounce(fn, delay)</code> supporting <code>.cancel()</code>, <code>.flush()</code>, and leading/trailing options.</label></li>
-      <li><label><input type="checkbox" data-track-id="js-p2"> <strong>[Core]</strong> Implement <code>promiseAll(iterable)</code> and <code>promiseAllSettled(iterable)</code> preserving input order.</label></li>
-      <li><label><input type="checkbox" data-track-id="js-p3"> <strong>[Core]</strong> Implement <code>retryWithBackoff(fn, maxRetries, baseMs, signal)</code> with jitter + <code>AbortSignal</code> cancellation.</label></li>
-      <li><label><input type="checkbox" data-track-id="js-p4"> <strong>[Core]</strong> Implement <code>mapWithConcurrency(items, limit, worker)</code> capping active async promises at <code>limit</code> while preserving output order.</label></li>
-      <li><label><input type="checkbox" data-track-id="js-p5"> <strong>[Core]</strong> Write a strict generic <code>apiRequest&lt;T&gt;(url, schema)</code> returning a discriminated <code>Result&lt;T, ApiError&gt;</code> with zero <code>any</code>.</label></li>
-      <li><label><input type="checkbox" data-track-id="js-h1"> <strong>[Hard]</strong> Build a typed <code>AsyncTaskScheduler</code> with max concurrency <code>k</code>, task priority levels, per-task timeout, and <code>AbortSignal</code> cancellation.</label></li>
-      <li><label><input type="checkbox" data-track-id="js-h2"> <strong>[Hard]</strong> Implement an O(1) <code>TTLLRUCache&lt;K, V&gt;</code> supporting capacity eviction, per-key TTL expiration, and lazy + sweep cleanup.</label></li>
-      <li><label><input type="checkbox" data-track-id="js-h3"> <strong>[Hard]</strong> Implement <code>deepEqual(a, b)</code> and <code>deepClone(val)</code> handling circular references (<code>WeakMap</code>), <code>Date</code>, <code>RegExp</code>, <code>Map</code>, <code>Set</code>, and <code>NaN</code>.</label></li>
-      <li><label><input type="checkbox" data-track-id="js-h4"> <strong>[Hard]</strong> Build a type-safe <code>EventEmitter&lt;EventMap&gt;</code> supporting <code>on</code>, <code>once</code>, <code>off</code>, unsubscribe disposers, and safe emission when a listener unsubscribes mid-loop.</label></li>
-      <li><label><input type="checkbox" data-track-id="js-h5"> <strong>[Hard · TS Types]</strong> Implement <code>DeepReadonly&lt;T&gt;</code>, <code>DeepPartial&lt;T&gt;</code>, and a type-safe <code>getByPath(obj, "a.b.c")</code> returning the exact nested property type.</label></li>
-    </ul>
-  </div>
-
-  <h3 id="round-react">Round 2 — React &amp; Frontend Machine Coding (Core + Hard Problems)</h3>
-  <div class="dedicated-qa-list">
-    <details class="dedicated-qa">
-      <summary>Q1. Why do array index keys corrupt UI state when items are inserted, deleted, or reordered?</summary>
-      <p>React matches old and new fiber nodes by type + <code>key</code> during reconciliation. Deleting index 0 shifts every subsequent item's index down by 1, so React reuses the old component instance (and its local state/uncontrolled DOM input) with the wrong item's props. Always use a stable unique ID. See <a href="10-frontend/10.3-react/01-react-internals/10.3.1.03-reconciliation.html">Reconciliation</a>.</p>
-    </details>
-    <details class="dedicated-qa">
-      <summary>Q2. How do race conditions happen inside <code>useEffect</code> data fetching, and what is the exact fix?</summary>
-      <p>If search query <code>"ab"</code> resolves in 600ms and <code>"abc"</code> resolves in 100ms, the stale response for <code>"ab"</code> arrives last and overwrites the newer state. Create an <code>AbortController</code> per effect run (and check <code>!controller.signal.aborted</code>) and abort inside the cleanup function—or delegate fetching/caching/cancellation to TanStack Query. See <a href="10-frontend/10.3-react/02-core-hooks/10.3.2.02-useeffect.html">useEffect</a>.</p>
-    </details>
-    <details class="dedicated-qa">
-      <summary>Q3. When should you derive values during render instead of storing them in <code>useState</code> + <code>useEffect</code>?</summary>
-      <p>Whenever a value is purely a function of existing props or state (filtered items, totals, validation errors), compute it inline during render (wrap in <code>useMemo</code> only if profiling confirms CPU cost or referential identity matters for a memoized child). Storing derived state in <code>useEffect</code> causes an extra render pass and visual flicker. See <a href="10-frontend/10.3-react/01-react-internals/10.3.1.04-rendering.html">Rendering</a>.</p>
-    </details>
-    <details class="dedicated-qa">
-      <summary>Q4. How do optimistic updates and rollback work in TanStack Query, and how do you avoid Context re-render storms?</summary>
-      <p>In <code>useMutation</code>: cancel in-flight queries in <code>onMutate</code>, snapshot previous cache, write the optimistic state, restore the snapshot in <code>onError</code>, and call <code>invalidateQueries</code> in <code>onSettled</code>. For Context, split state and dispatch into separate contexts, keep high-frequency state local, or use an external store with selectors (<code>useSyncExternalStore</code>). See <a href="10-frontend/10.3-react/03-advanced-hooks-and-patterns/10.3.3.07-tanstack-query.html">TanStack Query</a> &amp; <a href="10-frontend/10.3-react/05-patterns-and-interview/10.3.5.03-interview-questions.html">React Interview Bank</a>.</p>
-    </details>
-  </div>
-  <div class="dedicated-prompts">
-    <p class="dedicated-prompts-title">Core &amp; Hard React Machine-Coding Problems (45–60 min each, zero AI):</p>
-    <ul class="dedicated-checklist">
-      <li><label><input type="checkbox" data-track-id="rx-p1"> <strong>[Core] Debounced Autocomplete Search:</strong> 300ms debounce, <code>AbortController</code> race guard, loading/empty/error states, keyboard ↑/↓/Enter/Esc + ARIA combobox attributes.</label></li>
-      <li><label><input type="checkbox" data-track-id="rx-p2"> <strong>[Core] Filterable, Sortable, Paginated Data Table:</strong> Sync filter/sort/page to URL search params, reset page to 1 when filters change, retryable error banner.</label></li>
-      <li><label><input type="checkbox" data-track-id="rx-p3"> <strong>[Core] Multi-Step Validated Form with Draft Recovery:</strong> 3 steps using React Hook Form + per-step Zod schemas, back/next preserving values, <code>localStorage</code> draft restore.</label></li>
-      <li><label><input type="checkbox" data-track-id="rx-p4"> <strong>[Core] Optimistic Booking / Task List:</strong> TanStack Query <code>useMutation</code> with immediate UI update and clean rollback when a simulated 500 error triggers.</label></li>
-      <li><label><input type="checkbox" data-track-id="rx-p5"> <strong>[Core] Nested Comment Thread:</strong> Recursive tree rendering with collapse/expand, optimistic inline replies, and stable IDs.</label></li>
-      <li><label><input type="checkbox" data-track-id="rx-h1"> <strong>[Hard] Windowed / Virtualized 10,000-Row List:</strong> Render only visible viewport rows + overscan buffer with smooth scroll positioning and zero lag (no third-party virtualization library).</label></li>
-      <li><label><input type="checkbox" data-track-id="rx-h2"> <strong>[Hard] Kanban Board with Keyboard-Accessible Reorder &amp; Optimistic Rollback:</strong> Move cards across columns via drag-and-drop AND keyboard shortcuts, persist fractional order, roll back cleanly on API conflict.</label></li>
-      <li><label><input type="checkbox" data-track-id="rx-h3"> <strong>[Hard] Undo / Redo Command Stack Editor:</strong> Bounded history stack (50 steps), keyboard <code>Cmd/Ctrl+Z</code> &amp; <code>Shift+Z</code>, clearing redo branch on new edits, dirty-state leave warning.</label></li>
-      <li><label><input type="checkbox" data-track-id="rx-h4"> <strong>[Hard] Multi-Tab Auth &amp; Draft Sync:</strong> Use <code>BroadcastChannel</code> + <code>storage</code> event fallback so logging out or expiring a session in Tab A immediately clears sensitive state in Tab B (<a href="10-frontend/10.1-javascript/06-modern-and-interview/10.1.6.04-cross-tab-communication.html">Cross-Tab Guide</a>).</label></li>
-      <li><label><input type="checkbox" data-track-id="rx-h5"> <strong>[Hard] Resilient Live Dashboard Poller:</strong> Exponential backoff on failures, automatic pause when <code>document.visibilityState === "hidden"</code>, immediate refresh on tab focus + network reconnect.</label></li>
-    </ul>
-  </div>
-
-  <h3 id="round-backend-auth">Round 3 — Backend APIs, Node/NestJS &amp; Security (Core + Hard Problems)</h3>
-  <div class="dedicated-qa-list">
-    <details class="dedicated-qa">
-      <summary>Q1. Why does offset pagination (<code>OFFSET 50000 LIMIT 20</code>) break at scale, and how does cursor pagination fix it?</summary>
-      <p>PostgreSQL must scan and discard 50,000 rows (O(N) slowdown), and concurrent inserts shift offsets so users see duplicate or skipped rows. Cursor (keyset) pagination uses <code>WHERE (created_at, id) &lt; ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 20</code> over a composite index for constant-time seeks and stable pages. See <a href="20-backend/20.3-rest-apis/03-payloads-errors-integration/20.3.3.01-pagination.html">Pagination</a>.</p>
-    </details>
-    <details class="dedicated-qa">
-      <summary>Q2. Compare Session Cookies vs JWTs—when does a stateless JWT fail, and what is the production hybrid?</summary>
-      <p>Server-backed sessions in Redis/Postgres support instant revocation (logout, compromised token, role downgrade) at the cost of a fast store lookup. Pure stateless JWTs cannot be revoked before expiry. Production systems use opaque session cookies or short-lived access JWTs (5–15m) + revocable rotating refresh tokens in <code>HttpOnly; Secure; SameSite=Lax</code> cookies with reuse detection. See <a href="20-backend/20.5-security/01-auth/20.5.1.05-jwt.html">JWT</a> &amp; <a href="20-backend/20.5-security/01-auth/20.5.1.11-interview-questions.html">Auth Q&amp;A</a>.</p>
-    </details>
-    <details class="dedicated-qa">
-      <summary>Q3. Distinguish XSS, CSRF, SQL Injection, and IDOR—and name the exact primary defense for each.</summary>
-      <p><strong>XSS:</strong> untrusted script execution (context-aware escaping, strict CSP, <code>HttpOnly</code> cookies). <strong>CSRF:</strong> cross-site state-changing request carrying cookies (<code>SameSite=Lax/Strict</code> + CSRF token/Origin verification). <strong>SQLi:</strong> untrusted input altering SQL syntax (parameterized queries). <strong>IDOR:</strong> accessing another tenant/user's object ID (enforce server-side <code>tenant_id</code>/ownership predicate + RLS on every query). See <a href="20-backend/20.5-security/04-interview-drills/20.5.4.01-interview-questions.html">Security Bank</a>.</p>
-    </details>
-    <details class="dedicated-qa">
-      <summary>Q4. How do you make an incoming payment webhook secure, replay-safe, and idempotent under concurrent retries?</summary>
-      <p>Verify raw-body HMAC-SHA256 via <code>crypto.timingSafeEqual</code>, reject timestamps older than 5 minutes, and inside one DB transaction insert the provider's unique <code>event_id</code> (backed by a <code>UNIQUE</code> constraint) alongside the state transition and outbox row—returning <code>200 OK</code> cleanly on duplicate deliveries. See <a href="20-backend/20.3-rest-apis/03-payloads-errors-integration/20.3.3.05-webhooks.html">Webhooks</a>.</p>
-    </details>
-  </div>
-  <div class="dedicated-prompts">
-    <p class="dedicated-prompts-title">Core &amp; Hard Backend / Concurrency Problems:</p>
-    <ul class="dedicated-checklist">
-      <li><label><input type="checkbox" data-track-id="be-p1"> <strong>[Core]</strong> Build a cursor-paginated <code>GET /items</code> endpoint with Zod validation and structured 400/401/403/404/409 error envelopes.</label></li>
-      <li><label><input type="checkbox" data-track-id="be-p2"> <strong>[Core]</strong> Implement auth + RBAC + tenant-ownership middleware and prove Tenant A receives 403/404 on Tenant B's ID.</label></li>
-      <li><label><input type="checkbox" data-track-id="be-p3"> <strong>[Core]</strong> Implement a Redis sliding-window rate limiter returning <code>429</code> + <code>Retry-After</code> + <code>X-RateLimit-Remaining</code>.</label></li>
-      <li><label><input type="checkbox" data-track-id="be-p4"> <strong>[Core]</strong> Implement an HMAC-verified webhook handler surviving 5 concurrent identical deliveries with exactly 1 state change.</label></li>
-      <li><label><input type="checkbox" data-track-id="be-h1"> <strong>[Hard] Rotating Refresh Token Reuse Detection:</strong> Store token families in Postgres; if a previously rotated refresh token is replayed, revoke the entire family immediately and force re-login.</label></li>
-      <li><label><input type="checkbox" data-track-id="be-h2"> <strong>[Hard] Idempotent Double-Entry Ledger Transfer:</strong> Build <code>POST /transfers</code> with <code>Idempotency-Key</code>, deterministic account lock ordering (preventing AB/BA deadlocks), and invariant check proving balance never drops below 0 under 20 parallel debit bursts.</label></li>
-      <li><label><input type="checkbox" data-track-id="be-h3"> <strong>[Hard] Singleflight Cache Stampede Defense:</strong> When a hot Redis key expires under 500 concurrent requests, coalesce in-flight DB reads (singleflight / distributed mutex + stale-while-revalidate) so Postgres executes only 1 query.</label></li>
-      <li><label><input type="checkbox" data-track-id="be-h4"> <strong>[Hard] Lease-Fenced Outbox Worker:</strong> Poll <code>outbox_events</code> with <code>FOR UPDATE SKIP LOCKED</code>, stamp <code>locked_until</code> + monotonic <code>attempt</code> token, recover crashed workers after lease expiry, and prevent duplicate side effects if a slow worker wakes up late.</label></li>
-    </ul>
-  </div>
-
-  <h3 id="round-sql-cache">Round 4 — PostgreSQL, SQL &amp; Caching (Core + Hard Drills)</h3>
-  <div class="dedicated-qa-list">
-    <details class="dedicated-qa">
-      <summary>Q1. Explain the composite B-tree index leftmost-prefix rule and how column order matters.</summary>
-      <p>An index on <code>(tenant_id, status, created_at DESC)</code> accelerates queries filtering on <code>tenant_id</code>, on <code>(tenant_id, status)</code>, or filtering on both and sorting by <code>created_at DESC</code>. It does <em>not</em> help a query filtering only on <code>created_at</code>. Put equality columns first (tenant scope / high selectivity) and range or sort columns last. See <a href="20-backend/20.4-database/02-querying-and-optimization/20.4.2.01-indexes.html">Indexes</a>.</p>
-    </details>
-    <details class="dedicated-qa">
-      <summary>Q2. How do you prevent double-booking when two users click "Book Slot" in the same millisecond?</summary>
-      <p>Never rely on check-then-act in application code. Enforce a <strong>partial unique index</strong> (<code>UNIQUE (tenant_id, slot_id) WHERE status IN ('HELD', 'CONFIRMED')</code>) as the unbreakable DB invariant, paired with a transaction using <code>SELECT ... FOR UPDATE</code> on the slot row so concurrent losers cleanly return <code>409 Conflict</code>. See <a href="20-backend/20.4-database/03-transactions-and-replication/20.4.3.03-optimistic-pessimistic-locking.html">Locking</a>.</p>
-    </details>
-    <details class="dedicated-qa">
-      <summary>Q3. How do you spot and fix an N+1 query, bad row estimates, and lock-blocking migrations in PostgreSQL?</summary>
-      <p>Replace N+1 loops with a single <code>JOIN</code> or batched <code>WHERE id = ANY($1)</code>. Inspect <code>EXPLAIN (ANALYZE, BUFFERS)</code> for <code>Seq Scan</code>, high <code>Rows Removed by Filter</code>, disk sorts, or huge estimated-vs-actual skew (run <code>ANALYZE</code>). For migrations, never run blocking <code>CREATE INDEX</code> or volatile <code>ALTER TABLE ADD COLUMN ... NOT NULL</code> on live hot tables—use <code>CREATE INDEX CONCURRENTLY</code>, <code>lock_timeout</code>, and expand-and-contract backfills. See <a href="20-backend/20.4-database/05-operations-and-scaling/20.4.5.06-interview-questions.html">Database Interview Bank</a>.</p>
-    </details>
-    <details class="dedicated-qa">
-      <summary>Q4. Why does PostgreSQL RLS require <code>SET LOCAL</code> inside a transaction when using connection pooling?</summary>
-      <p>PgBouncer/Prisma transaction pooling reuses physical Postgres connections across requests from different tenants. Session-level <code>SET app.tenant_id</code> leaks onto the next request on that pooled connection; <code>SET LOCAL</code> scopes the tenant setting strictly to the current transaction and clears automatically on commit or rollback. See <a href="20-backend/20.4-database/01-postgresql-foundations/20.4.1.06-row-level-security.html">Row-Level Security</a>.</p>
-    </details>
-  </div>
-  <div class="dedicated-prompts">
-    <p class="dedicated-prompts-title">Core &amp; Hard Hands-On SQL Drills (Run in real PostgreSQL):</p>
-    <ul class="dedicated-checklist">
-      <li><label><input type="checkbox" data-track-id="sql-p1"> <strong>[Core]</strong> Return the top 3 highest-revenue services per tenant using <code>DENSE_RANK() OVER (PARTITION BY tenant_id ORDER BY revenue DESC)</code>.</label></li>
-      <li><label><input type="checkbox" data-track-id="sql-p2"> <strong>[Core]</strong> Detect overlapping appointment intervals (<code>a.starts_at &lt; b.ends_at AND b.starts_at &lt; a.ends_at</code>) and prevent them with a PostgreSQL <code>EXCLUDE USING gist</code> constraint.</label></li>
-      <li><label><input type="checkbox" data-track-id="sql-p3"> <strong>[Core]</strong> Seed 100,000 bookings, run <code>EXPLAIN (ANALYZE, BUFFERS)</code> before &amp; after adding a composite index, and prove <code>Seq Scan</code> → <code>Index Scan</code>.</label></li>
-      <li><label><input type="checkbox" data-track-id="sql-p4"> <strong>[Core]</strong> Run two parallel transactions booking the same slot and verify one commits while the other receives a clean unique-violation / conflict error.</label></li>
-      <li><label><input type="checkbox" data-track-id="sql-p5"> <strong>[Core]</strong> Write an RLS policy on <code>bookings</code> with a non-superuser role + <code>FORCE ROW LEVEL SECURITY</code> and verify Tenant A reads 0 rows for Tenant B.</label></li>
-      <li><label><input type="checkbox" data-track-id="sql-h1"> <strong>[Hard] Deadlock Reproduction &amp; Fix:</strong> Intentionally trigger a PostgreSQL <code>40P01 deadlock detected</code> with two transactions locking rows A→B and B→A, then eliminate it permanently via sorted <code>ORDER BY id FOR UPDATE</code>.</label></li>
-      <li><label><input type="checkbox" data-track-id="sql-h2"> <strong>[Hard] Zero-Downtime Expand-and-Contract Migration:</strong> Safely split <code>full_name</code> into <code>first_name</code> + <code>last_name</code> on a populated table using nullable add → dual-write → batched backfill → <code>NOT VALID</code> check constraint → <code>VALIDATE CONSTRAINT</code> with <code>SET lock_timeout = '2s'</code>.</label></li>
-      <li><label><input type="checkbox" data-track-id="sql-h3"> <strong>[Hard] Gaps-and-Islands / Cohort Retention SQL:</strong> Write a single SQL query computing weekly user retention cohorts and longest consecutive active-day streaks per user.</label></li>
-    </ul>
-  </div>
-
-  <h3 id="round-system-design">Round 5 — Practical SDE-2 / Senior System Design (8 Detailed Cases)</h3>
-  <p>Practice each design in 35–40 minutes on blank paper: <strong>5m requirements &amp; scale math → 10m API &amp; schema → 15m core concurrency/bottlenecks → 10m failure modes &amp; observability</strong>. Full Q&amp;A bank: <a href="30-architecture/30.2-system-design/01-theory/30.2.1.16-interview-questions.html">System Design Interview Questions</a>.</p>
-  <ul class="dedicated-checklist">
-    <li><label><input type="checkbox" data-track-id="sd-p1"> <strong>1. URL Shortener:</strong> 100:1 read/write ratio, Base62 counter vs snowflake IDs, 301 vs 302 analytics trade-off, Redis cache-aside for hot URLs, rate-limiting abuse. (<a href="30-architecture/30.2-system-design/02-case-studies/30.2.2.01-url-shortener.html">Guide</a>)</label></li>
-    <li><label><input type="checkbox" data-track-id="sd-p2"> <strong>2. Ticket / Appointment Booking:</strong> 5-minute slot hold TTL, partial unique index + <code>FOR UPDATE</code> vs optimistic version lock under flash-sale spikes, idempotent payment webhook confirmation. (<a href="30-architecture/30.2-system-design/02-case-studies/30.2.2.08-ticket-booking.html">Guide</a>)</label></li>
-    <li><label><input type="checkbox" data-track-id="sd-p3"> <strong>3. Notification Service:</strong> API decoupled via message queue/outbox, per-channel worker pools (email/SMS/push), exponential backoff + dead-letter queue, per-user rate caps &amp; idempotency keys. (<a href="30-architecture/30.2-system-design/02-case-studies/30.2.2.07-notification-service.html">Guide</a>)</label></li>
-    <li><label><input type="checkbox" data-track-id="sd-p4"> <strong>4. Distributed API Rate Limiter:</strong> Token bucket vs sliding-window counter, atomic Redis Lua script avoiding race conditions, per-tenant &amp; per-IP tiers, fail-open vs fail-closed trade-off when Redis dips. (<a href="30-architecture/30.2-system-design/02-case-studies/30.2.2.13-rate-limiter.html">Guide</a>)</label></li>
-    <li><label><input type="checkbox" data-track-id="sd-p5"> <strong>5. Multi-Tenant SaaS Platform:</strong> Shared DB with <code>tenant_id</code> composite indexes + PostgreSQL RLS + <code>SET LOCAL</code>, noisy-neighbor rate limits, transactional outbox, sensitive-data audit logs. (<a href="30-architecture/30.3-infra-patterns/04-data-at-scale/30.3.4.04-multi-tenant-saas-architecture.html">Guide</a>)</label></li>
-    <li><label><input type="checkbox" data-track-id="sd-p6"> <strong>6. Payment Gateway &amp; Double-Entry Ledger:</strong> Immutable append-only ledger rows (never overwrite balance blindly), idempotency keys on retries, async reconciliation against PSP settlements, webhook replay defense. (<a href="30-architecture/30.2-system-design/02-case-studies/30.2.2.06-payment-gateway.html">Guide</a>)</label></li>
-    <li><label><input type="checkbox" data-track-id="sd-p7"> <strong>7. Distributed Job Scheduler:</strong> Cron &amp; delayed jobs at scale, partitioned DB/Redis delay queues, lease fencing + heartbeat renewal, at-least-once execution with idempotent handlers, DLQ replay. (<a href="30-architecture/30.2-system-design/02-case-studies/30.2.2.25-distributed-job-scheduler.html">Guide</a>)</label></li>
-    <li><label><input type="checkbox" data-track-id="sd-p8"> <strong>8. Real-Time Chat System:</strong> WebSocket gateway connections, Redis Pub/Sub fan-out across nodes, cursor-paginated message history, offline push fallback, ordering via monotonic sequence IDs. (<a href="30-architecture/30.2-system-design/02-case-studies/30.2.2.15-chat-system.html">Guide</a>)</label></li>
-  </ul>
-
-  <h2 id="dsa-problem-set">3. Core &amp; Hard DSA Problem Set (60 Real Interview Problems · 9 Patterns)</h2>
-  <p>Solve 1–2 problems per weekday in TypeScript without AI autocomplete. Master the <strong>Core (Easy/Medium)</strong> problems first in Weeks 1–4, then push through the <strong>[Hard]</strong> problems in Weeks 5–6 for top product companies and SDE-2/Senior loops.</p>
-
-  <div class="dedicated-weeks-grid">
-    <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Pattern 1 · <a href="70-interview-toolkit/70.2-coding-patterns/01-linear-structures/70.2.1.02-two-pointers.html">Two Pointers</a></p>
-      <h3>Hash Maps &amp; Two Pointers (6)</h3>
-      <ul class="dedicated-checklist">
-        <li><label><input type="checkbox" data-track-id="dsa-01"> Two Sum (Easy)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-02"> Valid Palindrome (Easy)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-03"> Move Zeroes (Easy)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-04"> Container With Most Water (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-05"> 3Sum (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-41"> <strong>[Hard]</strong> Trapping Rain Water</label></li>
-      </ul>
-    </section>
-
-    <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Pattern 2 · <a href="70-interview-toolkit/70.2-coding-patterns/01-linear-structures/70.2.1.01-sliding-window.html">Sliding Window</a></p>
-      <h3>Sliding Window (6)</h3>
-      <ul class="dedicated-checklist">
-        <li><label><input type="checkbox" data-track-id="dsa-06"> Best Time to Buy &amp; Sell Stock (Easy)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-07"> Longest Substring Without Repeating Characters (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-08"> Longest Repeating Character Replacement (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-09"> Max Consecutive Ones III (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-10"> <strong>[Hard]</strong> Minimum Window Substring</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-42"> <strong>[Hard]</strong> Sliding Window Maximum (Monotonic Deque)</label></li>
-      </ul>
-    </section>
-
-    <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Pattern 3 · <a href="70-interview-toolkit/70.2-coding-patterns/01-linear-structures/70.2.1.03-binary-search.html">Binary Search</a></p>
-      <h3>Binary Search (7)</h3>
-      <ul class="dedicated-checklist">
-        <li><label><input type="checkbox" data-track-id="dsa-11"> Binary Search (Easy)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-12"> Find Minimum in Rotated Sorted Array (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-13"> Search in Rotated Sorted Array (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-14"> Koko Eating Bananas — Search on Answer (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-15"> Time-Based Key-Value Store (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-43"> <strong>[Hard]</strong> Split Array Largest Sum (Search on Answer)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-44"> <strong>[Hard]</strong> Median of Two Sorted Arrays</label></li>
-      </ul>
-    </section>
-
-    <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Pattern 4 · <a href="70-interview-toolkit/70.2-coding-patterns/01-linear-structures/70.2.1.05-intervals.html">Intervals</a></p>
-      <h3>Intervals (6)</h3>
-      <ul class="dedicated-checklist">
-        <li><label><input type="checkbox" data-track-id="dsa-16"> Merge Intervals (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-17"> Insert Interval (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-18"> Non-Overlapping Intervals (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-19"> Meeting Rooms II — Min Rooms Needed (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-20"> Minimum Arrows to Burst Balloons (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-45"> <strong>[Hard]</strong> Employee Free Time / Minimum Interval to Include Each Query</label></li>
-      </ul>
-    </section>
-
-    <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Pattern 5 · <a href="70-interview-toolkit/70.2-coding-patterns/04-heaps-stacks-selection/70.2.4.03-stack-queue-patterns.html">Stacks</a> &amp; <a href="70-interview-toolkit/70.2-coding-patterns/04-heaps-stacks-selection/70.2.4.02-monotonic-stack.html">Monotonic Stack</a></p>
-      <h3>Stacks, Queues &amp; Data-Structure Design (7)</h3>
-      <ul class="dedicated-checklist">
-        <li><label><input type="checkbox" data-track-id="dsa-21"> Valid Parentheses (Easy)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-22"> Min Stack (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-23"> Daily Temperatures — Monotonic Stack (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-24"> Evaluate Reverse Polish Notation (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-25"> LRU Cache — HashMap + Doubly Linked List (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-46"> <strong>[Hard]</strong> Largest Rectangle in Histogram</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-47"> <strong>[Hard]</strong> LFU Cache (O(1) get &amp; put)</label></li>
-      </ul>
-    </section>
-
-    <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Pattern 6 · <a href="70-interview-toolkit/70.2-coding-patterns/02-graphs-trees-grids/70.2.2.01-dfs-bfs.html">BFS/DFS</a> · <a href="70-interview-toolkit/70.2-coding-patterns/02-graphs-trees-grids/70.2.2.04-topological-sort.html">Topo Sort</a> · <a href="70-interview-toolkit/70.2-coding-patterns/02-graphs-trees-grids/70.2.2.05-trie.html">Trie</a></p>
-      <h3>Trees, Graphs &amp; Tries (10)</h3>
-      <ul class="dedicated-checklist">
-        <li><label><input type="checkbox" data-track-id="dsa-26"> Invert Binary Tree (Easy)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-27"> Binary Tree Level Order Traversal (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-28"> Validate Binary Search Tree (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-29"> Lowest Common Ancestor of a Binary Tree (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-30"> Number of Islands (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-31"> Course Schedule I &amp; II — Cycle / Topo Sort (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-48"> Implement Trie (Prefix Tree) (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-49"> <strong>[Hard]</strong> Serialize and Deserialize Binary Tree</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-50"> <strong>[Hard]</strong> Binary Tree Maximum Path Sum</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-51"> <strong>[Hard]</strong> Word Ladder / Alien Dictionary (Graph BFS + Topo)</label></li>
-      </ul>
-    </section>
-
-    <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Pattern 7 · <a href="70-interview-toolkit/70.2-coding-patterns/04-heaps-stacks-selection/70.2.4.01-heap.html">Heaps / Top-K</a></p>
-      <h3>Heaps &amp; Priority Queue (6)</h3>
-      <ul class="dedicated-checklist">
-        <li><label><input type="checkbox" data-track-id="dsa-32"> Kth Largest Element in an Array (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-33"> Top K Frequent Elements (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-35"> Task Scheduler (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-34"> <strong>[Hard]</strong> Merge K Sorted Lists</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-52"> <strong>[Hard]</strong> Find Median from Data Stream (Two Heaps)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-53"> <strong>[Hard]</strong> Meeting Rooms III (Busy + Free Heaps)</label></li>
-      </ul>
-    </section>
-
-    <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Pattern 8 · <a href="70-interview-toolkit/70.2-coding-patterns/03-recursion-and-optimization/70.2.3.01-backtracking.html">Backtracking</a></p>
-      <h3>Recursion &amp; Backtracking (6)</h3>
-      <ul class="dedicated-checklist">
-        <li><label><input type="checkbox" data-track-id="dsa-36"> Subsets (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-37"> Combination Sum (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-38"> Permutations (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-39"> Generate Parentheses (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-40"> Word Search (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-54"> <strong>[Hard]</strong> N-Queens / Word Search II (Trie + Backtracking)</label></li>
-      </ul>
-    </section>
-
-    <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Pattern 9 · <a href="70-interview-toolkit/70.2-coding-patterns/03-recursion-and-optimization/70.2.3.02-dynamic-programming.html">Core DP</a> (SDE-2 Classics Only)</p>
-      <h3>Practical Dynamic Programming (6)</h3>
-      <ul class="dedicated-checklist">
-        <li><label><input type="checkbox" data-track-id="dsa-55"> House Robber (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-56"> Coin Change (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-57"> Longest Increasing Subsequence (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-58"> Word Break (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-59"> Longest Common Subsequence (Medium)</label></li>
-        <li><label><input type="checkbox" data-track-id="dsa-60"> <strong>[Hard-Classic]</strong> Edit Distance (Levenshtein DP)</label></li>
-      </ul>
-    </section>
-  </div>
-
-  <h2 id="capstone-project">Build SlotLedger</h2>
+  <h2 id="capstone-project">Weekly labs: build SlotLedger</h2>
+  <p class="dedicated-card-note">Each week ends with one small, testable lab. Reproduce the failure, write the expectation, implement the fix, then save the command and output as evidence.</p>
   <p>Build a paid trial-lesson booking product for independent music schools. A parent opens a link shared by the school, chooses a teacher and time, and pays on the school’s checkout. Staff can see exactly which lessons are confirmed and which payments need attention.</p>
   <p><a href="{{ site.data.six_week_roadmap.product.path }}">Open the product brief and interactive demo</a> for the pilot scope, screen states, pricing experiment and release checks. Build the labs with two synthetic schools and simulated payments before connecting a pilot school’s payment provider.</p>
   <p>Use TypeScript throughout, React for the browser, and Node with Express or NestJS for the API. Start Week 1 with a single TypeScript package. Add a browser app in Week 2. Add PostgreSQL migrations and an API in Week 3. Add Redis and a worker only when their labs need them.</p>
@@ -484,7 +226,7 @@ title: Six-week full-stack roadmap
       </ol>
       <p><strong>Save as evidence</strong> {{ week.lab.evidence | escape }}</p>
       <p><strong>Change one condition</strong> {{ week.lab.changedCase | escape }}</p>
-      <p><a href="#week-{{ week.number }}">Read Week {{ week.number }} chapters</a></p>
+      <p class="dedicated-card-links"><a href="#week-{{ week.number }}">Read Week {{ week.number }} chapters</a> <a href="#role-match-week-{{ week.number }}">Job evidence for Week {{ week.number }}</a></p>
     </section>
     {% endfor %}
   </div>
@@ -681,8 +423,346 @@ CREATE POLICY bookings_tenant_isolation ON bookings
   </div>
 
   <p>References for the database design include <a href="https://www.postgresql.org/docs/16/ddl-constraints.html">PostgreSQL constraints</a>, <a href="https://www.postgresql.org/docs/16/using-explain.html">execution plans</a>, and <a href="https://www.postgresql.org/docs/16/sql-select.html#SQL-FOR-UPDATE-SHARE">locking rows for work queues</a>.</p>
+  <h2 id="role-match">Turn each week into job evidence</h2>
+  <p class="dedicated-card-note">Apply from Week 1. For every match, pick one requirement and attach the evidence you built that week. Do not wait until the six weeks end.</p>
+  <p>{{ site.data.six_week_roadmap.hiring.match | escape }}</p>
+  <p>{{ site.data.six_week_roadmap.hiring.review | escape }}</p>
+  <div class="dedicated-weeks-grid">
+    {% for week in site.data.six_week_roadmap.weeks %}
+    <section class="dedicated-card" id="role-match-week-{{ week.number }}">
+      <h3><a href="#slotledger-week-{{ week.number }}">Week {{ week.number }} · {{ week.hiring.requirement | escape }}</a></h3>
+      <p><strong>Evidence to share</strong> {{ week.hiring.artifact | escape }}</p>
+      <p><strong>Application action</strong> {{ week.hiring.action | escape }}</p>
+      <p class="dedicated-card-links"><a href="#week-{{ week.number }}">Chapters</a> <a href="#slotledger-week-{{ week.number }}">Lab</a></p>
+    </section>
+    {% endfor %}
+  </div>
+  <h2 id="actual-interview-questions">Interview drills by round</h2>
+  <p>Answer every question aloud before expanding the check. Solve both the <strong>Core Prompts</strong> and the <strong>Hard Production Challenges</strong> from a blank file without AI.</p>
 
-  <h2 id="resources-directory">5. Complete Reference &amp; Resource Directory</h2>
+  <h3 id="round-js-ts">Round 1 — JavaScript &amp; TypeScript (Core + Hard Problems)</h3>
+  <div class="dedicated-qa-list">
+    <details class="dedicated-qa">
+      <summary>Q1. Explain execution order when synchronous code, <code>Promise.then</code>, <code>async/await</code>, and <code>setTimeout(..., 0)</code> run together.</summary>
+      <p>The synchronous call stack drains completely first. Then the runtime drains the <strong>entire microtask queue</strong> (<code>Promise.then</code> callbacks and code after an <code>await</code> boundary) until empty—including microtasks queued by other microtasks—before pulling a single task from the macrotask queue (<code>setTimeout</code>, I/O, UI events). A microtask loop starves rendering and timers indefinitely. See <a href="10-frontend/10.1-javascript/03-async-concurrency/10.1.3.01-event-loop.html">Event Loop</a>.</p>
+    </details>
+    <details class="dedicated-qa">
+      <summary>Q2. Why does a closure inside a loop or React handler read a stale value, and how do you fix it?</summary>
+      <p>A closure captures a reference to its lexical environment. With <code>var</code> in a loop all callbacks share one function-scoped binding (fix with <code>let</code>); in React, each render creates a distinct lexical scope with its own <code>const</code> snapshot, so timers/subscriptions created in an earlier render read old state (fix via functional state updater <code>setCount(c =&gt; c + 1)</code>, complete dependency arrays, or syncing latest callback/value into a ref). See <a href="10-frontend/10.1-javascript/01-execution-and-scope/10.1.1.06-closures.html">Closures</a>.</p>
+    </details>
+    <details class="dedicated-qa">
+      <summary>Q3. How is <code>this</code> determined in regular functions vs arrow functions?</summary>
+      <p>Regular functions resolve <code>this</code> dynamically at call time in strict precedence order: <code>new</code> binding → explicit <code>call/apply/bind</code> → implicit object method (<code>obj.fn()</code>) → default (<code>undefined</code> in strict mode). Arrow functions have no own <code>this</code> and lexically inherit the enclosing scope's <code>this</code> permanently (so <code>.call/.bind</code> cannot rebind them). See <a href="10-frontend/10.1-javascript/02-objects-prototypes-this/10.1.2.01-this.html">This Binding</a>.</p>
+    </details>
+    <details class="dedicated-qa">
+      <summary>Q4. Compare <code>Promise.all</code>, <code>Promise.allSettled</code>, <code>Promise.race</code>, and <code>Promise.any</code>—and how do you cancel an in-flight request?</summary>
+      <p><code>Promise.all</code> fails fast on first rejection; <code>allSettled</code> waits for every promise and returns status objects; <code>race</code> settles with the first settled promise (resolve or reject); <code>any</code> resolves with the first fulfillment and rejects with <code>AggregateError</code> only if all fail. Pass an <code>AbortController</code>'s <code>signal</code> into <code>fetch</code> (or combine timeout + manual cancel via <code>AbortSignal.any([userSignal, AbortSignal.timeout(5000)])</code>). See <a href="10-frontend/10.1-javascript/03-async-concurrency/10.1.3.05-abort-and-cancellation.html">Abort &amp; Cancellation</a>.</p>
+    </details>
+    <details class="dedicated-qa">
+      <summary>Q5. Why use <code>unknown</code> + discriminated unions + Zod instead of <code>any</code> in TypeScript?</summary>
+      <p><code>any</code> disables type checking and silently leaks runtime bugs downstream. <code>unknown</code> forces narrowing (<code>typeof</code>, <code>in</code>, type predicates, or Zod <code>safeParse</code>) before access. Discriminated unions let the compiler enforce exhaustive handling via <code>never</code>, while Zod validates untrusted JSON at runtime where TS types are erased. See <a href="10-frontend/10.2-typescript/01-foundations/10.2.1.03-type-narrowing.html">Type Narrowing</a> &amp; <a href="10-frontend/10.2-typescript/05-interview-prep/10.2.5.01-interview-questions.html">TS Interview Bank</a>.</p>
+    </details>
+  </div>
+  <div class="dedicated-prompts">
+    <p class="dedicated-prompts-title">Core &amp; Hard JS/TS Problems to Solve Unaided (Zero AI):</p>
+    <ul class="dedicated-checklist">
+      <li><label><input type="checkbox" data-track-id="js-p1"> <strong>[Core]</strong> Implement <code>debounce(fn, delay)</code> supporting <code>.cancel()</code>, <code>.flush()</code>, and leading/trailing options.</label></li>
+      <li><label><input type="checkbox" data-track-id="js-p2"> <strong>[Core]</strong> Implement <code>promiseAll(iterable)</code> and <code>promiseAllSettled(iterable)</code> preserving input order.</label></li>
+      <li><label><input type="checkbox" data-track-id="js-p3"> <strong>[Core]</strong> Implement <code>retryWithBackoff(fn, maxRetries, baseMs, signal)</code> with jitter + <code>AbortSignal</code> cancellation.</label></li>
+      <li><label><input type="checkbox" data-track-id="js-p4"> <strong>[Core]</strong> Implement <code>mapWithConcurrency(items, limit, worker)</code> capping active async promises at <code>limit</code> while preserving output order.</label></li>
+      <li><label><input type="checkbox" data-track-id="js-p5"> <strong>[Core]</strong> Write a strict generic <code>apiRequest&lt;T&gt;(url, schema)</code> returning a discriminated <code>Result&lt;T, ApiError&gt;</code> with zero <code>any</code>.</label></li>
+      <li><label><input type="checkbox" data-track-id="js-h1"> <strong>[Hard]</strong> Build a typed <code>AsyncTaskScheduler</code> with max concurrency <code>k</code>, task priority levels, per-task timeout, and <code>AbortSignal</code> cancellation.</label></li>
+      <li><label><input type="checkbox" data-track-id="js-h2"> <strong>[Hard]</strong> Implement an O(1) <code>TTLLRUCache&lt;K, V&gt;</code> supporting capacity eviction, per-key TTL expiration, and lazy + sweep cleanup.</label></li>
+      <li><label><input type="checkbox" data-track-id="js-h3"> <strong>[Hard]</strong> Implement <code>deepEqual(a, b)</code> and <code>deepClone(val)</code> handling circular references (<code>WeakMap</code>), <code>Date</code>, <code>RegExp</code>, <code>Map</code>, <code>Set</code>, and <code>NaN</code>.</label></li>
+      <li><label><input type="checkbox" data-track-id="js-h4"> <strong>[Hard]</strong> Build a type-safe <code>EventEmitter&lt;EventMap&gt;</code> supporting <code>on</code>, <code>once</code>, <code>off</code>, unsubscribe disposers, and safe emission when a listener unsubscribes mid-loop.</label></li>
+      <li><label><input type="checkbox" data-track-id="js-h5"> <strong>[Hard · TS Types]</strong> Implement <code>DeepReadonly&lt;T&gt;</code>, <code>DeepPartial&lt;T&gt;</code>, and a type-safe <code>getByPath(obj, "a.b.c")</code> returning the exact nested property type.</label></li>
+    </ul>
+  </div>
+
+  <h3 id="round-react">Round 2 — React &amp; Frontend Machine Coding (Core + Hard Problems)</h3>
+  <div class="dedicated-qa-list">
+    <details class="dedicated-qa">
+      <summary>Q1. Why do array index keys corrupt UI state when items are inserted, deleted, or reordered?</summary>
+      <p>React matches old and new fiber nodes by type + <code>key</code> during reconciliation. Deleting index 0 shifts every subsequent item's index down by 1, so React reuses the old component instance (and its local state/uncontrolled DOM input) with the wrong item's props. Always use a stable unique ID. See <a href="10-frontend/10.3-react/01-react-internals/10.3.1.03-reconciliation.html">Reconciliation</a>.</p>
+    </details>
+    <details class="dedicated-qa">
+      <summary>Q2. How do race conditions happen inside <code>useEffect</code> data fetching, and what is the exact fix?</summary>
+      <p>If search query <code>"ab"</code> resolves in 600ms and <code>"abc"</code> resolves in 100ms, the stale response for <code>"ab"</code> arrives last and overwrites the newer state. Create an <code>AbortController</code> per effect run (and check <code>!controller.signal.aborted</code>) and abort inside the cleanup function—or delegate fetching/caching/cancellation to TanStack Query. See <a href="10-frontend/10.3-react/02-core-hooks/10.3.2.02-useeffect.html">useEffect</a>.</p>
+    </details>
+    <details class="dedicated-qa">
+      <summary>Q3. When should you derive values during render instead of storing them in <code>useState</code> + <code>useEffect</code>?</summary>
+      <p>Whenever a value is purely a function of existing props or state (filtered items, totals, validation errors), compute it inline during render (wrap in <code>useMemo</code> only if profiling confirms CPU cost or referential identity matters for a memoized child). Storing derived state in <code>useEffect</code> causes an extra render pass and visual flicker. See <a href="10-frontend/10.3-react/01-react-internals/10.3.1.04-rendering.html">Rendering</a>.</p>
+    </details>
+    <details class="dedicated-qa">
+      <summary>Q4. How do optimistic updates and rollback work in TanStack Query, and how do you avoid Context re-render storms?</summary>
+      <p>In <code>useMutation</code>: cancel in-flight queries in <code>onMutate</code>, snapshot previous cache, write the optimistic state, restore the snapshot in <code>onError</code>, and call <code>invalidateQueries</code> in <code>onSettled</code>. For Context, split state and dispatch into separate contexts, keep high-frequency state local, or use an external store with selectors (<code>useSyncExternalStore</code>). See <a href="10-frontend/10.3-react/03-advanced-hooks-and-patterns/10.3.3.07-tanstack-query.html">TanStack Query</a> &amp; <a href="10-frontend/10.3-react/05-patterns-and-interview/10.3.5.03-interview-questions.html">React Interview Bank</a>.</p>
+    </details>
+  </div>
+  <div class="dedicated-prompts">
+    <p class="dedicated-prompts-title">Core &amp; Hard React Machine-Coding Problems (45–60 min each, zero AI):</p>
+    <ul class="dedicated-checklist">
+      <li><label><input type="checkbox" data-track-id="rx-p1"> <strong>[Core] Debounced Autocomplete Search:</strong> 300ms debounce, <code>AbortController</code> race guard, loading/empty/error states, keyboard ↑/↓/Enter/Esc + ARIA combobox attributes.</label></li>
+      <li><label><input type="checkbox" data-track-id="rx-p2"> <strong>[Core] Filterable, Sortable, Paginated Data Table:</strong> Sync filter/sort/page to URL search params, reset page to 1 when filters change, retryable error banner.</label></li>
+      <li><label><input type="checkbox" data-track-id="rx-p3"> <strong>[Core] Multi-Step Validated Form with Draft Recovery:</strong> 3 steps using React Hook Form + per-step Zod schemas, back/next preserving values, <code>localStorage</code> draft restore.</label></li>
+      <li><label><input type="checkbox" data-track-id="rx-p4"> <strong>[Core] Optimistic Booking / Task List:</strong> TanStack Query <code>useMutation</code> with immediate UI update and clean rollback when a simulated 500 error triggers.</label></li>
+      <li><label><input type="checkbox" data-track-id="rx-p5"> <strong>[Core] Nested Comment Thread:</strong> Recursive tree rendering with collapse/expand, optimistic inline replies, and stable IDs.</label></li>
+      <li><label><input type="checkbox" data-track-id="rx-h1"> <strong>[Hard] Windowed / Virtualized 10,000-Row List:</strong> Render only visible viewport rows + overscan buffer with smooth scroll positioning and zero lag (no third-party virtualization library).</label></li>
+      <li><label><input type="checkbox" data-track-id="rx-h2"> <strong>[Hard] Kanban Board with Keyboard-Accessible Reorder &amp; Optimistic Rollback:</strong> Move cards across columns via drag-and-drop AND keyboard shortcuts, persist fractional order, roll back cleanly on API conflict.</label></li>
+      <li><label><input type="checkbox" data-track-id="rx-h3"> <strong>[Hard] Undo / Redo Command Stack Editor:</strong> Bounded history stack (50 steps), keyboard <code>Cmd/Ctrl+Z</code> &amp; <code>Shift+Z</code>, clearing redo branch on new edits, dirty-state leave warning.</label></li>
+      <li><label><input type="checkbox" data-track-id="rx-h4"> <strong>[Hard] Multi-Tab Auth &amp; Draft Sync:</strong> Use <code>BroadcastChannel</code> + <code>storage</code> event fallback so logging out or expiring a session in Tab A immediately clears sensitive state in Tab B (<a href="10-frontend/10.1-javascript/06-modern-and-interview/10.1.6.04-cross-tab-communication.html">Cross-Tab Guide</a>).</label></li>
+      <li><label><input type="checkbox" data-track-id="rx-h5"> <strong>[Hard] Resilient Live Dashboard Poller:</strong> Exponential backoff on failures, automatic pause when <code>document.visibilityState === "hidden"</code>, immediate refresh on tab focus + network reconnect.</label></li>
+    </ul>
+  </div>
+
+  <h3 id="round-backend-auth">Round 3 — Backend APIs, Node/NestJS &amp; Security (Core + Hard Problems)</h3>
+  <div class="dedicated-qa-list">
+    <details class="dedicated-qa">
+      <summary>Q1. Why does offset pagination (<code>OFFSET 50000 LIMIT 20</code>) break at scale, and how does cursor pagination fix it?</summary>
+      <p>PostgreSQL must scan and discard 50,000 rows (O(N) slowdown), and concurrent inserts shift offsets so users see duplicate or skipped rows. Cursor (keyset) pagination uses <code>WHERE (created_at, id) &lt; ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 20</code> over a composite index for constant-time seeks and stable pages. See <a href="20-backend/20.3-rest-apis/03-payloads-errors-integration/20.3.3.01-pagination.html">Pagination</a>.</p>
+    </details>
+    <details class="dedicated-qa">
+      <summary>Q2. Compare Session Cookies vs JWTs—when does a stateless JWT fail, and what is the production hybrid?</summary>
+      <p>Server-backed sessions in Redis/Postgres support instant revocation (logout, compromised token, role downgrade) at the cost of a fast store lookup. Pure stateless JWTs cannot be revoked before expiry. Production systems use opaque session cookies or short-lived access JWTs (5–15m) + revocable rotating refresh tokens in <code>HttpOnly; Secure; SameSite=Lax</code> cookies with reuse detection. See <a href="20-backend/20.5-security/01-auth/20.5.1.05-jwt.html">JWT</a> &amp; <a href="20-backend/20.5-security/01-auth/20.5.1.11-interview-questions.html">Auth Q&amp;A</a>.</p>
+    </details>
+    <details class="dedicated-qa">
+      <summary>Q3. Distinguish XSS, CSRF, SQL Injection, and IDOR—and name the exact primary defense for each.</summary>
+      <p><strong>XSS:</strong> untrusted script execution (context-aware escaping, strict CSP, <code>HttpOnly</code> cookies). <strong>CSRF:</strong> cross-site state-changing request carrying cookies (<code>SameSite=Lax/Strict</code> + CSRF token/Origin verification). <strong>SQLi:</strong> untrusted input altering SQL syntax (parameterized queries). <strong>IDOR:</strong> accessing another tenant/user's object ID (enforce server-side <code>tenant_id</code>/ownership predicate + RLS on every query). See <a href="20-backend/20.5-security/04-interview-drills/20.5.4.01-interview-questions.html">Security Bank</a>.</p>
+    </details>
+    <details class="dedicated-qa">
+      <summary>Q4. How do you make an incoming payment webhook secure, replay-safe, and idempotent under concurrent retries?</summary>
+      <p>Verify raw-body HMAC-SHA256 via <code>crypto.timingSafeEqual</code>, reject timestamps older than 5 minutes, and inside one DB transaction insert the provider's unique <code>event_id</code> (backed by a <code>UNIQUE</code> constraint) alongside the state transition and outbox row—returning <code>200 OK</code> cleanly on duplicate deliveries. See <a href="20-backend/20.3-rest-apis/03-payloads-errors-integration/20.3.3.05-webhooks.html">Webhooks</a>.</p>
+    </details>
+  </div>
+  <div class="dedicated-prompts">
+    <p class="dedicated-prompts-title">Core &amp; Hard Backend / Concurrency Problems:</p>
+    <ul class="dedicated-checklist">
+      <li><label><input type="checkbox" data-track-id="be-p1"> <strong>[Core]</strong> Build a cursor-paginated <code>GET /items</code> endpoint with Zod validation and structured 400/401/403/404/409 error envelopes.</label></li>
+      <li><label><input type="checkbox" data-track-id="be-p2"> <strong>[Core]</strong> Implement auth + RBAC + tenant-ownership middleware and prove Tenant A receives 403/404 on Tenant B's ID.</label></li>
+      <li><label><input type="checkbox" data-track-id="be-p3"> <strong>[Core]</strong> Implement a Redis sliding-window rate limiter returning <code>429</code> + <code>Retry-After</code> + <code>X-RateLimit-Remaining</code>.</label></li>
+      <li><label><input type="checkbox" data-track-id="be-p4"> <strong>[Core]</strong> Implement an HMAC-verified webhook handler surviving 5 concurrent identical deliveries with exactly 1 state change.</label></li>
+      <li><label><input type="checkbox" data-track-id="be-h1"> <strong>[Hard] Rotating Refresh Token Reuse Detection:</strong> Store token families in Postgres; if a previously rotated refresh token is replayed, revoke the entire family immediately and force re-login.</label></li>
+      <li><label><input type="checkbox" data-track-id="be-h2"> <strong>[Hard] Idempotent Double-Entry Ledger Transfer:</strong> Build <code>POST /transfers</code> with <code>Idempotency-Key</code>, deterministic account lock ordering (preventing AB/BA deadlocks), and invariant check proving balance never drops below 0 under 20 parallel debit bursts.</label></li>
+      <li><label><input type="checkbox" data-track-id="be-h3"> <strong>[Hard] Singleflight Cache Stampede Defense:</strong> When a hot Redis key expires under 500 concurrent requests, coalesce in-flight DB reads (singleflight / distributed mutex + stale-while-revalidate) so Postgres executes only 1 query.</label></li>
+      <li><label><input type="checkbox" data-track-id="be-h4"> <strong>[Hard] Lease-Fenced Outbox Worker:</strong> Poll <code>outbox_events</code> with <code>FOR UPDATE SKIP LOCKED</code>, stamp <code>locked_until</code> + monotonic <code>attempt</code> token, recover crashed workers after lease expiry, and prevent duplicate side effects if a slow worker wakes up late.</label></li>
+    </ul>
+  </div>
+
+  <h3 id="round-sql-cache">Round 4 — PostgreSQL, SQL &amp; Caching (Core + Hard Drills)</h3>
+  <div class="dedicated-qa-list">
+    <details class="dedicated-qa">
+      <summary>Q1. Explain the composite B-tree index leftmost-prefix rule and how column order matters.</summary>
+      <p>An index on <code>(tenant_id, status, created_at DESC)</code> accelerates queries filtering on <code>tenant_id</code>, on <code>(tenant_id, status)</code>, or filtering on both and sorting by <code>created_at DESC</code>. It does <em>not</em> help a query filtering only on <code>created_at</code>. Put equality columns first (tenant scope / high selectivity) and range or sort columns last. See <a href="20-backend/20.4-database/02-querying-and-optimization/20.4.2.01-indexes.html">Indexes</a>.</p>
+    </details>
+    <details class="dedicated-qa">
+      <summary>Q2. How do you prevent double-booking when two users click "Book Slot" in the same millisecond?</summary>
+      <p>Never rely on check-then-act in application code. Enforce a <strong>partial unique index</strong> (<code>UNIQUE (tenant_id, slot_id) WHERE status IN ('HELD', 'CONFIRMED')</code>) as the unbreakable DB invariant, paired with a transaction using <code>SELECT ... FOR UPDATE</code> on the slot row so concurrent losers cleanly return <code>409 Conflict</code>. See <a href="20-backend/20.4-database/03-transactions-and-replication/20.4.3.03-optimistic-pessimistic-locking.html">Locking</a>.</p>
+    </details>
+    <details class="dedicated-qa">
+      <summary>Q3. How do you spot and fix an N+1 query, bad row estimates, and lock-blocking migrations in PostgreSQL?</summary>
+      <p>Replace N+1 loops with a single <code>JOIN</code> or batched <code>WHERE id = ANY($1)</code>. Inspect <code>EXPLAIN (ANALYZE, BUFFERS)</code> for <code>Seq Scan</code>, high <code>Rows Removed by Filter</code>, disk sorts, or huge estimated-vs-actual skew (run <code>ANALYZE</code>). For migrations, never run blocking <code>CREATE INDEX</code> or volatile <code>ALTER TABLE ADD COLUMN ... NOT NULL</code> on live hot tables—use <code>CREATE INDEX CONCURRENTLY</code>, <code>lock_timeout</code>, and expand-and-contract backfills. See <a href="20-backend/20.4-database/05-operations-and-scaling/20.4.5.06-interview-questions.html">Database Interview Bank</a>.</p>
+    </details>
+    <details class="dedicated-qa">
+      <summary>Q4. Why does PostgreSQL RLS require <code>SET LOCAL</code> inside a transaction when using connection pooling?</summary>
+      <p>PgBouncer/Prisma transaction pooling reuses physical Postgres connections across requests from different tenants. Session-level <code>SET app.tenant_id</code> leaks onto the next request on that pooled connection; <code>SET LOCAL</code> scopes the tenant setting strictly to the current transaction and clears automatically on commit or rollback. See <a href="20-backend/20.4-database/01-postgresql-foundations/20.4.1.06-row-level-security.html">Row-Level Security</a>.</p>
+    </details>
+  </div>
+  <div class="dedicated-prompts">
+    <p class="dedicated-prompts-title">Core &amp; Hard Hands-On SQL Drills (Run in real PostgreSQL):</p>
+    <ul class="dedicated-checklist">
+      <li><label><input type="checkbox" data-track-id="sql-p1"> <strong>[Core]</strong> Return the top 3 highest-revenue services per tenant using <code>DENSE_RANK() OVER (PARTITION BY tenant_id ORDER BY revenue DESC)</code>.</label></li>
+      <li><label><input type="checkbox" data-track-id="sql-p2"> <strong>[Core]</strong> Detect overlapping appointment intervals (<code>a.starts_at &lt; b.ends_at AND b.starts_at &lt; a.ends_at</code>) and prevent them with a PostgreSQL <code>EXCLUDE USING gist</code> constraint.</label></li>
+      <li><label><input type="checkbox" data-track-id="sql-p3"> <strong>[Core]</strong> Seed 100,000 bookings, run <code>EXPLAIN (ANALYZE, BUFFERS)</code> before &amp; after adding a composite index, and prove <code>Seq Scan</code> → <code>Index Scan</code>.</label></li>
+      <li><label><input type="checkbox" data-track-id="sql-p4"> <strong>[Core]</strong> Run two parallel transactions booking the same slot and verify one commits while the other receives a clean unique-violation / conflict error.</label></li>
+      <li><label><input type="checkbox" data-track-id="sql-p5"> <strong>[Core]</strong> Write an RLS policy on <code>bookings</code> with a non-superuser role + <code>FORCE ROW LEVEL SECURITY</code> and verify Tenant A reads 0 rows for Tenant B.</label></li>
+      <li><label><input type="checkbox" data-track-id="sql-h1"> <strong>[Hard] Deadlock Reproduction &amp; Fix:</strong> Intentionally trigger a PostgreSQL <code>40P01 deadlock detected</code> with two transactions locking rows A→B and B→A, then eliminate it permanently via sorted <code>ORDER BY id FOR UPDATE</code>.</label></li>
+      <li><label><input type="checkbox" data-track-id="sql-h2"> <strong>[Hard] Zero-Downtime Expand-and-Contract Migration:</strong> Safely split <code>full_name</code> into <code>first_name</code> + <code>last_name</code> on a populated table using nullable add → dual-write → batched backfill → <code>NOT VALID</code> check constraint → <code>VALIDATE CONSTRAINT</code> with <code>SET lock_timeout = '2s'</code>.</label></li>
+      <li><label><input type="checkbox" data-track-id="sql-h3"> <strong>[Hard] Gaps-and-Islands / Cohort Retention SQL:</strong> Write a single SQL query computing weekly user retention cohorts and longest consecutive active-day streaks per user.</label></li>
+    </ul>
+  </div>
+
+  <h3 id="round-system-design">Round 5 — Practical SDE-2 / Senior System Design (8 Detailed Cases)</h3>
+  <p>Practice each design in 35–40 minutes on blank paper: <strong>5m requirements &amp; scale math → 10m API &amp; schema → 15m core concurrency/bottlenecks → 10m failure modes &amp; observability</strong>. Full Q&amp;A bank: <a href="30-architecture/30.2-system-design/01-theory/30.2.1.16-interview-questions.html">System Design Interview Questions</a>.</p>
+  <ul class="dedicated-checklist">
+    <li><label><input type="checkbox" data-track-id="sd-p1"> <strong>1. URL Shortener:</strong> 100:1 read/write ratio, Base62 counter vs snowflake IDs, 301 vs 302 analytics trade-off, Redis cache-aside for hot URLs, rate-limiting abuse. (<a href="30-architecture/30.2-system-design/02-case-studies/30.2.2.01-url-shortener.html">Guide</a>)</label></li>
+    <li><label><input type="checkbox" data-track-id="sd-p2"> <strong>2. Ticket / Appointment Booking:</strong> 5-minute slot hold TTL, partial unique index + <code>FOR UPDATE</code> vs optimistic version lock under flash-sale spikes, idempotent payment webhook confirmation. (<a href="30-architecture/30.2-system-design/02-case-studies/30.2.2.08-ticket-booking.html">Guide</a>)</label></li>
+    <li><label><input type="checkbox" data-track-id="sd-p3"> <strong>3. Notification Service:</strong> API decoupled via message queue/outbox, per-channel worker pools (email/SMS/push), exponential backoff + dead-letter queue, per-user rate caps &amp; idempotency keys. (<a href="30-architecture/30.2-system-design/02-case-studies/30.2.2.07-notification-service.html">Guide</a>)</label></li>
+    <li><label><input type="checkbox" data-track-id="sd-p4"> <strong>4. Distributed API Rate Limiter:</strong> Token bucket vs sliding-window counter, atomic Redis Lua script avoiding race conditions, per-tenant &amp; per-IP tiers, fail-open vs fail-closed trade-off when Redis dips. (<a href="30-architecture/30.2-system-design/02-case-studies/30.2.2.13-rate-limiter.html">Guide</a>)</label></li>
+    <li><label><input type="checkbox" data-track-id="sd-p5"> <strong>5. Multi-Tenant SaaS Platform:</strong> Shared DB with <code>tenant_id</code> composite indexes + PostgreSQL RLS + <code>SET LOCAL</code>, noisy-neighbor rate limits, transactional outbox, sensitive-data audit logs. (<a href="30-architecture/30.3-infra-patterns/04-data-at-scale/30.3.4.04-multi-tenant-saas-architecture.html">Guide</a>)</label></li>
+    <li><label><input type="checkbox" data-track-id="sd-p6"> <strong>6. Payment Gateway &amp; Double-Entry Ledger:</strong> Immutable append-only ledger rows (never overwrite balance blindly), idempotency keys on retries, async reconciliation against PSP settlements, webhook replay defense. (<a href="30-architecture/30.2-system-design/02-case-studies/30.2.2.06-payment-gateway.html">Guide</a>)</label></li>
+    <li><label><input type="checkbox" data-track-id="sd-p7"> <strong>7. Distributed Job Scheduler:</strong> Cron &amp; delayed jobs at scale, partitioned DB/Redis delay queues, lease fencing + heartbeat renewal, at-least-once execution with idempotent handlers, DLQ replay. (<a href="30-architecture/30.2-system-design/02-case-studies/30.2.2.25-distributed-job-scheduler.html">Guide</a>)</label></li>
+    <li><label><input type="checkbox" data-track-id="sd-p8"> <strong>8. Real-Time Chat System:</strong> WebSocket gateway connections, Redis Pub/Sub fan-out across nodes, cursor-paginated message history, offline push fallback, ordering via monotonic sequence IDs. (<a href="30-architecture/30.2-system-design/02-case-studies/30.2.2.15-chat-system.html">Guide</a>)</label></li>
+  </ul>
+  <h2 id="dsa-problem-set">Algorithm practice: 60 problems in 9 patterns</h2>
+  <p>Solve 1–2 problems per weekday in TypeScript without AI autocomplete. Master the <strong>Core (Easy/Medium)</strong> problems first in Weeks 1–4, then push through the <strong>[Hard]</strong> problems in Weeks 5–6 for top product companies and SDE-2/Senior loops.</p>
+
+  <div class="dedicated-weeks-grid">
+    <section class="dedicated-card">
+      <p class="dedicated-card-kicker">Pattern 1 · <a href="70-interview-toolkit/70.2-coding-patterns/01-linear-structures/70.2.1.02-two-pointers.html">Two Pointers</a></p>
+      <h3>Hash Maps &amp; Two Pointers (6)</h3>
+      <ul class="dedicated-checklist">
+        <li><label><input type="checkbox" data-track-id="dsa-01"> Two Sum (Easy)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-02"> Valid Palindrome (Easy)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-03"> Move Zeroes (Easy)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-04"> Container With Most Water (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-05"> 3Sum (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-41"> <strong>[Hard]</strong> Trapping Rain Water</label></li>
+      </ul>
+    </section>
+
+    <section class="dedicated-card">
+      <p class="dedicated-card-kicker">Pattern 2 · <a href="70-interview-toolkit/70.2-coding-patterns/01-linear-structures/70.2.1.01-sliding-window.html">Sliding Window</a></p>
+      <h3>Sliding Window (6)</h3>
+      <ul class="dedicated-checklist">
+        <li><label><input type="checkbox" data-track-id="dsa-06"> Best Time to Buy &amp; Sell Stock (Easy)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-07"> Longest Substring Without Repeating Characters (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-08"> Longest Repeating Character Replacement (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-09"> Max Consecutive Ones III (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-10"> <strong>[Hard]</strong> Minimum Window Substring</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-42"> <strong>[Hard]</strong> Sliding Window Maximum (Monotonic Deque)</label></li>
+      </ul>
+    </section>
+
+    <section class="dedicated-card">
+      <p class="dedicated-card-kicker">Pattern 3 · <a href="70-interview-toolkit/70.2-coding-patterns/01-linear-structures/70.2.1.03-binary-search.html">Binary Search</a></p>
+      <h3>Binary Search (7)</h3>
+      <ul class="dedicated-checklist">
+        <li><label><input type="checkbox" data-track-id="dsa-11"> Binary Search (Easy)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-12"> Find Minimum in Rotated Sorted Array (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-13"> Search in Rotated Sorted Array (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-14"> Koko Eating Bananas — Search on Answer (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-15"> Time-Based Key-Value Store (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-43"> <strong>[Hard]</strong> Split Array Largest Sum (Search on Answer)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-44"> <strong>[Hard]</strong> Median of Two Sorted Arrays</label></li>
+      </ul>
+    </section>
+
+    <section class="dedicated-card">
+      <p class="dedicated-card-kicker">Pattern 4 · <a href="70-interview-toolkit/70.2-coding-patterns/01-linear-structures/70.2.1.05-intervals.html">Intervals</a></p>
+      <h3>Intervals (6)</h3>
+      <ul class="dedicated-checklist">
+        <li><label><input type="checkbox" data-track-id="dsa-16"> Merge Intervals (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-17"> Insert Interval (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-18"> Non-Overlapping Intervals (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-19"> Meeting Rooms II — Min Rooms Needed (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-20"> Minimum Arrows to Burst Balloons (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-45"> <strong>[Hard]</strong> Employee Free Time / Minimum Interval to Include Each Query</label></li>
+      </ul>
+    </section>
+
+    <section class="dedicated-card">
+      <p class="dedicated-card-kicker">Pattern 5 · <a href="70-interview-toolkit/70.2-coding-patterns/04-heaps-stacks-selection/70.2.4.03-stack-queue-patterns.html">Stacks</a> &amp; <a href="70-interview-toolkit/70.2-coding-patterns/04-heaps-stacks-selection/70.2.4.02-monotonic-stack.html">Monotonic Stack</a></p>
+      <h3>Stacks, Queues &amp; Data-Structure Design (7)</h3>
+      <ul class="dedicated-checklist">
+        <li><label><input type="checkbox" data-track-id="dsa-21"> Valid Parentheses (Easy)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-22"> Min Stack (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-23"> Daily Temperatures — Monotonic Stack (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-24"> Evaluate Reverse Polish Notation (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-25"> LRU Cache — HashMap + Doubly Linked List (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-46"> <strong>[Hard]</strong> Largest Rectangle in Histogram</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-47"> <strong>[Hard]</strong> LFU Cache (O(1) get &amp; put)</label></li>
+      </ul>
+    </section>
+
+    <section class="dedicated-card">
+      <p class="dedicated-card-kicker">Pattern 6 · <a href="70-interview-toolkit/70.2-coding-patterns/02-graphs-trees-grids/70.2.2.01-dfs-bfs.html">BFS/DFS</a> · <a href="70-interview-toolkit/70.2-coding-patterns/02-graphs-trees-grids/70.2.2.04-topological-sort.html">Topo Sort</a> · <a href="70-interview-toolkit/70.2-coding-patterns/02-graphs-trees-grids/70.2.2.05-trie.html">Trie</a></p>
+      <h3>Trees, Graphs &amp; Tries (10)</h3>
+      <ul class="dedicated-checklist">
+        <li><label><input type="checkbox" data-track-id="dsa-26"> Invert Binary Tree (Easy)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-27"> Binary Tree Level Order Traversal (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-28"> Validate Binary Search Tree (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-29"> Lowest Common Ancestor of a Binary Tree (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-30"> Number of Islands (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-31"> Course Schedule I &amp; II — Cycle / Topo Sort (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-48"> Implement Trie (Prefix Tree) (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-49"> <strong>[Hard]</strong> Serialize and Deserialize Binary Tree</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-50"> <strong>[Hard]</strong> Binary Tree Maximum Path Sum</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-51"> <strong>[Hard]</strong> Word Ladder / Alien Dictionary (Graph BFS + Topo)</label></li>
+      </ul>
+    </section>
+
+    <section class="dedicated-card">
+      <p class="dedicated-card-kicker">Pattern 7 · <a href="70-interview-toolkit/70.2-coding-patterns/04-heaps-stacks-selection/70.2.4.01-heap.html">Heaps / Top-K</a></p>
+      <h3>Heaps &amp; Priority Queue (6)</h3>
+      <ul class="dedicated-checklist">
+        <li><label><input type="checkbox" data-track-id="dsa-32"> Kth Largest Element in an Array (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-33"> Top K Frequent Elements (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-35"> Task Scheduler (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-34"> <strong>[Hard]</strong> Merge K Sorted Lists</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-52"> <strong>[Hard]</strong> Find Median from Data Stream (Two Heaps)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-53"> <strong>[Hard]</strong> Meeting Rooms III (Busy + Free Heaps)</label></li>
+      </ul>
+    </section>
+
+    <section class="dedicated-card">
+      <p class="dedicated-card-kicker">Pattern 8 · <a href="70-interview-toolkit/70.2-coding-patterns/03-recursion-and-optimization/70.2.3.01-backtracking.html">Backtracking</a></p>
+      <h3>Recursion &amp; Backtracking (6)</h3>
+      <ul class="dedicated-checklist">
+        <li><label><input type="checkbox" data-track-id="dsa-36"> Subsets (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-37"> Combination Sum (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-38"> Permutations (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-39"> Generate Parentheses (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-40"> Word Search (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-54"> <strong>[Hard]</strong> N-Queens / Word Search II (Trie + Backtracking)</label></li>
+      </ul>
+    </section>
+
+    <section class="dedicated-card">
+      <p class="dedicated-card-kicker">Pattern 9 · <a href="70-interview-toolkit/70.2-coding-patterns/03-recursion-and-optimization/70.2.3.02-dynamic-programming.html">Core DP</a> (SDE-2 Classics Only)</p>
+      <h3>Practical Dynamic Programming (6)</h3>
+      <ul class="dedicated-checklist">
+        <li><label><input type="checkbox" data-track-id="dsa-55"> House Robber (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-56"> Coin Change (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-57"> Longest Increasing Subsequence (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-58"> Word Break (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-59"> Longest Common Subsequence (Medium)</label></li>
+        <li><label><input type="checkbox" data-track-id="dsa-60"> <strong>[Hard-Classic]</strong> Edit Distance (Levenshtein DP)</label></li>
+      </ul>
+    </section>
+  </div>
+  <h2 id="mock-interview-protocol">Mock interview practice</h2>
+  <p>After finishing <strong>any chapter or topic</strong>, click <strong>Mock Interview Me [Tag]</strong> (available in the top metadata bar of every study chapter and in the quick triggers below) and paste the copied tag into chat to practise answering aloud or in writing.</p>
+  <p>For a quick check, ask for one question on the topic you just studied. For a ten-minute mock, ask for up to three questions with one follow-up at a time, then record one technical correction and one change to how you explained it.</p>
+
+  <div class="dedicated-weeks-grid">
+    <section class="dedicated-card">
+      <p class="dedicated-card-kicker">Reusable Chat Tag · Paste After Any Topic</p>
+      <h3>Exact <code>[MOCK-INTERVIEW]</code> Trigger Format</h3>
+      <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>[MOCK-INTERVIEW] Topic: &lt;Chapter or Problem Name&gt;
+Mode: Concept + Hard Edge Case + Communication Score
+Rules:
+1. Ask 1 realistic startup/EU interview question at a time.
+2. Push back on vague answers or missing failure modes.
+3. After 4-5 questions, score me out of 10 on:
+   - Technical Accuracy (correct mental model &amp; invariants)
+   - Engineering Depth (edge cases, trade-offs, failure modes)
+   - Communication Clarity (bottom-line first, structured, concise, thinking aloud)
+4. Give exact rewrites for any unclear explanation.</code></pre></div></div>
+      <div class="mock-btn-grid">
+        <button type="button" class="mock-interview-btn" data-mock-topic="JavaScript Event Loop, Promises &amp; Async Concurrency" data-mock-source="dedicated-roadmap#round-js-ts">Mock: JS &amp; Async</button>
+        <button type="button" class="mock-interview-btn" data-mock-topic="TypeScript Narrowing, Generics &amp; Utility Types" data-mock-source="dedicated-roadmap#round-js-ts">Mock: TypeScript</button>
+        <button type="button" class="mock-interview-btn" data-mock-topic="React Rendering, useEffect Cleanup, TanStack Query &amp; Perf" data-mock-source="dedicated-roadmap#round-react">Mock: React &amp; State</button>
+        <button type="button" class="mock-interview-btn" data-mock-topic="REST APIs, Auth (JWT vs Sessions), RBAC, CSRF/XSS &amp; Webhooks" data-mock-source="dedicated-roadmap#round-backend-auth">Mock: Backend &amp; Auth</button>
+        <button type="button" class="mock-interview-btn" data-mock-topic="PostgreSQL Indexes, EXPLAIN ANALYZE, Locking, MVCC &amp; RLS" data-mock-source="dedicated-roadmap#round-sql-cache">Mock: PostgreSQL &amp; SQL</button>
+        <button type="button" class="mock-interview-btn" data-mock-topic="Practical SDE-2 System Design (Booking, Payments, Rate Limiter, Outbox)" data-mock-source="dedicated-roadmap#round-system-design">Mock: System Design</button>
+        <button type="button" class="mock-interview-btn" data-mock-topic="SlotLedger Capstone Architecture &amp; Concurrency Defense" data-mock-source="dedicated-roadmap#capstone-project">Mock: SlotLedger Defense</button>
+        <button type="button" class="mock-interview-btn" data-mock-topic="Startup Ownership, Debugging Under Pressure &amp; Behavioral STAR" data-mock-source="dedicated-roadmap#mock-interview-protocol">Mock: Behavioral &amp; Comms</button>
+      </div>
+      <p class="mock-status-banner" role="status" aria-live="polite" data-mock-status></p>
+    </section>
+
+    <section class="dedicated-card">
+      <p class="dedicated-card-kicker">Communication Coaching Rubric · Graded Every Session</p>
+      <h3>How to Sound Like a Strong Senior Startup Engineer</h3>
+      <ul class="dedicated-checklist">
+        <li><label><input type="checkbox" data-track-id="comm-1"> <strong>Answer Bottom-Line First (15 seconds):</strong> State the direct answer in 1–2 sentences before explaining the mechanism or example.</label></li>
+        <li><label><input type="checkbox" data-track-id="comm-2"> <strong>Use the 3-Step Structure:</strong> (1) Mechanism ("what actually happens"), (2) Failure case ("when it breaks"), (3) Trade-off ("what I choose in production and why").</label></li>
+        <li><label><input type="checkbox" data-track-id="comm-3"> <strong>Narrate While Coding:</strong> Never sit silent for &gt;20 seconds; state constraints, brute-force vs optimal invariant, and dry-run 2 edge cases aloud.</label></li>
+        <li><label><input type="checkbox" data-track-id="comm-4"> <strong>Own Limits Honestly:</strong> When you do not know a detail, say what you know, state your hypothesis, and describe how you would verify it with a test or <code>EXPLAIN ANALYZE</code>.</label></li>
+        <li><label><input type="checkbox" data-track-id="comm-5"> <strong>Timebox Answers (90–120s):</strong> Finish cleanly and ask "Would you like me to go deeper into the database locking or the API contract?"</label></li>
+      </ul>
+    </section>
+  </div>
+  <h2 id="resources-directory">References and practice sites</h2>
   <p>Use these exact Bible interview banks alongside canonical primary documentation—avoid random 10-hour tutorial playlists.</p>
 
   <div class="dedicated-weeks-grid">
@@ -734,50 +814,6 @@ CREATE POLICY bookings_tenant_isolation ON bookings
         <li><a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener noreferrer">System Design Primer</a> &amp; <a href="https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction" target="_blank" rel="noopener noreferrer">Hello Interview System Design</a> — practical SDE-2/Senior whiteboard framing.</li>
         <li><strong>Book (Select Chapters):</strong> Martin Kleppmann, <em>Designing Data-Intensive Applications</em> — read Ch. 3 (Indexes), Ch. 7 (Transactions &amp; Isolation), and Ch. 11 (Stream/Async) post-Week 4.</li>
         <li><a href="https://www.tryexponent.com/practice" target="_blank" rel="noopener noreferrer">Exponent / Pramp Peer Mocks</a> — 1 live timed mock every Saturday to calibrate verbal clarity under pressure.</li>
-      </ul>
-    </section>
-  </div>
-
-  <h2 id="mock-interview-protocol">Mock interviews</h2>
-  <p>After finishing <strong>any chapter or topic</strong>, click <strong>Mock Interview Me [Tag]</strong> (available in the top metadata bar of every study chapter and in the quick triggers below) and paste the copied tag into chat to practise answering aloud or in writing.</p>
-  <p>For a quick check, ask for one question on the topic you just studied. For a ten-minute mock, ask for up to three questions with one follow-up at a time, then record one technical correction and one change to how you explained it.</p>
-
-  <div class="dedicated-weeks-grid">
-    <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Reusable Chat Tag · Paste After Any Topic</p>
-      <h3>Exact <code>[MOCK-INTERVIEW]</code> Trigger Format</h3>
-      <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>[MOCK-INTERVIEW] Topic: &lt;Chapter or Problem Name&gt;
-Mode: Concept + Hard Edge Case + Communication Score
-Rules:
-1. Ask 1 realistic startup/EU interview question at a time.
-2. Push back on vague answers or missing failure modes.
-3. After 4-5 questions, score me out of 10 on:
-   - Technical Accuracy (correct mental model &amp; invariants)
-   - Engineering Depth (edge cases, trade-offs, failure modes)
-   - Communication Clarity (bottom-line first, structured, concise, thinking aloud)
-4. Give exact rewrites for any unclear explanation.</code></pre></div></div>
-      <div class="mock-btn-grid">
-        <button type="button" class="mock-interview-btn" data-mock-topic="JavaScript Event Loop, Promises &amp; Async Concurrency" data-mock-source="dedicated-roadmap#round-js-ts">Mock: JS &amp; Async</button>
-        <button type="button" class="mock-interview-btn" data-mock-topic="TypeScript Narrowing, Generics &amp; Utility Types" data-mock-source="dedicated-roadmap#round-js-ts">Mock: TypeScript</button>
-        <button type="button" class="mock-interview-btn" data-mock-topic="React Rendering, useEffect Cleanup, TanStack Query &amp; Perf" data-mock-source="dedicated-roadmap#round-react">Mock: React &amp; State</button>
-        <button type="button" class="mock-interview-btn" data-mock-topic="REST APIs, Auth (JWT vs Sessions), RBAC, CSRF/XSS &amp; Webhooks" data-mock-source="dedicated-roadmap#round-backend-auth">Mock: Backend &amp; Auth</button>
-        <button type="button" class="mock-interview-btn" data-mock-topic="PostgreSQL Indexes, EXPLAIN ANALYZE, Locking, MVCC &amp; RLS" data-mock-source="dedicated-roadmap#round-sql-cache">Mock: PostgreSQL &amp; SQL</button>
-        <button type="button" class="mock-interview-btn" data-mock-topic="Practical SDE-2 System Design (Booking, Payments, Rate Limiter, Outbox)" data-mock-source="dedicated-roadmap#round-system-design">Mock: System Design</button>
-        <button type="button" class="mock-interview-btn" data-mock-topic="SlotLedger Capstone Architecture &amp; Concurrency Defense" data-mock-source="dedicated-roadmap#capstone-project">Mock: SlotLedger Defense</button>
-        <button type="button" class="mock-interview-btn" data-mock-topic="Startup Ownership, Debugging Under Pressure &amp; Behavioral STAR" data-mock-source="dedicated-roadmap#mock-interview-protocol">Mock: Behavioral &amp; Comms</button>
-      </div>
-      <p class="mock-status-banner" role="status" aria-live="polite" data-mock-status></p>
-    </section>
-
-    <section class="dedicated-card">
-      <p class="dedicated-card-kicker">Communication Coaching Rubric · Graded Every Session</p>
-      <h3>How to Sound Like a Strong Senior Startup Engineer</h3>
-      <ul class="dedicated-checklist">
-        <li><label><input type="checkbox" data-track-id="comm-1"> <strong>Answer Bottom-Line First (15 seconds):</strong> State the direct answer in 1–2 sentences before explaining the mechanism or example.</label></li>
-        <li><label><input type="checkbox" data-track-id="comm-2"> <strong>Use the 3-Step Structure:</strong> (1) Mechanism ("what actually happens"), (2) Failure case ("when it breaks"), (3) Trade-off ("what I choose in production and why").</label></li>
-        <li><label><input type="checkbox" data-track-id="comm-3"> <strong>Narrate While Coding:</strong> Never sit silent for &gt;20 seconds; state constraints, brute-force vs optimal invariant, and dry-run 2 edge cases aloud.</label></li>
-        <li><label><input type="checkbox" data-track-id="comm-4"> <strong>Own Limits Honestly:</strong> When you do not know a detail, say what you know, state your hypothesis, and describe how you would verify it with a test or <code>EXPLAIN ANALYZE</code>.</label></li>
-        <li><label><input type="checkbox" data-track-id="comm-5"> <strong>Timebox Answers (90–120s):</strong> Finish cleanly and ask "Would you like me to go deeper into the database locking or the API contract?"</label></li>
       </ul>
     </section>
   </div>

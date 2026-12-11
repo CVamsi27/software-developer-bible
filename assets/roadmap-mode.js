@@ -135,6 +135,45 @@
     render();
   }
 
+  function mountCurrentWeek() {
+    var root = document.querySelector('[data-dedicated-roadmap][data-roadmap-start]');
+    if (!root) return;
+    var callout = root.querySelector('[data-roadmap-now]');
+    var start = root.getAttribute('data-roadmap-start');
+    if (!callout || !/^\d{4}-\d{2}-\d{2}$/.test(start || '')) return;
+    var startMs = Date.parse(start + 'T00:00:00Z');
+    if (!isFinite(startMs)) return;
+    var today = new Date();
+    var todayMs = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+    var week = Math.floor((todayMs - startMs) / 604800000) + 1;
+    if (week < 1) week = 1;
+    if (week > 6) week = 6;
+    var card = root.querySelector('[data-week="' + week + '"]');
+    var label = callout.querySelector('[data-roadmap-now-label]');
+    if (label && card) {
+      label.textContent = card.getAttribute('data-week-title') || label.textContent;
+    }
+    [
+      ['[data-roadmap-now-chapters]', '#week-' + week, 'Week ' + week + ' chapters'],
+      ['[data-roadmap-now-lab]', '#slotledger-week-' + week, 'Week ' + week + ' lab'],
+      ['[data-roadmap-now-evidence]', '#role-match-week-' + week, 'Week ' + week + ' job evidence']
+    ].forEach(function (target) {
+      var link = callout.querySelector(target[0]);
+      if (!link) return;
+      link.setAttribute('href', target[1]);
+      link.textContent = target[2];
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-week]'), function (section) {
+      var isCurrent = section.getAttribute('data-week') === String(week);
+      section.classList.toggle('is-current', isCurrent);
+      var kicker = section.querySelector('.dedicated-card-kicker');
+      if (kicker) {
+        var base = 'Week ' + section.getAttribute('data-week');
+        kicker.textContent = isCurrent ? base + ' · current' : base;
+      }
+    });
+  }
+
   function buildMockInterviewPrompt(topic, source) {
     var cleanTopic = (topic || document.title || 'Current Topic').trim();
     var cleanSource = (source || window.location.pathname || '/').trim();
@@ -226,6 +265,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     mountHomeSwitcher();
     mountDedicatedChecklist();
+    mountCurrentWeek();
     mountMockInterviewTriggers();
   });
 })();

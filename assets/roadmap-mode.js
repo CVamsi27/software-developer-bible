@@ -75,58 +75,72 @@
     root.dataset.mounted = 'true';
 
     var storage = safeStorage();
-    var boxes = Array.prototype.slice.call(root.querySelectorAll('input[type="checkbox"][data-track-id]'));
+    var boxes = root.querySelectorAll('input[data-track-id], input[data-session-id]');
+    var weeks = root.querySelectorAll('[data-week]');
     var countEl = root.querySelector('[data-dedicated-count]');
-    var barEl = root.querySelector('[data-dedicated-bar]');
-    var fillEl = root.querySelector('[data-dedicated-fill]');
+    var warning = root.querySelector('[data-storage-warning]');
     var resetBtn = root.querySelector('[data-dedicated-reset]');
-    if (!boxes.length) return;
+    var settings = root.querySelector('[data-progress-settings]');
+    if (settings) settings.hidden = false;
 
     function readState() {
-      if (!storage) return {};
       try {
         var parsed = JSON.parse(storage.getItem(PROGRESS_KEY) || '{}');
         return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
       } catch (_) {
+        if (warning) warning.hidden = false;
         return {};
       }
     }
 
     function writeState(state) {
-      if (!storage) return;
-      try { storage.setItem(PROGRESS_KEY, JSON.stringify(state)); } catch (_) {}
+      try {
+        storage.setItem(PROGRESS_KEY, JSON.stringify(state));
+      } catch (_) {
+        if (warning) warning.hidden = false;
+      }
+    }
+
+    function practiceCount(scope) {
+      var total = scope.querySelectorAll('input[data-track-id]').length;
+      var done = scope.querySelectorAll('input[data-track-id]:checked').length;
+      return total ? done + ' / ' + total : '';
     }
 
     function render() {
-      var done = 0;
       boxes.forEach(function (box) {
-        if (box.checked) done += 1;
-        var row = box.closest('li');
-        if (row) row.classList.toggle('is-checked', box.checked);
+        var row = box.closest('li, .roadmap-session');
+        if (!row) return;
+        row.classList.toggle('is-checked', box.checked);
+        var done = row.querySelector('.roadmap-done');
+        if (done) done.hidden = !box.checked;
       });
-      var total = boxes.length;
-      var pct = total ? Math.round((done / total) * 100) : 0;
-      if (countEl) countEl.textContent = done + ' / ' + total + ' completed (' + pct + '%)';
-      if (barEl) barEl.setAttribute('aria-valuenow', String(pct));
-      if (fillEl) fillEl.style.width = pct + '%';
-      Array.prototype.forEach.call(root.querySelectorAll('.roadmap-week[data-week]'), function (section) {
-        var weekBoxes = section.querySelectorAll('input[type="checkbox"][data-track-id]');
-        var weekDone = 0;
-        Array.prototype.forEach.call(weekBoxes, function (box) {
-          if (box.checked) weekDone += 1;
-        });
-        var weekTotal = weekBoxes.length;
-        var weekPct = weekTotal ? Math.round((weekDone / weekTotal) * 100) : 0;
-        var weekCount = section.querySelector('[data-week-count]');
-        var weekFill = section.querySelector('[data-week-fill]');
-        if (weekCount) weekCount.textContent = weekDone + ' / ' + weekTotal + ' done (' + weekPct + '%)';
-        if (weekFill) weekFill.style.width = weekPct + '%';
+      if (countEl) countEl.textContent = practiceCount(root) + ' completed';
+      root.querySelectorAll('[data-practice-count]').forEach(function (counter) {
+        counter.textContent = practiceCount(counter.closest('.roadmap-panel'));
+      });
+      weeks.forEach(function (week) {
+        var total = week.querySelectorAll('[data-session-id]').length;
+        if (!total) return;
+        var done = week.querySelectorAll('[data-session-id]:checked').length;
+        var count = week.querySelector('[data-week-count]');
+        var link = root.querySelector('[data-week-link="' + week.dataset.week + '"]');
+        var fill = link && link.querySelector('[data-week-fill]');
+        if (count) count.textContent = done + ' of ' + total + ' sessions complete';
+        if (fill) fill.style.width = (100 * done / total) + '%';
+      });
+    }
+
+    function resume(week) {
+      var next = week.querySelector('[data-session-id]:not(:checked)');
+      week.querySelectorAll('.roadmap-session').forEach(function (day) {
+        day.open = day.contains(next);
       });
     }
 
     var saved = readState();
     boxes.forEach(function (box) {
-      var id = box.getAttribute('data-track-id');
+      var id = box.dataset.trackId || box.dataset.sessionId;
       box.checked = Boolean(saved[id]);
       box.addEventListener('change', function () {
         var next = readState();
@@ -139,69 +153,99 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
+        if (!window.confirm('Clear all six weeks of sessions and practice on this browser?')) return;
         boxes.forEach(function (box) { box.checked = false; });
         writeState({});
+        weeks.forEach(resume);
         render();
       });
     }
-
+    weeks.forEach(resume);
     render();
   }
 
-  function mountCurrentWeek() {
-    var root = document.querySelector('[data-dedicated-roadmap][data-roadmap-start]');
-    if (!root) return;
-    var callout = root.querySelector('[data-roadmap-now]');
-    var start = root.getAttribute('data-roadmap-start');
-    if (!callout || !/^\d{4}-\d{2}-\d{2}$/.test(start || '')) return;
-    var startMs = Date.parse(start + 'T00:00:00Z');
-    if (!isFinite(startMs)) return;
-    var today = new Date();
-    var todayMs = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
-    var week = Math.floor((todayMs - startMs) / 604800000) + 1;
-    if (week < 1) week = 1;
-    if (week > 6) week = 6;
-    var card = root.querySelector('[data-week-card="' + week + '"]');
-    var label = callout.querySelector('[data-roadmap-now-label]');
-    if (label && card) {
-      label.textContent = card.getAttribute('data-week-title') || label.textContent;
-    }
-    [
-      ['[data-roadmap-now-chapters]', '#week-' + week, 'Open Week ' + week],
-      ['[data-roadmap-now-lab]', '#slotledger-week-' + week, 'Week ' + week + ' lab'],
-      ['[data-roadmap-now-evidence]', '#role-match-week-' + week, 'Week ' + week + ' job evidence']
-    ].forEach(function (target) {
-      var link = callout.querySelector(target[0]);
-      if (!link) return;
-      link.setAttribute('href', target[1]);
-      link.textContent = target[2];
-    });
-    Array.prototype.forEach.call(root.querySelectorAll('[data-week-card]'), function (overview) {
-      var isCurrent = overview.getAttribute('data-week-card') === String(week);
-      overview.classList.toggle('is-current', isCurrent);
-      var kicker = overview.querySelector('.dedicated-card-kicker');
-      if (kicker) {
-        var base = 'Week ' + overview.getAttribute('data-week-card');
-        kicker.textContent = isCurrent ? base + ' · current' : base;
+  // Reuse the chapter URLs and exercise names from the checklist. Without
+  // JavaScript the session links still lead to the matching weekly lists.
+  function linkSessions(root) {
+    root.querySelectorAll('[data-chapter], [data-problem]').forEach(function (link) {
+      var id = link.dataset.chapter || link.dataset.problem;
+      var box = link.closest('[data-week]').querySelector('[data-track-id="' + id + '"]');
+      if (!box) return;
+      var row = box.closest('li');
+      if (link.dataset.chapter) {
+        var chapter = row.querySelector('[data-session-reading]') || row.querySelector('a');
+        if (!chapter) return;
+        link.href = chapter.href;
+        link.textContent = chapter.textContent;
+      } else {
+        link.textContent = box.closest('label').textContent.trim();
       }
     });
-    Array.prototype.forEach.call(root.querySelectorAll('.roadmap-week[data-week]'), function (section) {
-      section.classList.toggle('is-current', section.getAttribute('data-week') === String(week));
-    });
-    Array.prototype.forEach.call(root.querySelectorAll('[data-week-link]'), function (link) {
-      link.classList.toggle('is-current', link.getAttribute('data-week-link') === String(week));
+  }
+
+  function openDetails(target) {
+    for (var node = target; node; node = node.parentElement) {
+      if (node.tagName === 'DETAILS') node.open = true;
+    }
+  }
+
+  function mountWeekNavigation() {
+    var root = document.querySelector('[data-dedicated-roadmap]');
+    var weeks = root && root.querySelectorAll('[data-week]');
+    if (!weeks || !weeks.length) return;
+    linkSessions(root);
+    var today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    var stamp = root.querySelector('time[datetime="' + today + '"]');
+    var current = stamp && stamp.closest('[data-week]');
+    if (current) {
+      stamp.setAttribute('aria-current', 'date');
+      stamp.textContent = 'Today';
+      var jump = current.querySelector('[data-today-link]');
+      if (jump) {
+        jump.href = '#day-' + today;
+        jump.hidden = false;
+      }
+      var label = root.querySelector('[data-week-link="' + current.dataset.week + '"] [data-current-label]');
+      if (label) label.hidden = false;
+    }
+    var initial = current || (today < root.dataset.roadmapStart ? weeks[0] : weeks[weeks.length - 1]);
+    var selected = initial;
+
+    function navigate() {
+      var target = document.getElementById(window.location.hash.slice(1));
+      if (target && root.contains(target)) {
+        selected = target.closest('[data-week]') || selected;
+      } else if (!window.location.hash) {
+        selected = initial;
+      }
+      weeks.forEach(function (week) { week.hidden = week !== selected; });
+      root.querySelectorAll('[data-week-link]').forEach(function (link) {
+        if (link.dataset.weekLink === selected.dataset.week) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      if (!target || !root.contains(target)) return;
+      openDetails(target);
+      // The browser may have tried to follow a fragment while its week was hidden.
+      if (target.scrollIntoView) target.scrollIntoView({ block: 'start' });
+      var focus = target.matches('details') ? target.querySelector('summary') : target;
+      if (focus && focus.closest('[data-week]')) {
+        if (focus === target) focus.tabIndex = -1;
+        focus.focus({ preventScroll: true });
+      }
+    }
+
+    navigate();
+    window.addEventListener('hashchange', navigate);
+    // A second click on the same URL does not fire hashchange. Reopen a
+    // disclosure the reader has manually closed since following that link.
+    root.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href]');
+      if (link && link.hash && link.href === window.location.href) navigate();
     });
   }
 
   function openDetailsForHash() {
-    if (!window.location.hash) return;
-    var target = document.getElementById(window.location.hash.slice(1));
-    if (!target) return;
-    var node = target;
-    while (node) {
-      if (node.tagName === 'DETAILS') node.open = true;
-      node = node.parentElement;
-    }
+    if (window.location.hash) openDetails(document.getElementById(window.location.hash.slice(1)));
   }
 
   function buildMockInterviewPrompt(topic, source) {
@@ -209,8 +253,9 @@
     var cleanSource = (source || window.location.pathname || '/').trim();
     return [
       '[MOCK-INTERVIEW] Topic: ' + cleanTopic + ' | Source: ' + cleanSource + ' | Role: Startup & Europe Full-Stack (TS/React/Node/Postgres)',
-      'Mode: Concept + Hard Production Edge Case + Communication Assessment.',
-      'Instructions: Ask me 1 realistic interview question at a time. Push back when my answer is vague, hand-wavy, or misses a failure mode. After 4-5 questions, grade me out of 10 on: (1) Technical Accuracy, (2) Engineering Depth & Trade-offs, (3) Communication Clarity & Structure (conciseness, thinking aloud, stating assumptions first), and give exact fixes.'
+      'Run a ten-minute interview with at most three questions including follow-ups. If I say quick, ask just one.',
+      'Ask one question at a time and wait for my answer. Adapt to what I can explain or test unaided. Probe one realistic failure case.',
+      'At the end, score technical accuracy, trade-offs and clarity out of 10. Give one concrete correction, a clearer phrasing and one next practice task.'
     ].join('\n');
   }
 
@@ -248,11 +293,16 @@
       var panel = btn.closest ? btn.closest('.roadmap-panel') : null;
       var statusEl = (panel && panel.querySelector('[data-mock-status]')) || document.querySelector('[data-mock-status]');
       copyPromptText(promptText, function (copied) {
-        btn.textContent = copied ? 'Copied [MOCK-INTERVIEW] — paste in chat' : 'Ready — copy from protocol box';
+        if (!copied && !statusEl) {
+          statusEl = document.createElement('p');
+          statusEl.setAttribute('role', 'status');
+          btn.after(statusEl);
+        }
+        btn.textContent = copied ? 'Copied · paste in chat' : 'Select the prompt below';
         btn.classList.add('is-copied');
         if (statusEl) {
           statusEl.textContent = copied
-            ? 'Copied [MOCK-INTERVIEW] prompt for "' + topic + '". Paste it directly in chat to start your mock interview & communication assessment.'
+            ? 'Paste the prompt in chat to start a mock on ' + topic + '.'
             : promptText;
         }
         window.setTimeout(function () {
@@ -296,9 +346,12 @@
   document.addEventListener('DOMContentLoaded', function () {
     mountHomeSwitcher();
     mountDedicatedChecklist();
-    mountCurrentWeek();
+    if (document.querySelector('[data-dedicated-roadmap]')) {
+      mountWeekNavigation();
+    } else {
+      openDetailsForHash();
+      window.addEventListener('hashchange', openDetailsForHash);
+    }
     mountMockInterviewTriggers();
-    openDetailsForHash();
   });
-  window.addEventListener('hashchange', openDetailsForHash);
 })();

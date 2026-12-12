@@ -399,13 +399,132 @@ test('dedicated roadmap checklist persists progress and resets cleanly',()=>{
  const saved=JSON.parse(w.localStorage.getItem('sdb-dedicated-progress-v1'));
  assert.equal(saved[boxes[0].getAttribute('data-track-id')],true);
  assert.match(d.querySelector('[data-dedicated-count]').textContent,/^1 \/ /);
+ w.confirm=()=>false;
+ d.querySelector('[data-dedicated-reset]').click();
+ assert.equal(boxes[0].checked,true,'cancelling keeps every mark');
+ w.confirm=()=>true;
  d.querySelector('[data-dedicated-reset]').click();
  assert.equal(boxes[0].checked,false);
  assert.deepEqual(JSON.parse(w.localStorage.getItem('sdb-dedicated-progress-v1')),{});
  const mockBtns=d.querySelectorAll('[data-mock-topic]');
  assert.ok(mockBtns.length>=6,'expected mock interview topic triggers');
  assert.match(w.StudyMockInterview.buildPrompt('Event Loop','/test'),/\[MOCK-INTERVIEW\] Topic: Event Loop/);
+ assert.match(w.StudyMockInterview.buildPrompt('Event Loop','/test'),/at most three questions including follow-ups/);
  dom.window.close();
+});
+
+test('each roadmap week offers five workdays and a review with real reading and exercise targets',()=>{
+ const plan=require('../_data/roadmap_sessions.json');
+ const roadmap=require('../_data/six_week_roadmap.json');
+ const html=fs.readFileSync(path.join(root,'dedicated-roadmap.html'),'utf8');
+ const starter=fs.readFileSync(path.join(root,'examples/slotledger/README.md'),'utf8');
+ const ids=Array.from(html.matchAll(/data-track-id="([^"]+)"/g),m=>m[1]);
+ assert.equal(new Set(ids).size,ids.length);
+ const exercises=new JSDOM(html).window.document.querySelectorAll('li[id^="dsa-"]');
+ assert.equal(exercises.length,60);
+ for(const exercise of exercises){
+  assert.equal(exercise.querySelector('input').dataset.trackId,exercise.id);
+  assert.ok(exercise.querySelector('.roadmap-exercise').textContent.trim(),exercise.id);
+ }
+ assert.equal(plan.length,roadmap.weeks.length);
+ for(const [index,week] of plan.entries()){
+  assert.equal(week.sessions.length,5);
+  assert.ok(week.review.trim());
+  assert.ok(week.guide.startsWith('week-'+(index+1)+'--'));
+  assert.ok(starter.toLowerCase().replace(/[^a-z0-9 -]/g,'').replaceAll(' ','-').includes(week.guide));
+  for(const session of week.sessions){
+   assert.ok(session.title.trim() && session.task.trim());
+   assert.ok(ids.includes(session.chapter),session.chapter);
+   if(index<5){
+    assert.ok(ids.includes(session.problem),session.problem);
+    assert.ok(html.includes('<li id="'+session.problem+'"><label>'),session.problem);
+   }
+  }
+ }
+});
+
+const weekFixture=`<div data-dedicated-roadmap data-roadmap-start="2026-12-11">
+ <p data-storage-warning hidden></p><span data-dedicated-count></span>
+ <a data-week-link="1" href="#week-1"><span data-current-label hidden></span></a>
+ <a data-week-link="2" href="#week-2"><span data-current-label hidden></span></a>
+ <section data-week="1" id="week-1">
+  <time datetime="2026-12-17">Thu 17</time>
+  <details class="roadmap-panel" id="lab"><summary>Lab</summary>
+   <details id="exercise"><summary>Exercise</summary></details>
+  </details>
+ </section>
+ <section data-week="2" id="week-2">
+  <a data-today-link hidden></a><span data-week-count></span>
+  <details class="roadmap-session" id="day-2026-12-18" open>
+   <summary><time datetime="2026-12-18">Fri 18</time><span class="roadmap-done" hidden>Done</span></summary>
+   <input type="checkbox" data-session-id="session-2-1">
+  </details>
+  <details class="roadmap-session" id="day-2026-12-19"><summary>Review</summary>
+   <input type="checkbox" data-session-id="session-2-review">
+   <a data-chapter="ch-react"></a><a data-problem="dsa-11" href="#dsa-11"></a>
+  </details>
+  <ul><li><input type="checkbox" data-track-id="ch-react"><a href="/react.html">React</a></li>
+   <li id="dsa-11"><label><input type="checkbox" data-track-id="dsa-11">Binary search</label><p>Find a number</p></li></ul>
+ </section></div>`;
+
+function bootWeeks(hash,instant,setup){
+ return boot(weekFixture,'/dedicated-roadmap'+hash,['roadmap-mode.js'],w=>{
+  w.Date=class extends Date {constructor(){super(instant);}};
+  if(setup)setup(w);
+ });
+}
+test('India midnight selects the right week, and nested links and history override it',()=>{
+ const before=bootWeeks('','2026-12-17T18:29:59Z');
+ assert.equal(before.window.document.querySelector('[data-week]:not([hidden])').id,'week-1');
+ before.window.close();
+ const dom=bootWeeks('#exercise','2026-12-17T18:30:00Z');
+ const w=dom.window,d=w.document;
+ assert.equal(d.querySelector('[aria-current="date"]').textContent,'Today');
+ assert.equal(d.querySelector('[data-today-link]').hash,'#day-2026-12-18');
+ assert.equal(d.querySelector('[aria-current="location"]').hash,'#week-1');
+ assert.ok(d.querySelector('#lab').open && d.querySelector('#exercise').open);
+ d.querySelector('#exercise').open=false;
+ const again=d.createElement('a');
+ again.href='#exercise';
+ d.querySelector('#lab').append(again);
+ again.click();
+ assert.ok(d.querySelector('#exercise').open);
+ w.history.replaceState(null,'','/dedicated-roadmap');
+ w.dispatchEvent(new w.Event('hashchange'));
+ assert.equal(d.querySelector('[data-week]:not([hidden])').id,'week-2');
+ assert.equal(d.querySelector('[aria-current="location"]').hash,'#week-2');
+ dom.window.close();
+});
+test('resume opens the first unfinished session without counting extra practice',()=>{
+ const key='sdb-dedicated-progress-v1';
+ const dom=bootWeeks('','2026-12-18T05:00:00Z',w=>{
+  w.localStorage.setItem(key,JSON.stringify({'ch-react':true,'session-2-1':true}));
+ });
+ const w=dom.window,d=w.document;
+ assert.ok(d.querySelector('#day-2026-12-19').open);
+ assert.equal(d.querySelector('#day-2026-12-18').open,false);
+ assert.equal(d.querySelector('.roadmap-done').hidden,false);
+ assert.equal(d.querySelector('[data-chapter]').pathname,'/react.html');
+ assert.equal(d.querySelector('[data-problem]').hash,'#dsa-11');
+ assert.equal(d.querySelector('[data-problem]').textContent,'Binary search');
+ assert.equal(d.querySelector('[data-week-count]').textContent,'1 of 2 sessions complete');
+ d.querySelector('[data-session-id="session-2-review"]').click();
+ assert.equal(d.querySelector('[data-week-count]').textContent,'2 of 2 sessions complete');
+ assert.equal(d.querySelector('[data-dedicated-count]').textContent,'1 / 2 completed');
+ assert.deepEqual(JSON.parse(w.localStorage.getItem(key)),{'ch-react':true,'session-2-1':true,'session-2-review':true});
+ dom.window.close();
+});
+test('the plan stays usable outside its dates and without browser storage',()=>{
+ for(const [date,id] of [['2026-10-01','week-1'],['2027-02-01','week-2']]){
+  const dom=bootWeeks('',date,w=>Object.defineProperty(w,'localStorage',{get(){throw new Error('denied');}}));
+  const d=dom.window.document;
+  assert.equal(d.querySelector('[data-week]:not([hidden])').id,id);
+  assert.equal(d.querySelector('[data-current-label]:not([hidden])'),null);
+  assert.equal(d.querySelector('[data-storage-warning]').hidden,false);
+  d.querySelector('[data-session-id]').click();
+  assert.equal(d.querySelector('[data-week-count]').textContent,'1 of 2 sessions complete');
+  dom.window.close();
+ }
 });
 
 test('SlotLedger demo keeps an unverified payment pending and confirms one booking on receipt', () => {

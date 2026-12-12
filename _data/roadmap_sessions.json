@@ -1,0 +1,219 @@
+[
+  {
+    "topic": "JS & TypeScript",
+    "guide": "week-1--own-the-booking-rules",
+    "sessions": [
+      {
+        "title": "Run your first booking test",
+        "task": "Predict the result of a payment just before expiry and exactly at expiry. Run the starter tests and demo. Match each result to the branch that produced it.",
+        "chapter": "ch-closures",
+        "problem": "dsa-01"
+      },
+      {
+        "title": "Trace a delayed callback",
+        "task": "Write a debounce function from memory. Call it twice with different slot IDs. Verify that only the last ID is logged and explain what the closure remembers.",
+        "chapter": "ch-debounce",
+        "problem": "dsa-02"
+      },
+      {
+        "title": "Predict the order of callbacks",
+        "task": "Log a synchronous line, a resolved promise and a zero-delay timer. Predict the order, then run it. Explain why the booking rule needs a timestamp even if a timer watches the hold.",
+        "chapter": "ch-event-loop",
+        "problem": "dsa-05"
+      },
+      {
+        "title": "Add cancellation to the model",
+        "task": "Write a failing test for cancelling an unpaid hold. Implement the transition, then replay a payment after cancellation. Verify that the lesson stays unconfirmed and staff can review the payment.",
+        "chapter": "ch-ts-narrow",
+        "problem": "dsa-06"
+      },
+      {
+        "title": "Prove the expiry rule",
+        "task": "Shorten the hold and move the payment one millisecond across the deadline. Save both results. Implement Promise.all from memory and check that a rejected input rejects the result.",
+        "chapter": "ch-promises",
+        "problem": "dsa-07"
+      }
+    ],
+    "review": "Cover the code. Draw the two expiry outcomes and explain why moving a payment by one millisecond changes the result. Check your answer against the demo."
+  },
+  {
+    "topic": "React",
+    "guide": "week-2--build-mobile-booking",
+    "sessions": [
+      {
+        "title": "Build the slot picker",
+        "task": "Render a list of synthetic lessons with teacher, price and timezone. Select one and change the date. Verify that a stale selection cannot reach checkout.",
+        "chapter": "ch-usestate",
+        "problem": "dsa-11"
+      },
+      {
+        "title": "Handle empty and failed searches",
+        "task": "Make the fixture return loading, empty, success and error states on demand. Test that retry keeps the chosen date and replaces the error with results.",
+        "chapter": "ch-rendering",
+        "problem": "dsa-16"
+      },
+      {
+        "title": "Reproduce the search race",
+        "task": "Start a Monday search, then a Tuesday search. Resolve Tuesday first. Write a failing test that checks the visible date and slots after Monday finally resolves.",
+        "chapter": "ch-useeffect",
+        "problem": "dsa-17"
+      },
+      {
+        "title": "Keep the newest search in control",
+        "task": "Debounce the search and ignore obsolete results. Disable cancellation in the fixture. Verify that neither a late result nor a late error can replace Tuesday.",
+        "chapter": "ch-useref",
+        "problem": "dsa-21"
+      },
+      {
+        "title": "Record the mobile booking flow",
+        "task": "Complete a simulated booking using the keyboard at phone width. Check the price, focus order and validation message. Record the retry flow and save the race test.",
+        "chapter": "ch-rhf",
+        "problem": "dsa-23"
+      }
+    ],
+    "review": "Explain which state belongs to the list and which belongs to the selection. Reorder the fixtures and check that the selected slot keeps its identity."
+  },
+  {
+    "topic": "APIs & auth",
+    "guide": "week-3--give-the-school-a-workspace",
+    "sessions": [
+      {
+        "title": "Migrate and seed two schools",
+        "task": "Create a fresh PostgreSQL database with two schools offering lessons at the same time. Run the migration and seed from scratch. Save the command and row counts.",
+        "chapter": "ch-norm",
+        "problem": "dsa-26"
+      },
+      {
+        "title": "Publish a trial as staff",
+        "task": "Use the signed-in staff identity to scope a publish request. Test an allowed request, an invalid date and a request with no session. Record each response.",
+        "chapter": "ch-sessions",
+        "problem": "dsa-27"
+      },
+      {
+        "title": "Connect the React explorer",
+        "task": "Fetch published slots from a school link. Verify that guests see availability and price, while unpublished trials, other schools and customer records stay private.",
+        "chapter": "ch-status",
+        "problem": "dsa-28"
+      },
+      {
+        "title": "Test access across schools",
+        "task": "Use the restricted database role to request a booking from another school, then one owned by a different customer at the same school. Assert neither returns a booking.",
+        "chapter": "ch-rbac",
+        "problem": "dsa-30"
+      },
+      {
+        "title": "Trace one request end to end",
+        "task": "Reuse a connection after a tenant transaction. Verify that a new transaction without tenant context sees no bookings. Save the trace from browser to server to database.",
+        "chapter": "ch-migrations",
+        "problem": "dsa-31"
+      }
+    ],
+    "review": "Sketch the staff and guest requests. Explain where each gets its school identity and name one field that must stay off the guest response."
+  },
+  {
+    "topic": "SQL & caching",
+    "guide": "week-4--keep-the-last-slot-safe",
+    "sessions": [
+      {
+        "title": "Make one hold atomic",
+        "task": "Lock the slot, retire an expired hold and write a new hold in one transaction. Force a failure before commit and confirm the database rolls back the whole change.",
+        "chapter": "ch-tx",
+        "problem": "dsa-32"
+      },
+      {
+        "title": "Race two buyers",
+        "task": "Use independent connections and different request keys to hold the same slot. Check the two responses and count active rows. Repeat after expiry and verify one winner each time.",
+        "chapter": "ch-locking",
+        "problem": "dsa-33"
+      },
+      {
+        "title": "Distinguish retries from new writes",
+        "task": "Repeat a booking with the same key and payload. Then change the slot and reuse the key. Verify that the first returns the saved result and the second rejects the mismatch.",
+        "chapter": "ch-indexes",
+        "problem": "dsa-35"
+      },
+      {
+        "title": "Measure the index",
+        "task": "Page through bookings with equal timestamps using an ID tie-breaker. Check for missing or repeated IDs. Save query plans and buffer counts before and after indexing the same dataset.",
+        "chapter": "ch-explain",
+        "problem": "dsa-34"
+      },
+      {
+        "title": "Check stale availability",
+        "task": "Show a cached free slot after another buyer has booked it. Verify that PostgreSQL rejects the second hold. Repeat with the cache disabled and record the row count.",
+        "chapter": "ch-redis",
+        "problem": "dsa-52"
+      }
+    ],
+    "review": "Draw the two buyers’ transactions in order. Identify the operation that must wait. Explain why an availability read alone cannot guarantee a reservation."
+  },
+  {
+    "topic": "System design",
+    "guide": "week-5--add-test-checkout-and-payment-review",
+    "sessions": [
+      {
+        "title": "Replay a simulated payment",
+        "task": "Store confirmation and notification work together. Deliver a verified synthetic capture twice. Assert one confirmation and one outbox row for that booking.",
+        "chapter": "ch-queues",
+        "problem": "dsa-36"
+      },
+      {
+        "title": "Crash and restart the worker",
+        "task": "Stop the worker after the receiver saves a receipt but before acknowledgement. Retry with the same event ID after the lease expires. Count receiver-side effects.",
+        "chapter": "ch-sd-notif",
+        "problem": "dsa-37"
+      },
+      {
+        "title": "Handle late and conflicting events",
+        "task": "Simulate a late payment, a mismatched amount and an older event after success. Show the cases that need staff review and verify a confirmed booking stays confirmed.",
+        "chapter": "ch-ratelimit",
+        "problem": "dsa-38"
+      },
+      {
+        "title": "Connect test checkout",
+        "task": "Match a provider test reference and amount to a booking. Refresh the return page before the verified event arrives. Check that the server still reports payment pending.",
+        "chapter": "ch-sd-pay",
+        "problem": "dsa-55"
+      },
+      {
+        "title": "Demonstrate recovery",
+        "task": "Show a late payment in staff review. Verify that a parent cannot load another booking’s status. Save the crash trace with the event ID and final receipt count.",
+        "chapter": "ch-testing",
+        "problem": "dsa-56"
+      }
+    ],
+    "review": "Draw the booking and delivery path from memory. Point to each commit and explain which duplicate a unique payment ID prevents and which one still needs receiver handling."
+  },
+  {
+    "topic": "Interviews",
+    "guide": "week-6--rehearse-the-pilot",
+    "sessions": [
+      {
+        "title": "Rehearse a clean install",
+        "task": "Start from an empty checkout and database. Run setup, migration, seed and one smoke test. Correct any undocumented step before sharing the setup guide.",
+        "chapter": "ch-takehome"
+      },
+      {
+        "title": "Diagnose a missing notification",
+        "task": "Stop the worker, confirm a synthetic booking and inspect pending events. Restart it and show that the backlog drains. Save the log and one troubleshooting step.",
+        "chapter": "ch-sd-behav"
+      },
+      {
+        "title": "Observe a pilot rehearsal",
+        "task": "Ask a reviewer to publish a trial, book on a phone and find a payment in review. Capture one confusing step and repeat it after a fix. Label any solo run as a self-test.",
+        "chapter": "ch-star"
+      },
+      {
+        "title": "Rework a missed screen",
+        "task": "Redo one missed coding problem from a blank file. State the invariant, run two edge cases and explain complexity. Rehearse two short work stories with your own contribution.",
+        "chapter": "ch-screen"
+      },
+      {
+        "title": "Defend the product in ten minutes",
+        "task": "Show the booking, one failure and its recovery. Explain the trade-off that mattered. Record a technical correction, a clearer sentence and one exercise for the next interview.",
+        "chapter": "ch-mock"
+      }
+    ],
+    "review": "Ask someone to follow the setup guide or try it in a fresh environment. Explain one failure you prevented, how you reproduced it and the test that would catch a regression."
+  }
+]

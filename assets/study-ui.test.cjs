@@ -562,3 +562,96 @@ test('SlotLedger demo routes a late payment to review and keeps the appointment 
  assert.equal(d.querySelector('[data-demo-booking]').hidden,true);
  dom.window.close();
 });
+
+const dailyFlowFixture=`<div data-dedicated-roadmap data-roadmap-start="2026-12-11">
+ <div data-overall-bar>
+  <strong data-overall-count></strong>
+  <div data-overall-progress aria-valuenow="0"><span data-overall-fill></span></div>
+  <button type="button" data-jump-next hidden>Continue next session</button>
+  <button type="button" data-view-toggle aria-pressed="false" hidden>Show all 6 weeks</button>
+ </div>
+ <nav>
+  <a data-week-link="1" href="#week-1"><span data-current-label hidden></span><span data-week-pill></span><span data-week-fill></span></a>
+  <a data-week-link="2" href="#week-2"><span data-current-label hidden></span><span data-week-pill></span><span data-week-fill></span></a>
+ </nav>
+ <section data-week="1" id="week-1">
+  <span data-week-count></span>
+  <div data-week-spotlight hidden><span data-spotlight-kicker></span><strong data-spotlight-title></strong><a data-spotlight-open href="#week-1">Open</a></div>
+  <details class="roadmap-session" id="day-2026-12-11" open>
+   <summary><time datetime="2026-12-11">Fri 11</time><span class="roadmap-session-title">Run first test</span><span class="roadmap-done" hidden>Done</span></summary>
+   <div><input type="checkbox" data-session-id="session-1-1"><button type="button" data-complete-next hidden>Complete & next</button></div>
+  </details>
+  <details class="roadmap-session" id="day-2026-12-12">
+   <summary><time datetime="2026-12-12">Sat 12</time><span class="roadmap-session-title">Review week 1</span><span class="roadmap-done" hidden>Done</span></summary>
+   <div><input type="checkbox" data-session-id="session-1-review"><button type="button" data-complete-next hidden>Complete & next</button></div>
+  </details>
+  <button type="button" data-toggle-bank aria-expanded="false" hidden>Expand all</button>
+  <div class="roadmap-bank">
+   <details class="roadmap-panel" id="read-week-1"><summary>Chapters</summary></details>
+   <details class="roadmap-panel" id="slotledger-week-1"><summary>Lab</summary></details>
+  </div>
+ </section>
+ <section data-week="2" id="week-2">
+  <span data-week-count></span>
+  <div data-week-spotlight hidden><span data-spotlight-kicker></span><strong data-spotlight-title></strong><a data-spotlight-open href="#week-2">Open</a></div>
+  <details class="roadmap-session" id="day-2026-12-18">
+   <summary><time datetime="2026-12-18">Fri 18</time><span class="roadmap-session-title">Build slot picker</span><span class="roadmap-done" hidden>Done</span></summary>
+   <div><input type="checkbox" data-session-id="session-2-1"><button type="button" data-complete-next hidden>Complete & next</button></div>
+  </details>
+ </section>
+</div>`;
+
+test('daily roadmap controls update overall progress, complete-and-next flow, view toggle, and bank drawers',()=>{
+ const dom=boot(dailyFlowFixture,'/dedicated-roadmap',['roadmap-mode.js'],w=>{
+  w.Date=class extends Date {constructor(){super('2026-12-11T05:00:00Z');}};
+ });
+ const w=dom.window,d=w.document;
+ assert.equal(d.querySelector('[data-overall-count]').textContent,'0 of 3 sessions');
+ assert.equal(d.querySelector('[data-week-link="1"] [data-week-pill]').textContent,'0/2');
+ const spotlight=d.querySelector('#week-1 [data-week-spotlight]');
+ assert.equal(spotlight.hidden,false);
+ assert.equal(spotlight.querySelector('[data-spotlight-kicker]').textContent,'Today');
+ assert.equal(spotlight.querySelector('[data-spotlight-title]').textContent,'Run first test');
+
+ // Complete & next checks session 1, closes it, opens session 2, and updates progress + spotlight
+ d.querySelector('#day-2026-12-11 [data-complete-next]').click();
+ assert.equal(d.querySelector('[data-session-id="session-1-1"]').checked,true);
+ assert.equal(d.querySelector('#day-2026-12-11').open,false);
+ assert.equal(d.querySelector('#day-2026-12-12').open,true);
+ assert.equal(d.querySelector('[data-overall-count]').textContent,'1 of 3 sessions');
+ assert.equal(d.querySelector('[data-week-link="1"] [data-week-pill]').textContent,'1/2');
+ assert.equal(spotlight.querySelector('[data-spotlight-title]').textContent,'Review week 1');
+
+ // Completing last session in Week 1 points spotlight to Week 2 and marks pill complete
+ d.querySelector('#day-2026-12-12 [data-complete-next]').click();
+ assert.equal(d.querySelector('[data-overall-count]').textContent,'2 of 3 sessions');
+ assert.equal(d.querySelector('[data-week-link="1"] [data-week-pill]').classList.contains('is-complete'),true);
+ assert.equal(spotlight.classList.contains('is-complete'),true);
+ assert.equal(spotlight.querySelector('[data-spotlight-open]').hash,'#week-2');
+
+ // Top jump-next jumps cleanly to Week 2's first unfinished session
+ d.querySelector('[data-jump-next]').click();
+ assert.equal(d.querySelector('#week-2').hidden,false);
+ assert.equal(d.querySelector('#week-1').hidden,true);
+ assert.equal(d.querySelector('#day-2026-12-18').open,true);
+
+ // Show all 6 weeks / Focus one week toggle works
+ const viewToggle=d.querySelector('[data-view-toggle]');
+ assert.equal(viewToggle.hidden,false);
+ viewToggle.click();
+ assert.equal(d.querySelector('#week-1').hidden,false);
+ assert.equal(d.querySelector('#week-2').hidden,false);
+ assert.equal(viewToggle.getAttribute('aria-pressed'),'true');
+ viewToggle.click();
+ assert.equal(d.querySelector('#week-1').hidden,true);
+
+ // Expand all / Collapse all week materials toggle works
+ const bankBtn=d.querySelector('#week-1 [data-toggle-bank]');
+ assert.equal(bankBtn.hidden,false);
+ bankBtn.click();
+ assert.equal(d.querySelector('#read-week-1').open,true);
+ assert.equal(d.querySelector('#slotledger-week-1').open,true);
+ bankBtn.click();
+ assert.equal(d.querySelector('#read-week-1').open,false);
+ dom.window.close();
+});

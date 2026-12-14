@@ -21,9 +21,16 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   if (!answers.length) return;
   var controls = document.createElement('div'); controls.className = 'revision-controls';
-  var hint = document.createElement('p'); hint.textContent = 'Try each question, then reveal its answer.';
+  var defaultHint = 'Try each question, then reveal its answer.';
+  var hint = document.createElement('p'); hint.textContent = defaultHint;
   var all = document.createElement('button'); all.type = 'button'; all.dataset.revealAll = ''; all.textContent = 'Show all answers'; all.setAttribute('aria-expanded', 'false');
-  function update() { var everyOpen = answers.every(function (answer) { return answer.open; }); all.textContent = everyOpen ? 'Hide all answers' : 'Show all answers'; all.setAttribute('aria-expanded', String(everyOpen)); }
+  function update() {
+    var openCount = answers.filter(function (answer) { return answer.open; }).length;
+    var everyOpen = openCount === answers.length;
+    hint.textContent = openCount ? (openCount + ' of ' + answers.length + ' answers revealed') : defaultHint;
+    all.textContent = everyOpen ? 'Hide all answers' : 'Show all answers';
+    all.setAttribute('aria-expanded', String(everyOpen));
+  }
   all.addEventListener('click', function () { var open = !answers.every(function (answer) { return answer.open; }); answers.forEach(function (answer) { answer.open = open; }); update(); });
   answers.forEach(function (answer) { answer.addEventListener('toggle', update); });
   var printState = null;

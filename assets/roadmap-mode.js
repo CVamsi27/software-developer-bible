@@ -558,18 +558,22 @@
       var panel = btn.closest ? btn.closest('.roadmap-panel') : null;
       var statusEl = (panel && panel.querySelector('[data-mock-status]')) || document.querySelector('[data-mock-status]');
       copyPromptText(promptText, function (copied) {
-        if (!copied && !statusEl) {
+        if (!statusEl) {
           statusEl = document.createElement('p');
           statusEl.setAttribute('role', 'status');
+          statusEl.setAttribute('aria-live', 'polite');
+          statusEl.setAttribute('data-mock-status', '');
+          if (copied) statusEl.className = 'read-aloud-status';
           btn.after(statusEl);
+        } else if (!copied) {
+          statusEl.classList.remove('read-aloud-status');
         }
-        btn.textContent = copied ? 'Copied · paste in chat' : 'Select the prompt below';
+        var isChapterChip = btn.getAttribute('data-mock-trigger') === 'chapter';
+        btn.textContent = copied ? (isChapterChip ? 'Copied prompt' : 'Copied · paste in chat') : 'Select the prompt below';
         btn.classList.add('is-copied');
-        if (statusEl) {
-          statusEl.textContent = copied
-            ? 'Paste the prompt in chat to start a mock on ' + topic + '.'
-            : promptText;
-        }
+        statusEl.textContent = copied
+          ? 'Paste the prompt in chat to start a mock on ' + topic + '.'
+          : promptText;
         window.setTimeout(function () {
           btn.textContent = defaultLabel;
           btn.classList.remove('is-copied');

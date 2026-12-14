@@ -772,3 +772,94 @@ test('homepage progress highlights active IST week, counts completed sessions, a
  assert.equal(d.querySelector('[data-home-progress]').hidden,true);
  deniedDom.window.close();
 });
+
+test('reader toasts announce status, avoid narration dock overlap, handle clipboard failures, and honor reduced motion',async()=>{
+ let scrollArgs=null,headingScroll=null;
+ const dom=boot('<div class="post-content"><h2 id="foundations">Testing Foundations</h2></div>',chapter,['reader-shell.js'],w=>{
+  w.matchMedia=q=>({matches:q==='(prefers-reduced-motion: reduce)',addEventListener(){}});
+  w.scrollTo=opts=>{scrollArgs=opts;};
+  w.navigator.clipboard={writeText:async()=>{throw new Error('denied');}};
+ });
+ const w=dom.window,d=w.document,h2=d.getElementById('foundations');
+ h2.scrollIntoView=opts=>{headingScroll=opts;};
+ d.querySelector('.back-to-top').click();
+ assert.equal(scrollArgs.top,0);
+ assert.equal(scrollArgs.behavior,'auto');
+ h2.querySelector('.heading-anchor').click();
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(headingScroll.behavior,'auto');
+ const toast=d.querySelector('.sdb-toast');
+ assert.ok(toast);
+ assert.equal(toast.getAttribute('role'),'status');
+ assert.equal(toast.getAttribute('aria-live'),'polite');
+ assert.equal(toast.textContent,'Could not copy section link');
+ const readAloudCss=fs.readFileSync(path.join(root,'assets/read-aloud.css'),'utf8');
+ assert.ok(readAloudCss.includes('body.has-read-aloud > .sdb-toast'));
+ dom.window.close();
+});
+
+test('search supports slash focus shortcut and arrow-key navigation through results',()=>{
+ const html=fs.readFileSync(path.join(root,'search.html'),'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'');
+ const rows=[
+  {p:chapter.slice(1),t:'Scope one',s:'JavaScript',c:'Core',g:['concept'],m:10},
+  {p:next.slice(1),t:'Scope two',s:'JavaScript',c:'Core',g:['concept'],m:12}
+ ];
+ const dom=boot(html,'/search.html?q=scope',['search-ui.js'],w=>{
+  w.__SDB_SEARCH_DATA__=rows;
+  w.StudyPublishedPaths=rows.map(r=>'/'+r.p);
+ });
+ const w=dom.window,d=w.document,q=d.querySelector('#q'),links=[...d.querySelectorAll('#results a.result-title')];
+ assert.equal(links.length,2);
+ d.body.dispatchEvent(new w.KeyboardEvent('keydown',{key:'/',bubbles:true,cancelable:true}));
+ assert.equal(d.activeElement,q);
+ const inInputEvent=new w.KeyboardEvent('keydown',{key:'/',bubbles:true,cancelable:true});
+ q.dispatchEvent(inInputEvent);
+ assert.equal(inInputEvent.defaultPrevented,false);
+ q.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true,cancelable:true}));
+ assert.equal(d.activeElement,links[0]);
+ links[0].dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true,cancelable:true}));
+ assert.equal(d.activeElement,links[1]);
+ links[1].dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowUp',bubbles:true,cancelable:true}));
+ assert.equal(d.activeElement,links[0]);
+ links[0].dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowUp',bubbles:true,cancelable:true}));
+ assert.equal(d.activeElement,q);
+ links[0].focus();
+ links[0].dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+ assert.equal(d.activeElement,q);
+ dom.window.close();
+});
+
+test('revision controls track revealed answer count live',()=>{
+ const html='<div class="post-content"><h1>Revision</h1><h2>Topic</h2><p><strong>Q:</strong> Q1?</p><p><strong>A:</strong> A1.</p><p><strong>Q:</strong> Q2?</p><p><strong>A:</strong> A2.</p></div>';
+ const dom=boot(html,revision,['revision-ui.js']);
+ const w=dom.window,d=w.document,hint=d.querySelector('.revision-controls p'),all=d.querySelector('[data-reveal-all]'),answers=d.querySelectorAll('.revision-answer');
+ assert.equal(hint.textContent,'Try each question, then reveal its answer.');
+ answers[0].open=true;
+ answers[0].dispatchEvent(new w.Event('toggle'));
+ assert.equal(hint.textContent,'1 of 2 answers revealed');
+ all.click();
+ assert.equal(hint.textContent,'2 of 2 answers revealed');
+ assert.equal(all.getAttribute('aria-expanded'),'true');
+ all.click();
+ assert.equal(hint.textContent,'Try each question, then reveal its answer.');
+ assert.equal(all.getAttribute('aria-expanded'),'false');
+ dom.window.close();
+});
+
+test('chapter mock button announces status live without shifting the metadata bar',async()=>{
+ let copiedText='';
+ const dom=boot(article+'<div class="reader-meta"></div>',chapter,['reading-ui.js','roadmap-mode.js'],w=>{
+  w.navigator.clipboard={writeText:async text=>{copiedText=text;}};
+ });
+ const d=dom.window.document,chip=d.querySelector('[data-mock-trigger="chapter"]');
+ chip.click();
+ await Promise.resolve();
+ assert.match(copiedText,/\[MOCK-INTERVIEW\] Topic: Lexical Environment/);
+ assert.equal(chip.textContent,'Copied prompt');
+ const status=d.querySelector('[data-mock-status][role="status"]');
+ assert.ok(status);
+ assert.equal(status.getAttribute('aria-live'),'polite');
+ assert.equal(status.classList.contains('read-aloud-status'),true);
+ assert.match(status.textContent,/Lexical Environment/);
+ dom.window.close();
+});

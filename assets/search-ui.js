@@ -141,6 +141,24 @@ document.addEventListener('DOMContentLoaded', function () {
       event.preventDefault(); clearTimeout(timer); state.q = ''; q.value = ''; syncClearButton(); sync(); render(); q.focus();
     }
   });
+  resultList.addEventListener('keydown', function (event) {
+    var current = event.target && event.target.closest ? event.target.closest('a.result-title') : null;
+    if (!current) return;
+    var links = Array.prototype.slice.call(resultList.querySelectorAll('a.result-title'));
+    var index = links.indexOf(current);
+    if (index === -1) return;
+    if (event.key === 'ArrowDown' && index < links.length - 1) {
+      event.preventDefault();
+      links[index + 1].focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (index > 0) links[index - 1].focus();
+      else q.focus();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      q.focus();
+    }
+  });
   document.getElementById('search-form').addEventListener('submit', function (event) { event.preventDefault(); clearTimeout(timer); sync(); render(); });
   ['sec', 'cat', 'tag', 'material'].forEach(function (key) {
     document.getElementById(key).addEventListener('change', function (event) {
@@ -155,7 +173,14 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   window.addEventListener('popstate', function () { clearTimeout(timer); restore(); syncClearButton(); render(); });
   document.addEventListener('keydown', function (event) {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); q.focus(); q.select(); }
+    var target = event.target;
+    var inField = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault(); q.focus(); q.select(); return;
+    }
+    if (!inField && event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      event.preventDefault(); q.focus(); q.select();
+    }
   });
   restore();
   syncClearButton();

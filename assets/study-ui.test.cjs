@@ -655,3 +655,120 @@ test('daily roadmap controls update overall progress, complete-and-next flow, vi
  assert.equal(d.querySelector('#read-week-1').open,false);
  dom.window.close();
 });
+
+test('global navigation includes 6-Week Plan in both header include and search page',()=>{
+ const headerHtml=fs.readFileSync(path.join(root,'_includes/header.html'),'utf8');
+ const searchHtml=fs.readFileSync(path.join(root,'search.html'),'utf8');
+ for(const docHtml of [headerHtml,searchHtml]){
+  const d=new JSDOM(docHtml).window.document;
+  const links=[...d.querySelectorAll('.site-nav .page-link')].map(a=>({
+   text:a.textContent.trim(),
+   href:a.getAttribute('href')
+  }));
+  assert.ok(links.some(l=>l.text==='6-Week Plan'&&l.href.includes('dedicated-roadmap.html')),'6-Week Plan link present');
+  assert.ok(links.some(l=>l.text==='Library'&&l.href.includes('INDEX.html')),'Library link present');
+  assert.ok(links.some(l=>l.text==='Roadmap'&&l.href.includes('ROADMAP.html')),'Roadmap link present');
+ }
+});
+
+test('dark-mode tokens cover SlotLedger demo and mock interview hover contrast',()=>{
+ const slCss=fs.readFileSync(path.join(root,'assets/slotledger-product.css'),'utf8');
+ const readingCss=fs.readFileSync(path.join(root,'assets/reading-ui.css'),'utf8');
+ assert.ok(slCss.includes('html[data-theme="dark"] .slotledger-demo'),'explicit dark theme selector present');
+ assert.ok(slCss.includes('@media (prefers-color-scheme: dark)'),'system dark scheme media query present');
+ assert.equal(/background:\s*(?:#fff\b|white\b|#e1f5ee|#edf1f4|#fff2dc)/i.test(slCss),false,'no hardcoded light backgrounds remain');
+ assert.match(readingCss,/\.mock-interview-btn:hover\s*\{[^}]*color:\s*var\(--theme-action-text\)/s);
+ const dom=boot(article+'<div class="reader-meta"></div>',chapter,['reading-ui.js','roadmap-mode.js']);
+ const chip=dom.window.document.querySelector('[data-mock-trigger="chapter"]');
+ assert.ok(chip,'chapter mock interview trigger mounted');
+ assert.equal(chip.textContent,'Mock interview');
+ dom.window.close();
+});
+
+test('desktop chapter outline keeps out-of-view active links visible without touching page scroll',()=>{
+ const html=article.replace('</div></main>','<h2 id="references">References</h2><p>Source links.</p></div></main>');
+ let scrolledTop=false;
+ const dom=boot(html,chapter,['reading-ui.js'],w=>{
+  w.matchMedia=()=>({matches:true,addEventListener(){}});
+  w.requestAnimationFrame=fn=>{fn();return 1;};
+  w.scrollTo=()=>{scrolledTop=true;};
+ });
+ const w=dom.window,d=w.document,outline=d.querySelector('.chapter-outline');
+ const links=outline.querySelectorAll('a'),firstLink=links[0],lastLink=links[links.length-1];
+ Object.defineProperties(outline,{
+  scrollHeight:{value:900,configurable:true},
+  clientHeight:{value:300,configurable:true}
+ });
+ Object.defineProperties(firstLink,{offsetTop:{value:80,configurable:true},offsetHeight:{value:34,configurable:true}});
+ Object.defineProperties(lastLink,{offsetTop:{value:720,configurable:true},offsetHeight:{value:34,configurable:true}});
+ w.innerHeight=1000;
+ Object.defineProperty(d.documentElement,'scrollHeight',{value:3000,configurable:true});
+ Object.defineProperty(w,'scrollY',{value:2000,writable:true,configurable:true});
+ d.querySelectorAll('h2').forEach(h=>{h.getBoundingClientRect=()=>({top:h.id==='references'?100:-400});});
+ w.dispatchEvent(new w.Event('scroll'));
+ assert.equal(lastLink.getAttribute('aria-current'),'location');
+ assert.equal(outline.scrollTop,486);
+ w.scrollY=0;
+ d.querySelectorAll('h2').forEach(h=>{h.getBoundingClientRect=()=>({top:h.id==='definition'?100:600});});
+ w.dispatchEvent(new w.Event('scroll'));
+ assert.equal(firstLink.getAttribute('aria-current'),'location');
+ assert.equal(outline.scrollTop,48);
+ assert.equal(scrolledTop,false);
+ dom.window.close();
+});
+
+test('homepage progress highlights active IST week, counts completed sessions, and tolerates denied storage',()=>{
+ const homeHtml=`<section class="home-tracks" data-roadmap-switcher>
+  <div role="tablist" hidden>
+   <button type="button" id="tab-dedicated" role="tab" aria-controls="panel-dedicated" data-roadmap-tab="dedicated">Six-week plan</button>
+   <button type="button" id="tab-full" role="tab" aria-controls="panel-full" data-roadmap-tab="full">Reference library</button>
+  </div>
+  <section id="panel-dedicated" data-roadmap-panel="dedicated" data-roadmap-start="2026-12-11">
+   <div class="home-progress" data-home-progress hidden>
+    <strong data-home-progress-count>0 of 36 sessions</strong>
+    <div role="progressbar" aria-valuenow="0" data-home-progress-bar><span data-home-progress-fill></span></div>
+   </div>
+   <div class="hero-actions"><a class="hero-primary" href="dedicated-roadmap.html" data-home-primary-cta>Open the study plan</a></div>
+   <ol class="week-list">
+    ${[1,2,3,4,5,6].map(n=>`<li data-home-week="${n}"><span class="week-range">Week ${n}<span data-home-week-now hidden>Now</span></span><div class="week-item-body"><a class="week-topic" href="dedicated-roadmap.html#week-${n}">Week ${n}</a><span data-home-week-pill hidden></span></div></li>`).join('')}
+   </ol>
+  </section>
+  <section id="panel-full" data-roadmap-panel="full"></section>
+ </section>`;
+
+ const emptyDom=boot(homeHtml,'/',['roadmap-mode.js'],w=>{
+  w.Date=class extends Date {constructor(){super('2026-12-14T10:00:00Z');}};
+ });
+ let d=emptyDom.window.document;
+ assert.equal(d.querySelector('[data-home-week="1"]').classList.contains('is-current-week'),true);
+ assert.equal(d.querySelector('[data-home-week="1"] [data-home-week-now]').hidden,false);
+ assert.equal(d.querySelector('[data-home-week="2"] [data-home-week-now]').hidden,true);
+ assert.equal(d.querySelector('[data-home-progress]').hidden,true);
+ assert.equal(d.querySelector('[data-home-primary-cta]').textContent,'Open the study plan');
+ emptyDom.window.close();
+
+ const activeProgress={'session-1-1':true,'session-1-2':true,'session-1-3':true,'session-1-4':true,'session-1-5':true,'session-1-review':true,'session-2-1':true,'session-2-2':true};
+ const progressDom=boot(homeHtml,'/',['roadmap-mode.js'],w=>{
+  w.Date=class extends Date {constructor(){super('2026-12-14T10:00:00Z');}};
+  w.localStorage.setItem('sdb-dedicated-progress-v1',JSON.stringify(activeProgress));
+ });
+ d=progressDom.window.document;
+ assert.equal(d.querySelector('[data-home-progress]').hidden,false);
+ assert.equal(d.querySelector('[data-home-progress-count]').textContent,'8 of 36 sessions');
+ assert.equal(d.querySelector('[data-home-progress-bar]').getAttribute('aria-valuenow'),'22');
+ assert.equal(d.querySelector('[data-home-week="1"] [data-home-week-pill]').textContent,'6/6');
+ assert.equal(d.querySelector('[data-home-week="1"] [data-home-week-pill]').classList.contains('is-complete'),true);
+ assert.equal(d.querySelector('[data-home-week="2"] [data-home-week-pill]').textContent,'2/6');
+ assert.equal(d.querySelector('[data-home-primary-cta]').textContent,'Continue Week 2');
+ assert.equal(d.querySelector('[data-home-primary-cta]').getAttribute('href'),'dedicated-roadmap.html#week-2');
+ progressDom.window.close();
+
+ const deniedDom=boot(homeHtml,'/',['roadmap-mode.js'],w=>{
+  w.Date=class extends Date {constructor(){super('2026-12-14T10:00:00Z');}};
+  Object.defineProperty(w,'localStorage',{get(){throw new Error('denied');}});
+ });
+ d=deniedDom.window.document;
+ assert.equal(d.querySelector('[data-home-week="1"]').classList.contains('is-current-week'),true);
+ assert.equal(d.querySelector('[data-home-progress]').hidden,true);
+ deniedDom.window.close();
+});

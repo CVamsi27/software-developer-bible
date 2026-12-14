@@ -18,15 +18,57 @@
   --sl-ink: #102d45;
   --sl-muted: #405970;
   --sl-accent: #075e58;
+  --sl-accent-ink: #ffffff;
   --sl-line: #c7d5de;
   --sl-surface: #f1f6fa;
+  --sl-panel: #ffffff;
+  --sl-selected-bg: #e1f5ee;
+  --sl-disabled-bg: #edf1f4;
+  --sl-disabled-ink: #506276;
+  --sl-ok-bg: #e1f5ee;
   --sl-warn: #803e11;
+  --sl-warn-bg: #fff2dc;
+  --sl-status-bg: #ffffff;
   color: var(--sl-ink);
   background: var(--sl-surface);
   border: 1px solid var(--sl-line);
   border-radius: 12px;
   padding: clamp(12px, 2.5vw, 24px);
   font-family: Roboto, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .slotledger-demo {
+    --sl-ink: #e3e3e3;
+    --sl-muted: #9aa0a6;
+    --sl-accent: #81c995;
+    --sl-accent-ink: #131314;
+    --sl-line: #34383d;
+    --sl-surface: #17191c;
+    --sl-panel: #1f2226;
+    --sl-selected-bg: #163327;
+    --sl-disabled-bg: #26292e;
+    --sl-disabled-ink: #9aa0a6;
+    --sl-ok-bg: #163327;
+    --sl-warn: #fdd663;
+    --sl-warn-bg: #332914;
+    --sl-status-bg: #131314;
+  }
+}
+html[data-theme="dark"] .slotledger-demo {
+  --sl-ink: #e3e3e3;
+  --sl-muted: #9aa0a6;
+  --sl-accent: #81c995;
+  --sl-accent-ink: #131314;
+  --sl-line: #34383d;
+  --sl-surface: #17191c;
+  --sl-panel: #1f2226;
+  --sl-selected-bg: #163327;
+  --sl-disabled-bg: #26292e;
+  --sl-disabled-ink: #9aa0a6;
+  --sl-ok-bg: #163327;
+  --sl-warn: #fdd663;
+  --sl-warn-bg: #332914;
+  --sl-status-bg: #131314;
 }
 .slotledger-demo-grid {
   display: grid;
@@ -38,7 +80,7 @@
   padding: clamp(14px, 2.5vw, 24px);
   border: 1px solid var(--sl-line);
   border-radius: 9px;
-  background: #fff;
+  background: var(--sl-panel);
 }
 .slotledger-demo .slotledger-panel-heading {
   display: flex;
@@ -91,16 +133,19 @@
   padding: 7px 11px;
   border: 1px solid var(--sl-line);
   border-radius: 6px;
-  background: #fff;
+  background: var(--sl-panel);
   color: var(--sl-ink);
   font: inherit;
   font-size: .9rem;
   font-weight: 600;
   cursor: pointer;
 }
+.slotledger-demo :is(button:not(:disabled), .slotledger-times label):hover {
+  border-color: var(--sl-accent);
+}
 .slotledger-times label:has(input:checked) {
   border-color: var(--sl-accent);
-  background: #e1f5ee;
+  background: var(--sl-selected-bg);
 }
 .slotledger-demo :is(input, button):focus-visible {
   outline: 3px solid var(--sl-accent);
@@ -112,12 +157,12 @@
 }
 .slotledger-demo button.slotledger-primary {
   background: var(--sl-accent);
-  color: white;
+  color: var(--sl-accent-ink);
   border-color: var(--sl-accent);
 }
 .slotledger-demo button:disabled {
-  background: #edf1f4;
-  color: #506276;
+  background: var(--sl-disabled-bg);
+  color: var(--sl-disabled-ink);
   border-color: var(--sl-line);
   cursor: default;
 }
@@ -150,17 +195,17 @@
   font-size: .8rem;
   font-weight: 650;
   color: var(--sl-muted);
-  background: white;
+  background: var(--sl-status-bg);
 }
 .slotledger-demo[data-payment-state=verified] :is(.slotledger-booking-state, .slotledger-staff-row) {
-  background: #e1f5ee;
+  background: var(--sl-ok-bg);
   border-color: var(--sl-accent);
 }
 .slotledger-demo[data-payment-state=verified] .slotledger-status {
   color: var(--sl-accent);
 }
 .slotledger-demo:is([data-payment-state=late], [data-payment-state=expired]) :is(.slotledger-booking-state, .slotledger-staff-row) {
-  background: #fff2dc;
+  background: var(--sl-warn-bg);
   border-color: var(--sl-warn);
 }
 .slotledger-demo:is([data-payment-state=late], [data-payment-state=expired]) .slotledger-status {

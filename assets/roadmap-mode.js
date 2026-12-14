@@ -13,6 +13,106 @@
     return value === 'dedicated' || value === 'full';
   }
 
+  function currentIstDate() {
+    return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Kolkata' }).format(new Date());
+  }
+
+  function readSavedProgress(storage, onError) {
+    if (!storage) {
+      if (onError) onError();
+      return {};
+    }
+    try {
+      var parsed = JSON.parse(storage.getItem(PROGRESS_KEY) || '{}');
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch (_) {
+      if (onError) onError();
+      return {};
+    }
+  }
+
+  function hydrateHomeProgress(root, storage) {
+    var panel = root.querySelector('#panel-dedicated');
+    if (!panel) return;
+    var items = Array.prototype.slice.call(panel.querySelectorAll('[data-home-week]'));
+    if (!items.length) return;
+
+    var startStr = panel.getAttribute('data-roadmap-start') || '';
+    var currentWeek = 0;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(startStr)) {
+      var today = currentIstDate();
+      var diffDays = Math.floor((Date.parse(today + 'T00:00:00Z') - Date.parse(startStr + 'T00:00:00Z')) / 86400000);
+      if (diffDays >= 0 && diffDays < items.length * 7) {
+        currentWeek = Math.floor(diffDays / 7) + 1;
+      }
+    }
+
+    var saved = readSavedProgress(storage);
+    var sessionSuffixes = ['1', '2', '3', '4', '5', 'review'];
+    var totalSessions = items.length * sessionSuffixes.length;
+    var totalDone = 0;
+    var weekCounts = {};
+    var firstIncompleteWeek = 0;
+
+    items.forEach(function (item) {
+      var weekNum = Number(item.getAttribute('data-home-week'));
+      if (!Number.isInteger(weekNum) || weekNum < 1) return;
+      var done = 0;
+      sessionSuffixes.forEach(function (suffix) {
+        if (saved['session-' + weekNum + '-' + suffix]) done += 1;
+      });
+      weekCounts[weekNum] = done;
+      totalDone += done;
+      if (!firstIncompleteWeek && done < sessionSuffixes.length) {
+        firstIncompleteWeek = weekNum;
+      }
+    });
+
+    items.forEach(function (item) {
+      var weekNum = Number(item.getAttribute('data-home-week'));
+      var isCurrent = Number.isInteger(weekNum) && weekNum > 0 && weekNum === currentWeek;
+      item.classList.toggle('is-current-week', isCurrent);
+      var nowEl = item.querySelector('[data-home-week-now]');
+      if (nowEl) nowEl.hidden = !isCurrent;
+      var pillEl = item.querySelector('[data-home-week-pill]');
+      if (pillEl && Number.isInteger(weekNum) && weekNum in weekCounts) {
+        var done = weekCounts[weekNum];
+        if (totalDone > 0) {
+          pillEl.hidden = false;
+          pillEl.textContent = done + '/' + sessionSuffixes.length;
+          pillEl.classList.toggle('is-complete', done === sessionSuffixes.length);
+        } else {
+          pillEl.hidden = true;
+        }
+      }
+    });
+
+    var progressBox = panel.querySelector('[data-home-progress]');
+    var progressCountEl = panel.querySelector('[data-home-progress-count]');
+    var progressBarEl = panel.querySelector('[data-home-progress-bar]');
+    var progressFillEl = panel.querySelector('[data-home-progress-fill]');
+    var ctaEl = panel.querySelector('[data-home-primary-cta]');
+
+    if (totalDone > 0 && totalSessions > 0) {
+      if (progressBox) progressBox.hidden = false;
+      if (progressCountEl) progressCountEl.textContent = totalDone + ' of ' + totalSessions + ' sessions';
+      if (progressBarEl) progressBarEl.setAttribute('aria-valuenow', String(Math.round((100 * totalDone) / totalSessions)));
+      if (progressFillEl) progressFillEl.style.width = (100 * totalDone / totalSessions) + '%';
+      if (ctaEl) {
+        var targetWeek = (currentWeek && weekCounts[currentWeek] < sessionSuffixes.length)
+          ? currentWeek
+          : firstIncompleteWeek;
+        if (targetWeek) {
+          ctaEl.textContent = 'Continue Week ' + targetWeek;
+          ctaEl.href = 'dedicated-roadmap.html#week-' + targetWeek;
+        } else {
+          ctaEl.textContent = 'Review completed plan';
+          ctaEl.href = 'dedicated-roadmap.html';
+        }
+      }
+    }
+  }
+
   function mountHomeSwitcher() {
     var root = document.querySelector('[data-roadmap-switcher]');
     if (!root || root.dataset.mounted) return;
@@ -65,6 +165,7 @@
     });
 
     applyMode(initialMode());
+    hydrateHomeProgress(root, storage);
     tablist.hidden = false;
     root.dataset.mounted = 'true';
   }
@@ -73,7 +174,7 @@
     if (!root || !root.dataset.roadmapStart) return null;
     var existing = root.querySelector('time[aria-current="date"]');
     if (existing) return existing.closest('[data-week]');
-    var today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    var today = currentIstDate();
     var stamp = root.querySelector('time[datetime="' + today + '"]');
     var current = stamp && stamp.closest('[data-week]');
     if (current) {
@@ -110,13 +211,9 @@
     if (settings) settings.hidden = false;
 
     function readState() {
-      try {
-        var parsed = JSON.parse(storage.getItem(PROGRESS_KEY) || '{}');
-        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
-      } catch (_) {
+      return readSavedProgress(storage, function () {
         if (warning) warning.hidden = false;
-        return {};
-      }
+      });
     }
 
     function writeState(state) {
@@ -343,7 +440,7 @@
     var weeks = root && root.querySelectorAll('[data-week]');
     if (!weeks || !weeks.length) return;
     linkSessions(root);
-    var today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    var today = currentIstDate();
     var current = markToday(root);
     var initial = current || (today < root.dataset.roadmapStart ? weeks[0] : weeks[weeks.length - 1]);
     var selected = initial;
@@ -499,7 +596,7 @@
         chipBtn.type = 'button';
         chipBtn.className = 'mock-interview-btn mock-interview-chip';
         chipBtn.setAttribute('data-mock-trigger', 'chapter');
-        chipBtn.textContent = 'Mock Interview Me [Tag]';
+        chipBtn.textContent = 'Mock interview';
         chipBtn.title = 'Copy [MOCK-INTERVIEW] prompt for this chapter to test technical depth and communication';
         meta.appendChild(chipBtn);
         bindMockButton(chipBtn, topicText, window.location.pathname);

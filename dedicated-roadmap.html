@@ -5,16 +5,37 @@ title: Six-week full-stack roadmap
 
 {% assign roadmap = site.data.six_week_roadmap %}
 {% assign start = site.data.six_week_roadmap.startDate | append: " 12:00:00" | date: "%s" | plus: 0 %}
+{% assign last_week_offset = roadmap.weeks.size | minus: 1 | times: 604800 | plus: 518400 %}
+{% assign roadmap_end = start | plus: last_week_offset %}
 
 <div class="dedicated-roadmap" data-dedicated-roadmap data-roadmap-start="{{ roadmap.startDate }}">
   <header class="roadmap-intro" id="this-week-title">
-    <h1>{{ page.title }}</h1>
+    <div>
+      <h1>{{ page.title }}</h1>
+      <p class="roadmap-subtitle">{{ start | date: "%-d %b %Y" }} – {{ roadmap_end | date: "%-d %b %Y" }} · 36 guided sessions · Sundays off</p>
+    </div>
     <div class="roadmap-tools">
       <a href="{{ roadmap.product.path }}">SlotLedger demo</a>
       <a href="examples/slotledger/README.html#run-the-first-slice">Starter guide</a>
       <a href="#daily-loop">How to use this plan</a>
     </div>
   </header>
+
+  <div class="roadmap-overview-bar" data-overall-bar>
+    <div class="roadmap-overview-meta">
+      <div class="roadmap-overview-labels">
+        <span>Six-week progress</span>
+        <strong data-overall-count>0 of 36 sessions</strong>
+      </div>
+      <div class="roadmap-overall-track" role="progressbar" aria-label="Overall six-week session progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-overall-progress>
+        <span data-overall-fill></span>
+      </div>
+    </div>
+    <div class="roadmap-overview-actions">
+      <button type="button" class="roadmap-pill-btn roadmap-pill-primary" data-jump-next hidden>Continue next session</button>
+      <button type="button" class="roadmap-pill-btn" data-view-toggle aria-pressed="false" hidden>Show all 6 weeks</button>
+    </div>
+  </div>
 
   <nav id="six-week-overview" class="roadmap-nav" aria-label="Choose a week">
     {% for week in roadmap.weeks %}
@@ -24,7 +45,10 @@ title: Six-week full-stack roadmap
     <a href="#week-{{ week.number }}" data-week-link="{{ week.number }}">
       <span class="roadmap-nav-number">Week {{ week.number }}<span data-current-label hidden> · Now</span></span>
       <strong>{{ plan.topic | escape }}</strong>
-      <span class="roadmap-range">{{ first | date: "%-d %b" }} – {{ last | date: "%-d %b" }}</span>
+      <span class="roadmap-nav-meta">
+        <span class="roadmap-range">{{ first | date: "%-d %b" }} – {{ last | date: "%-d %b" }}</span>
+        <span class="roadmap-week-pill" data-week-pill></span>
+      </span>
       <span class="roadmap-track" aria-hidden="true"><span data-week-fill></span></span>
     </a>
     {% endfor %}
@@ -48,6 +72,16 @@ title: Six-week full-stack roadmap
           <span data-week-count aria-live="polite"></span>
         </div>
       </header>
+
+      <div class="roadmap-spotlight" data-week-spotlight hidden>
+        <div class="roadmap-spotlight-copy">
+          <span class="roadmap-spotlight-kicker" data-spotlight-kicker>Up next</span>
+          <strong data-spotlight-title></strong>
+        </div>
+        <div class="roadmap-spotlight-actions">
+          <a class="roadmap-action roadmap-action-sm" data-spotlight-open href="#week-{{ week.number }}">Open session</a>
+        </div>
+      </div>
 
       <div class="roadmap-workspace">
         <div class="roadmap-agenda">
@@ -73,26 +107,55 @@ title: Six-week full-stack roadmap
           <details class="roadmap-session" id="day-{{ date | date: '%Y-%m-%d' }}"{% if forloop.first %} open{% endif %}>
             <summary>
               {{ stamp }}
-              <span>{{ title | escape }}</span>
+              <span class="roadmap-step-tag">{% if weekday == "6" %}Review{% else %}Day {{ workday }}{% endif %}</span>
+              <span class="roadmap-session-title">{{ title | escape }}</span>
               <span class="roadmap-done" hidden>Done</span>
             </summary>
             <div class="roadmap-task">
-              <p>{{ task | escape }}</p>
-              <div class="roadmap-tools">
+              <ol class="roadmap-daily-steps">
                 {% if weekday == "6" %}
-                <a href="#{{ week.drill }}">Interview questions</a>
-                <a href="#mock-week-{{ week.number }}">10-minute mock</a>
+                <li>
+                  <span class="roadmap-step-label">Explain without notes</span>
+                  <p class="roadmap-task-copy">{{ task | escape }}</p>
+                </li>
+                <li>
+                  <span class="roadmap-step-label">Drill &amp; mock</span>
+                  <div class="roadmap-step-links">
+                    <a class="roadmap-step-link" href="#{{ week.drill }}">Interview questions</a>
+                    <a class="roadmap-step-link" href="#mock-week-{{ week.number }}">10-minute mock</a>
+                  </div>
+                </li>
                 {% else %}
-                {% if week.number == 1 and workday == 1 %}<a href="examples/slotledger/README.html#run-the-first-slice">Run the starter</a>{% endif %}
-                <a data-chapter="{{ session.chapter }}" href="#read-week-{{ week.number }}">Reading list</a>
-                {% if session.problem %}
-                <a data-problem="{{ session.problem }}" href="#{{ session.problem }}">Coding problem</a>
-                {% else %}
-                <a href="#{{ week.drill }}">Interview rubric</a>
+                <li>
+                  <span class="roadmap-step-label">Read</span>
+                  <div class="roadmap-step-links">
+                    <a class="roadmap-step-link" data-chapter="{{ session.chapter }}" href="#read-week-{{ week.number }}">Reading list</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="roadmap-step-label">Build &amp; verify</span>
+                  <p class="roadmap-task-copy">{{ task | escape }}</p>
+                  <div class="roadmap-step-links">
+                    {% if week.number == 1 and workday == 1 %}<a class="roadmap-step-link" href="examples/slotledger/README.html#run-the-first-slice">Run the starter</a>{% endif %}
+                    <a class="roadmap-step-link" href="#slotledger-week-{{ week.number }}">Week {{ week.number }} lab steps</a>
+                  </div>
+                </li>
+                <li>
+                  <span class="roadmap-step-label">Practise</span>
+                  <div class="roadmap-step-links">
+                    {% if session.problem %}
+                    <a class="roadmap-step-link" data-problem="{{ session.problem }}" href="#{{ session.problem }}">Coding problem</a>
+                    {% else %}
+                    <a class="roadmap-step-link" href="#{{ week.drill }}">Interview rubric</a>
+                    {% endif %}
+                  </div>
+                </li>
                 {% endif %}
-                {% endif %}
+              </ol>
+              <div class="roadmap-session-actions">
+                <label class="roadmap-complete-label"><input type="checkbox" data-session-id="session-{{ week.number }}-{{ key }}"> Mark session complete</label>
+                <button type="button" class="roadmap-next-btn" data-complete-next hidden>Complete &amp; next →</button>
               </div>
-              <label><input type="checkbox" data-session-id="session-{{ week.number }}-{{ key }}"> Mark session complete</label>
             </div>
           </details>
           {% endif %}
@@ -106,18 +169,28 @@ title: Six-week full-stack roadmap
           <a class="roadmap-action" href="#slotledger-week-{{ week.number }}">Open lab steps <span aria-hidden="true">↓</span></a>
           <h3 id="pass-{{ week.number }}">Ready to move on?</h3>
           <p>{{ week.check | escape }}</p>
-          <div class="roadmap-tools">
-            <a href="#role-match-week-{{ week.number }}">What to show employers</a>
-            <a href="#mock-week-{{ week.number }}">10-minute mock</a>
+          <div class="roadmap-check-links">
+            <p class="dedicated-card-kicker">Week {{ week.number }} shortcuts</p>
+            <div class="roadmap-tools">
+              <a href="#read-week-{{ week.number }}">Chapters</a>
+              <a href="#{{ week.drill }}">Interview Q&amp;A</a>
+              <a href="#role-match-week-{{ week.number }}">Job evidence</a>
+              <a href="#mock-week-{{ week.number }}">10-min mock</a>
+            </div>
           </div>
         </aside>
       </div>
 
       <header class="roadmap-bank-head">
-        <h3 id="practice-bank-{{ week.number }}">Week {{ week.number }} materials</h3>
-        <a href="#six-week-overview">Change week ↑</a>
+        <div>
+          <h3 id="practice-bank-{{ week.number }}">Week {{ week.number }} materials</h3>
+          <p class="roadmap-panel-note">Use these as needed for the lab or a specific interview. Extra exercises are optional.</p>
+        </div>
+        <div class="roadmap-tools">
+          <button type="button" class="roadmap-pill-btn" data-toggle-bank aria-expanded="false" hidden>Expand all</button>
+          <a href="#six-week-overview">Change week ↑</a>
+        </div>
       </header>
-      <p class="roadmap-panel-note">Use these as needed for the lab or a specific interview. Extra exercises are optional.</p>
       <div class="roadmap-bank">
         <details class="roadmap-panel" id="read-week-{{ week.number }}">
           <summary>Chapters <span data-practice-count></span></summary>
@@ -776,6 +849,7 @@ Rules:
   </div>
 
   <h2 id="roadmap-guide">Plan and resources</h2>
+  <div class="roadmap-guide-grid">
   <details id="daily-loop" class="roadmap-directory">
     <summary>How to use this plan</summary>
     <p>Each week runs Friday to Thursday. Open the first unfinished session or choose a date. The calendar uses India time. Saturday is for review and Sunday is free.</p>
@@ -990,4 +1064,5 @@ CREATE POLICY bookings_tenant_isolation ON bookings
     <p>Resetting clears every week’s sessions and practice marks on this browser.</p>
     <button type="button" class="dedicated-reset-btn" data-dedicated-reset>Reset all progress</button>
   </details>
+  </div>
 </div>

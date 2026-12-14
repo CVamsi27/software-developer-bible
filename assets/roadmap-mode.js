@@ -69,15 +69,41 @@
     root.dataset.mounted = 'true';
   }
 
+  function markToday(root) {
+    if (!root || !root.dataset.roadmapStart) return null;
+    var existing = root.querySelector('time[aria-current="date"]');
+    if (existing) return existing.closest('[data-week]');
+    var today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    var stamp = root.querySelector('time[datetime="' + today + '"]');
+    var current = stamp && stamp.closest('[data-week]');
+    if (current) {
+      stamp.setAttribute('aria-current', 'date');
+      stamp.textContent = 'Today';
+      var jump = current.querySelector('[data-today-link]');
+      if (jump) {
+        jump.href = '#day-' + today;
+        jump.hidden = false;
+      }
+      var label = root.querySelector('[data-week-link="' + current.dataset.week + '"] [data-current-label]');
+      if (label) label.hidden = false;
+    }
+    return current;
+  }
+
   function mountDedicatedChecklist() {
     var root = document.querySelector('[data-dedicated-roadmap]');
     if (!root || root.dataset.mounted) return;
     root.dataset.mounted = 'true';
+    markToday(root);
 
     var storage = safeStorage();
     var boxes = root.querySelectorAll('input[data-track-id], input[data-session-id]');
     var weeks = root.querySelectorAll('[data-week]');
     var countEl = root.querySelector('[data-dedicated-count]');
+    var overallCountEl = root.querySelector('[data-overall-count]');
+    var overallProgressEl = root.querySelector('[data-overall-progress]');
+    var overallFillEl = root.querySelector('[data-overall-fill]');
+    var jumpNextBtn = root.querySelector('[data-jump-next]');
     var warning = root.querySelector('[data-storage-warning]');
     var resetBtn = root.querySelector('[data-dedicated-reset]');
     var settings = root.querySelector('[data-progress-settings]');
@@ -107,6 +133,53 @@
       return total ? done + ' / ' + total : '';
     }
 
+    function sessionTitleText(sessionEl) {
+      if (!sessionEl) return '';
+      var titleEl = sessionEl.querySelector('.roadmap-session-title') || sessionEl.querySelector('summary span:not(.roadmap-done):not(.roadmap-step-tag)');
+      return titleEl ? titleEl.textContent.trim() : '';
+    }
+
+    function updateSpotlight(week, total, done) {
+      var spotlight = week.querySelector('[data-week-spotlight]');
+      if (!spotlight) return;
+      var kickerEl = spotlight.querySelector('[data-spotlight-kicker]');
+      var titleEl = spotlight.querySelector('[data-spotlight-title]');
+      var openEl = spotlight.querySelector('[data-spotlight-open]');
+      var todayTime = week.querySelector('.roadmap-session time[aria-current="date"]');
+      var todaySession = todayTime ? todayTime.closest('.roadmap-session') : null;
+      var todayPending = todaySession && todaySession.querySelector('[data-session-id]:not(:checked)');
+      var firstPendingBox = week.querySelector('[data-session-id]:not(:checked)');
+      var nextSession = todayPending ? todaySession : (firstPendingBox ? firstPendingBox.closest('.roadmap-session') : null);
+
+      spotlight.hidden = false;
+      if (nextSession) {
+        var isToday = Boolean(nextSession.querySelector('time[aria-current="date"]'));
+        var dateLabel = nextSession.querySelector('summary time');
+        var prefix = isToday ? 'Today' : (dateLabel ? 'Up next · ' + dateLabel.textContent.trim() : 'Up next');
+        if (kickerEl) kickerEl.textContent = prefix;
+        if (titleEl) titleEl.textContent = sessionTitleText(nextSession);
+        if (openEl && nextSession.id) {
+          openEl.href = '#' + nextSession.id;
+          openEl.textContent = isToday ? 'Open today’s session' : 'Open next session';
+        }
+        spotlight.classList.remove('is-complete');
+      } else {
+        var weekNum = Number(week.dataset.week || 0);
+        if (kickerEl) kickerEl.textContent = 'Week complete';
+        if (titleEl) titleEl.textContent = 'All ' + total + ' sessions finished (' + done + '/' + total + ')';
+        if (openEl) {
+          if (weekNum && weekNum < weeks.length) {
+            openEl.href = '#week-' + (weekNum + 1);
+            openEl.textContent = 'Go to Week ' + (weekNum + 1) + ' →';
+          } else {
+            openEl.href = '#mock-week-' + weekNum;
+            openEl.textContent = 'Run final mock';
+          }
+        }
+        spotlight.classList.add('is-complete');
+      }
+    }
+
     function render() {
       boxes.forEach(function (box) {
         var row = box.closest('li, .roadmap-session');
@@ -114,21 +187,55 @@
         row.classList.toggle('is-checked', box.checked);
         var done = row.querySelector('.roadmap-done');
         if (done) done.hidden = !box.checked;
+        var nextBtn = row.querySelector('[data-complete-next]');
+        if (nextBtn) nextBtn.hidden = box.checked;
       });
       if (countEl) countEl.textContent = practiceCount(root) + ' completed';
       root.querySelectorAll('[data-practice-count]').forEach(function (counter) {
         counter.textContent = practiceCount(counter.closest('.roadmap-panel'));
       });
+
+      var totalAll = 0;
+      var doneAll = 0;
       weeks.forEach(function (week) {
         var total = week.querySelectorAll('[data-session-id]').length;
         if (!total) return;
         var done = week.querySelectorAll('[data-session-id]:checked').length;
+        totalAll += total;
+        doneAll += done;
         var count = week.querySelector('[data-week-count]');
         var link = root.querySelector('[data-week-link="' + week.dataset.week + '"]');
         var fill = link && link.querySelector('[data-week-fill]');
+        var pill = link && link.querySelector('[data-week-pill]');
         if (count) count.textContent = done + ' of ' + total + ' sessions complete';
         if (fill) fill.style.width = (100 * done / total) + '%';
+        if (pill) {
+          pill.textContent = done + '/' + total;
+          pill.classList.toggle('is-complete', done === total);
+        }
+        updateSpotlight(week, total, done);
       });
+
+      if (overallCountEl && totalAll) {
+        overallCountEl.textContent = doneAll + ' of ' + totalAll + ' sessions';
+      }
+      if (overallProgressEl && totalAll) {
+        overallProgressEl.setAttribute('aria-valuenow', String(Math.round((100 * doneAll) / totalAll)));
+      }
+      if (overallFillEl && totalAll) {
+        overallFillEl.style.width = (100 * doneAll / totalAll) + '%';
+      }
+      if (jumpNextBtn) {
+        var nextPending = root.querySelector('.roadmap-session [data-session-id]:not(:checked)');
+        var nextSession = nextPending && nextPending.closest('.roadmap-session');
+        if (nextSession && nextSession.id) {
+          jumpNextBtn.hidden = false;
+          jumpNextBtn.dataset.targetId = nextSession.id;
+        } else {
+          jumpNextBtn.hidden = true;
+          delete jumpNextBtn.dataset.targetId;
+        }
+      }
     }
 
     function resume(week) {
@@ -148,6 +255,48 @@
         else delete next[id];
         writeState(next);
         render();
+      });
+    });
+
+    root.querySelectorAll('[data-complete-next]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var sessionEl = btn.closest('.roadmap-session');
+        var box = sessionEl && sessionEl.querySelector('[data-session-id]');
+        if (!box) return;
+        var id = box.dataset.sessionId;
+        if (!box.checked) {
+          box.checked = true;
+          var next = readState();
+          next[id] = true;
+          writeState(next);
+        }
+        sessionEl.open = false;
+        var week = sessionEl.closest('[data-week]');
+        var nextBox = week && week.querySelector('[data-session-id]:not(:checked)');
+        var nextSession = nextBox && nextBox.closest('.roadmap-session');
+        render();
+        if (nextSession) {
+          nextSession.open = true;
+          var summary = nextSession.querySelector('summary');
+          if (nextSession.scrollIntoView) nextSession.scrollIntoView({ block: 'nearest' });
+          if (summary && typeof summary.focus === 'function') summary.focus({ preventScroll: true });
+        } else if (week) {
+          var nextLink = week.querySelector('[data-spotlight-open]');
+          if (nextLink && typeof nextLink.focus === 'function') nextLink.focus();
+        }
+      });
+    });
+
+    root.querySelectorAll('[data-toggle-bank]').forEach(function (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        var week = btn.closest('[data-week]');
+        if (!week) return;
+        var panels = Array.prototype.slice.call(week.querySelectorAll('.roadmap-bank > .roadmap-panel'));
+        var shouldOpen = panels.some(function (panel) { return !panel.open; });
+        panels.forEach(function (panel) { panel.open = shouldOpen; });
+        btn.setAttribute('aria-expanded', String(shouldOpen));
+        btn.textContent = shouldOpen ? 'Collapse all' : 'Expand all';
       });
     });
 
@@ -195,34 +344,33 @@
     if (!weeks || !weeks.length) return;
     linkSessions(root);
     var today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Kolkata' }).format(new Date());
-    var stamp = root.querySelector('time[datetime="' + today + '"]');
-    var current = stamp && stamp.closest('[data-week]');
-    if (current) {
-      stamp.setAttribute('aria-current', 'date');
-      stamp.textContent = 'Today';
-      var jump = current.querySelector('[data-today-link]');
-      if (jump) {
-        jump.href = '#day-' + today;
-        jump.hidden = false;
-      }
-      var label = root.querySelector('[data-week-link="' + current.dataset.week + '"] [data-current-label]');
-      if (label) label.hidden = false;
-    }
+    var current = markToday(root);
     var initial = current || (today < root.dataset.roadmapStart ? weeks[0] : weeks[weeks.length - 1]);
     var selected = initial;
+    var showAll = false;
+    var viewToggle = root.querySelector('[data-view-toggle]');
+    var jumpNextBtn = root.querySelector('[data-jump-next]');
 
-    function navigate() {
-      var target = document.getElementById(window.location.hash.slice(1));
+    function syncVisibility() {
+      weeks.forEach(function (week) { week.hidden = showAll ? false : week !== selected; });
+      root.classList.toggle('is-overview-mode', showAll);
+      root.querySelectorAll('[data-week-link]').forEach(function (link) {
+        if (link.dataset.weekLink === selected.dataset.week) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      if (viewToggle) {
+        viewToggle.setAttribute('aria-pressed', String(showAll));
+        viewToggle.textContent = showAll ? 'Focus one week' : 'Show all 6 weeks';
+      }
+    }
+
+    function navigateTo(target) {
       if (target && root.contains(target)) {
         selected = target.closest('[data-week]') || selected;
       } else if (!window.location.hash) {
         selected = initial;
       }
-      weeks.forEach(function (week) { week.hidden = week !== selected; });
-      root.querySelectorAll('[data-week-link]').forEach(function (link) {
-        if (link.dataset.weekLink === selected.dataset.week) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
+      syncVisibility();
       if (!target || !root.contains(target)) return;
       openDetails(target);
       // The browser may have tried to follow a fragment while its week was hidden.
@@ -232,6 +380,26 @@
         if (focus === target) focus.tabIndex = -1;
         focus.focus({ preventScroll: true });
       }
+    }
+
+    function navigate() {
+      var target = document.getElementById(window.location.hash.slice(1));
+      navigateTo(target);
+    }
+
+    if (viewToggle) {
+      viewToggle.hidden = false;
+      viewToggle.addEventListener('click', function () {
+        showAll = !showAll;
+        syncVisibility();
+      });
+    }
+
+    if (jumpNextBtn) {
+      jumpNextBtn.addEventListener('click', function () {
+        var target = document.getElementById(jumpNextBtn.dataset.targetId || '');
+        if (target) navigateTo(target);
+      });
     }
 
     navigate();

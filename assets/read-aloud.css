@@ -118,6 +118,7 @@
 .read-aloud-status { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
 body.has-read-aloud { padding-block-end: calc(var(--read-aloud-height, 114px) + 34px); }
 body.has-read-aloud > .back-to-top { bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--read-aloud-compact-height, 114px) / 2 - 22px); }
+body.has-read-aloud > .sdb-toast { bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--read-aloud-height, 114px) + 12px); }
 .read-aloud-context > .back-to-top { position: static; flex: 0 0 44px; display: none; margin: 0; padding: 0; border-radius: 10px; box-shadow: none; transform: none; }
 .read-aloud-context > .back-to-top.visible { display: flex; opacity: 1; visibility: visible; transform: none; }
 .read-aloud-context > .back-to-top:hover { transform: none; }

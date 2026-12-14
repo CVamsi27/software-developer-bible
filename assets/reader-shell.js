@@ -4,6 +4,12 @@
     if (mainContent && !mainContent.id) {
       mainContent.id = 'main-content';
     }
+    var prefersReducedMotion = function() {
+      return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    };
+    var scrollBehavior = function() {
+      return prefersReducedMotion() ? "auto" : "smooth";
+    };
 
     // 1. Reading progress indicator
     var progressBar = document.createElement("div");
@@ -38,7 +44,7 @@
     }, { passive: true });
 
     btt.addEventListener("click", function() {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: scrollBehavior() });
     });
 
     // 3. Responsive table container wrapper. A shell keeps the edge fade
@@ -230,6 +236,8 @@
       if (!toast) {
         toast = document.createElement("div");
         toast.className = "sdb-toast";
+        toast.setAttribute("role", "status");
+        toast.setAttribute("aria-live", "polite");
         document.body.appendChild(toast);
       }
       toast.textContent = msg;
@@ -263,12 +271,14 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(function() {
             showToast("Copied section link to clipboard");
+          }).catch(function() {
+            showToast("Could not copy section link");
           });
         }
         try {
           history.pushState(null, "", "#" + h.id);
         } catch (err) {}
-        h.scrollIntoView({ behavior: "smooth" });
+        h.scrollIntoView({ behavior: scrollBehavior() });
       });
       h.insertBefore(anchor, h.firstChild);
     });

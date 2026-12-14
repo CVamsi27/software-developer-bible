@@ -243,7 +243,27 @@ document.addEventListener('DOMContentLoaded', function () {
     headings.forEach(function (heading) { if (heading.getBoundingClientRect().top <= 150) current = heading; });
     var pageHeight = document.documentElement.scrollHeight;
     if (pageHeight > window.innerHeight && window.scrollY + window.innerHeight >= pageHeight - 2) current = headings[headings.length - 1];
-    links.forEach(function (link, index) { if (headings[index] === current) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
+    var activeLink = null;
+    links.forEach(function (link, index) {
+      if (headings[index] === current) {
+        link.setAttribute('aria-current', 'location');
+        activeLink = link;
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+    if (desktop.matches && activeLink && outline.scrollHeight > outline.clientHeight) {
+      var buffer = 32;
+      var linkTop = activeLink.offsetTop;
+      var linkBottom = linkTop + activeLink.offsetHeight;
+      var viewTop = outline.scrollTop;
+      var viewBottom = viewTop + outline.clientHeight;
+      if (linkTop < viewTop + buffer) {
+        outline.scrollTop = Math.max(0, linkTop - buffer);
+      } else if (linkBottom > viewBottom - buffer) {
+        outline.scrollTop = Math.max(0, linkBottom - outline.clientHeight + buffer);
+      }
+    }
     document.dispatchEvent(new CustomEvent('study:section', {detail: {heading: current, deliberate: false}}));
   }
   window.addEventListener('scroll', function () { if (!scheduled) { scheduled = true; requestAnimationFrame(currentSection); } }, {passive: true});

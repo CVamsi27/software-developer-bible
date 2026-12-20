@@ -416,6 +416,7 @@ test('dedicated roadmap checklist persists progress and resets cleanly',()=>{
 test('each roadmap week offers five workdays and a review with real reading and exercise targets',()=>{
  const plan=require('../_data/roadmap_sessions.json');
  const roadmap=require('../_data/six_week_roadmap.json');
+ assert.equal(roadmap.startDate,'2026-12-21');
  const html=fs.readFileSync(path.join(root,'dedicated-roadmap.html'),'utf8');
  const starter=fs.readFileSync(path.join(root,'examples/slotledger/README.md'),'utf8');
  const ids=Array.from(html.matchAll(/data-track-id="([^"]+)"/g),m=>m[1]);

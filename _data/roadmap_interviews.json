@@ -1,0 +1,56 @@
+[
+  {
+    "week": 1,
+    "focus": "Deciding when a payment counts",
+    "question": "A parent pays just before a hold expires. The payment notice arrives two seconds late. Which timestamp decides who gets the slot?",
+    "followUp": "Another parent now holds the slot. What would you tell support to do with the first payment?",
+    "evidence": "State the business rule and the clock you trust. Show tests on both sides of the deadline and at equality. Explain who resolves a late charge without promising the slot twice.",
+    "reading": "70-interview-toolkit/70.1-behavioral/70.1.03-judgment-calls-ambiguity.html",
+    "label": "Making decisions under uncertainty"
+  },
+  {
+    "week": 2,
+    "focus": "Reviewing a React race condition",
+    "question": "A teammate proposes debouncing search to fix bookings on the wrong date. What would you ask them to demonstrate before approving the change?",
+    "followUp": "The older request cannot be cancelled and fails after the new one succeeds. What should the parent see?",
+    "evidence": "Reproduce the race with controlled responses. Explain which request owns results, errors and selection. Give a review comment that helps the author write the regression test.",
+    "reading": "10-frontend/10.3-react/02-core-hooks/10.3.2.02-useeffect.html",
+    "label": "React effects and cleanup"
+  },
+  {
+    "week": 3,
+    "focus": "Changing an API without exposing bookings",
+    "question": "Two schools want one staff dashboard. How would you add access for shared staff without exposing bookings to other users?",
+    "followUp": "One school revokes access while a staff member is signed in. What happens on the next request?",
+    "evidence": "Trace one request from identity to the database in ASP.NET Core or Node.js. Compare where to check membership. Show an allowed request and tests for a different school and revoked access.",
+    "reading": "20-backend/20.5-security/01-auth/20.5.1.09-rbac-abac.html",
+    "label": "Roles and resource ownership"
+  },
+  {
+    "week": 4,
+    "focus": "Handling contention for the last slot",
+    "question": "A school releases its last slot to 100 waiting parents. How would you keep a single winner and avoid making everyone wait?",
+    "followUp": "The winner times out after the database commits. How does a retry recover the original result?",
+    "evidence": "Compare a conditional write with a row lock. Identify the database rule that prevents two winners. Run competing requests, inspect the final rows and report wait times with the workload you actually tested.",
+    "reading": "20-backend/20.4-database/03-transactions-and-replication/20.4.3.03-optimistic-pessimistic-locking.html",
+    "label": "Choosing a locking strategy"
+  },
+  {
+    "week": 5,
+    "focus": "Recovering a delivery backlog",
+    "question": "Payments succeed, but confirmations stop for 15 minutes. At 20 bookings per minute, what recovery capacity would clear the backlog in 10 minutes?",
+    "followUp": "The provider accepts only 40 messages per minute and sometimes times out after delivery. What changes in your recovery plan?",
+    "evidence": "With one message per booking, 300 are waiting. Clearing 30 per minute plus 20 new arrivals needs 50 per minute. At 40, draining takes at least 15 minutes. Account for retries, reconcile uncertain deliveries and draft an update for schools.",
+    "reading": "30-architecture/30.2-system-design/01-theory/30.2.1.12-capacity-planning.html",
+    "label": "Estimating capacity"
+  },
+  {
+    "week": 6,
+    "focus": "Owning a release decision",
+    "question": "The pilot school wants to launch tomorrow. The demo works, but one test payment is still unexplained. What do you recommend to the founder?",
+    "followUp": "Describe a real decision where a colleague challenged your recommendation. What did you personally change after hearing them?",
+    "evidence": "Name the customer risk, a smaller safe release, the person who can stop it and a rollback trigger. Explain how to reconcile existing charges. Distinguish your own work from the team’s and label simulated results.",
+    "reading": "50-quality/50.4-production-engineering/50.4.04-production-readiness-reviews.html",
+    "label": "Production readiness reviews"
+  }
+]

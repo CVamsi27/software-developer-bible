@@ -422,6 +422,10 @@
         var chapter = row.querySelector('[data-session-reading]') || row.querySelector('a');
         if (!chapter) return;
         link.href = chapter.href;
+        // Keep the fallback in-page until a real chapter takes its place.
+        ['target', 'rel', 'aria-describedby'].forEach(function (name) {
+          if (chapter.hasAttribute(name)) link.setAttribute(name, chapter.getAttribute(name));
+        });
         link.textContent = chapter.textContent;
       } else {
         link.textContent = box.closest('label').textContent.trim();
@@ -513,15 +517,28 @@
     if (window.location.hash) openDetails(document.getElementById(window.location.hash.slice(1)));
   }
 
-  function buildMockInterviewPrompt(topic, source) {
+  function buildMockInterviewPrompt(topic, source, question) {
     var cleanTopic = (topic || document.title || 'Current Topic').trim();
     var cleanSource = (source || window.location.pathname || '/').trim();
-    return [
-      '[MOCK-INTERVIEW] Topic: ' + cleanTopic + ' | Source: ' + cleanSource + ' | Role: Startup & Europe Full-Stack (TS/React/Node/Postgres)',
+    var role = question
+      ? 'Senior full-stack engineer (TypeScript, React, ASP.NET Core or Node.js, PostgreSQL)'
+      : 'Startup & Europe Full-Stack (TS/React/Node/Postgres)';
+    var lines = [
+      '[MOCK-INTERVIEW] Topic: ' + cleanTopic + ' | Source: ' + cleanSource + ' | Role: ' + role,
       'Run a ten-minute interview with at most three questions including follow-ups. If I say quick, ask just one.',
-      'Ask one question at a time and wait for my answer. Adapt to what I can explain or test unaided. Probe one realistic failure case.',
-      'At the end, score technical accuracy, trade-offs and clarity out of 10. Give one concrete correction, a clearer phrasing and one next practice task.'
-    ].join('\n');
+      'Ask one question at a time and wait for my answer. Adapt to what I can explain or test unaided.'
+    ];
+    if (question) {
+      lines.push(
+        'Start with this scenario and give no hints: ' + question,
+        'In the full mock, change one constraint based on my answer. Then probe a decision I personally owned, who I worked with and how I verified the outcome.',
+        'Distinguish project experiments from production experience. Call out any unsupported claims or missing evidence.'
+      );
+    } else {
+      lines.push('Probe one realistic failure case.');
+    }
+    lines.push('At the end, score technical accuracy, trade-offs and clarity out of 10. Give one concrete correction, a clearer phrasing and one next practice task.');
+    return lines.join('\n');
   }
 
   function copyPromptText(text, onDone) {
@@ -554,8 +571,9 @@
     btn.dataset.mockBound = 'true';
     var defaultLabel = btn.textContent;
     btn.addEventListener('click', function () {
-      var promptText = buildMockInterviewPrompt(topic, source);
       var panel = btn.closest ? btn.closest('.roadmap-panel') : null;
+      var question = panel && btn.hasAttribute('data-senior-mock') && panel.querySelector('[data-case-question]');
+      var promptText = buildMockInterviewPrompt(topic, source, question && question.textContent.trim());
       var statusEl = (panel && panel.querySelector('[data-mock-status]')) || document.querySelector('[data-mock-status]');
       copyPromptText(promptText, function (copied) {
         if (!statusEl) {

@@ -413,6 +413,64 @@ test('dedicated roadmap checklist persists progress and resets cleanly',()=>{
  dom.window.close();
 });
 
+test('roadmap resources open safely in new tabs while week, day and exercise jumps stay in place',()=>{
+ const html=fs.readFileSync(path.join(root,'dedicated-roadmap.html'),'utf8');
+ // Resolve the shared attributes even in the static, JavaScript-free template.
+ const attrs=html.match(/{% assign resource_attrs = '([^']+)' %}/)[1];
+ const dom=new JSDOM(html.replaceAll('{{ resource_attrs }}',attrs));
+ const d=dom.window.document;
+ assert.match(d.getElementById('roadmap-new-tab').textContent,/new tab/);
+ const links=d.querySelectorAll('[data-dedicated-roadmap] a[href]');
+ assert.ok(links.length>100);
+ for(const link of links){
+  const href=link.getAttribute('href');
+  if(href.startsWith('#')){
+   assert.equal(link.target,'',href);
+  }else{
+   assert.equal(link.target,'_blank',href);
+   assert.ok(link.relList.contains('noopener') && link.relList.contains('noreferrer'),href);
+   assert.equal(link.getAttribute('aria-describedby'),'roadmap-new-tab',href);
+  }
+ }
+ dom.window.close();
+});
+
+test('the six senior mocks use the selected case, keep the answer hidden and preserve topic drills',async()=>{
+ const cases=require('../_data/roadmap_interviews.json');
+ const weeks=require('../_data/six_week_roadmap.json').weeks;
+ assert.deepEqual(cases.map(c=>c.week),weeks.map(w=>w.number));
+ assert.equal(new Set(cases.map(c=>c.question)).size,weeks.length);
+ const template=fs.readFileSync(path.join(root,'dedicated-roadmap.html'),'utf8');
+ const panel=new JSDOM(template).window.document.querySelector('[id^="mock-week-"]').outerHTML;
+ const html=cases.map(c=>{
+  for(const field of ['focus','question','followUp','evidence','label'])assert.ok(c[field].trim());
+  assert.ok(fs.existsSync(path.join(root,c.reading.replace(/\.html$/,'.md'))),c.reading);
+  return panel.replaceAll('{{ week.number }}',c.week).replace(/{{ interview\.(\w+)(?: \| escape)? }}/g,(_,key)=>c[key]);
+ }).join('');
+ let copied;
+ const dom=boot(html,'/dedicated-roadmap',['roadmap-mode.js'],w=>{
+  Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text=>{copied=text;}}});
+ });
+ const d=dom.window.document;
+ for(const c of cases){
+  const week=d.getElementById('mock-week-'+c.week);
+  assert.equal(week.querySelector('.roadmap-details').open,false);
+  week.querySelector('[data-senior-mock]').click();
+  await Promise.resolve();
+  assert.ok(copied.includes(c.question));
+  assert.ok(!copied.includes(c.evidence));
+  assert.match(copied,/Senior full-stack engineer/);
+  assert.match(copied,/at most three questions including follow-ups/);
+  assert.match(copied,/quick, ask just one/);
+  assert.match(copied,/one question at a time/);
+  assert.ok(week.querySelector('[data-mock-status]').textContent.includes(c.focus));
+ }
+ d.querySelector('.mock-btn-grid button').click();
+ assert.ok(!copied.includes(cases[0].question));
+ assert.match(copied,/JavaScript Event Loop/);
+ dom.window.close();
+});
+
 test('each roadmap week offers five workdays and a review with real reading and exercise targets',()=>{
  const plan=require('../_data/roadmap_sessions.json');
  const roadmap=require('../_data/six_week_roadmap.json');
@@ -464,7 +522,7 @@ const weekFixture=`<div data-dedicated-roadmap data-roadmap-start="2026-12-11">
    <input type="checkbox" data-session-id="session-2-review">
    <a data-chapter="ch-react"></a><a data-problem="dsa-11" href="#dsa-11"></a>
   </details>
-  <ul><li><input type="checkbox" data-track-id="ch-react"><a href="/react.html">React</a></li>
+  <ul><li><input type="checkbox" data-track-id="ch-react"><a href="/react.html" target="_blank" rel="noopener noreferrer" aria-describedby="roadmap-new-tab">React</a></li>
    <li id="dsa-11"><label><input type="checkbox" data-track-id="dsa-11">Binary search</label><p>Find a number</p></li></ul>
  </section></div>`;
 
@@ -506,6 +564,10 @@ test('resume opens the first unfinished session without counting extra practice'
  assert.equal(d.querySelector('#day-2026-12-18').open,false);
  assert.equal(d.querySelector('.roadmap-done').hidden,false);
  assert.equal(d.querySelector('[data-chapter]').pathname,'/react.html');
+ assert.equal(d.querySelector('[data-chapter]').target,'_blank');
+ assert.equal(d.querySelector('[data-chapter]').rel,'noopener noreferrer');
+ assert.equal(d.querySelector('[data-chapter]').getAttribute('aria-describedby'),'roadmap-new-tab');
+ assert.equal(d.querySelector('[data-problem]').target,'');
  assert.equal(d.querySelector('[data-problem]').hash,'#dsa-11');
  assert.equal(d.querySelector('[data-problem]').textContent,'Binary search');
  assert.equal(d.querySelector('[data-week-count]').textContent,'1 of 2 sessions complete');

@@ -97,7 +97,7 @@ title: Six-week full-stack roadmap
           {% if weekday == "0" %}
           <div class="roadmap-rest" id="day-{{ date | date: '%Y-%m-%d' }}">{{ stamp }}<span>Day off</span></div>
           {% else %}
-          {% if weekday == "6" %}
+          {% if workday == plan.sessions.size %}
           {% assign title = "Review and rehearse" %}
           {% assign task = plan.review %}
           {% assign key = "review" %}
@@ -111,13 +111,13 @@ title: Six-week full-stack roadmap
           <details class="roadmap-session" id="day-{{ date | date: '%Y-%m-%d' }}"{% if forloop.first %} open{% endif %}>
             <summary>
               {{ stamp }}
-              <span class="roadmap-step-tag">{% if weekday == "6" %}Review{% else %}Day {{ workday }}{% endif %}</span>
+              <span class="roadmap-step-tag">{% if key == "review" %}Review{% else %}Day {{ workday }}{% endif %}</span>
               <span class="roadmap-session-title">{{ title | escape }}</span>
               <span class="roadmap-done" hidden>Done</span>
             </summary>
             <div class="roadmap-task">
               <ol class="roadmap-daily-steps">
-                {% if weekday == "6" %}
+                {% if key == "review" %}
                 <li>
                   <span class="roadmap-step-label">Explain without notes</span>
                   <p class="roadmap-task-copy">{{ task | escape }}</p>
@@ -866,8 +866,8 @@ Rules:
   <div class="roadmap-guide-grid">
   <details id="daily-loop" class="roadmap-directory">
     <summary>How to use this plan</summary>
-    <p>Open the first unfinished session or choose a date. Study Monday to Friday, review on Saturday and take Sunday off. Dates use India time.</p>
-    <p>On weekdays, apply to a suitable role, work through the session and solve one problem unaided. Explain your decision aloud and keep one test, trace or short recording. Mark the session complete when you can repeat it without notes.</p>
+    <p>Open the first unfinished session or choose a date. Build on Saturday and Monday through Thursday, review on Friday and take Sunday off. Dates use India time.</p>
+    <p>On study days, apply to a suitable role, work through the session and solve one problem unaided. Explain your decision aloud and keep one test, trace or short recording. Mark the session complete when you can repeat it without notes.</p>
     <p>Use the weekly check to decide when to move on. If it fails, repeat the smallest failing example. Save deeper topics like V8 optimization and distributed consensus for a role that needs them.</p>
     <div class="roadmap-tools">
       <a href="#capstone-project">Project setup</a>
@@ -1083,7 +1083,7 @@ CREATE POLICY bookings_tenant_isolation ON bookings
         <li><a href="https://leetcode.com/problemset/" {{ resource_attrs }}>LeetCode Problemset</a> — solve timed in TypeScript with zero autocomplete; track time &amp; edge cases.</li>
         <li><a href="https://github.com/donnemartin/system-design-primer" {{ resource_attrs }}>System Design Primer</a> &amp; <a href="https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction" {{ resource_attrs }}>Hello Interview System Design</a> — practise explaining a design on a whiteboard.</li>
         <li><strong>Book (Select Chapters):</strong> Martin Kleppmann, <em>Designing Data-Intensive Applications</em> — read Ch. 3 (Indexes), Ch. 7 (Transactions &amp; Isolation), and Ch. 11 (Stream/Async) post-Week 4.</li>
-        <li><a href="https://www.tryexponent.com/practice" {{ resource_attrs }}>Exponent / Pramp Peer Mocks</a> — 1 live timed mock every Saturday to calibrate verbal clarity under pressure.</li>
+        <li><a href="https://www.tryexponent.com/practice" {{ resource_attrs }}>Exponent / Pramp Peer Mocks</a> — try one timed mock on the weekly review day.</li>
       </ul>
     </section>
   </div>

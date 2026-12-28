@@ -295,13 +295,11 @@ def main():
                                               f'"{label}" is a path that no '
                                               f'longer exists')
                     raw_target = m.group(2).strip()
-                    # Optional markdown title after whitespace, angle brackets.
-                    target = raw_target.split()[0].strip('\'"') \
-                        if raw_target.split() else ''
-                    if target.startswith('<'):
-                        target = target[1:]
-                        target = target.split('>')[0]
-                    target = target.strip()
+                    # An angle-delimited destination can contain literal spaces.
+                    if raw_target.startswith('<') and '>' in raw_target:
+                        target = raw_target[1:raw_target.index('>')]
+                    else:
+                        target = raw_target.split(maxsplit=1)[0].strip('\'"') if raw_target else ''
 
                     if not target or is_external(target):
                         skipped += 1
@@ -314,8 +312,8 @@ def main():
 
                     # If only a fragment (no path), the target is this file.
                     if head:
-                        head_unq = urllib.parse.unquote(head)
-                        base = head_unq.split('?', 1)[0]
+                        # Split before decoding so %3F remains part of the filename.
+                        base = urllib.parse.unquote(head.partition('?')[0])
                         resolved = os.path.normpath(
                             os.path.join(os.path.dirname(path), base))
                         if not (resolved == ROOT

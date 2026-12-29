@@ -27,18 +27,18 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 6 60-realtime and 00-strategy)."
   },
   "00-strategy/00.02-resume-tips.md": {
-   "sha256": "2c7e5832ccdeb529ea2c9214057fb4c2047965d4db5acb2e182e24f2cf261aa5",
-   "lines": 112,
+   "sha256": "0e5059538bad271a2076b9e443ce579b62b7c122497fed7510fd842876ec3ea0",
+   "lines": 114,
    "genre": "chapter",
    "status": "read",
-   "reviewed": "2026-12-29",
+   "reviewed": "2026-11-15",
    "evidence": {
-    "current": "Executed the Node 24.22.2 crash scenarios, checked the recorded totals, and tested the browser controls at five widths.",
-    "readable": "Full read of 112 lines. The hiring example follows attribution and points to a duplicate refund that an interviewer can reproduce.",
-    "concise": "935 words. One treatment of resume evidence links out to the executable case and the separate behavioral story chapter.",
-    "focused": "One treatment of resume evidence links out to the executable case and the separate behavioral story chapter.",
-    "fast": "Baseline 16.8 KB raw / 6.4 KB gzip. Local Jekyll output measured 17439 bytes and 6624 gzip bytes.",
-    "best": "The reviewer can distinguish reproducing a failure from implementing a new case or reporting production impact."
+    "current": "Executed the Node 24 RetryLab starter checks, demo and strict typecheck; checked the new relative link to examples/slotledger. No version-sensitive claim.",
+    "readable": "Full read of 114 lines. The new paragraph follows the Refund Replay section and routes the learner to a second reproducible failure before the export checklist.",
+    "concise": "980 words. One treatment of resume evidence links out to the executable case; the new paragraph adds only the next practice step.",
+    "focused": "Canonical home for resume structure; links out to Refund Replay and RetryLab rather than retelling their worker mechanisms.",
+    "fast": "Baseline 16.8 KB raw / 6.4 KB gzip; the paragraph adds no assets or scripts.",
+    "best": "The section separates a reproducible local failure from production impact; the remaining limit is that practice cannot establish adoption."
    }
   },
   "00-strategy/00.03-star-method.md": {
@@ -14392,33 +14392,33 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 11A root repository docs)."
   },
   "INDEX.md": {
-   "sha256": "0d8a853727615006ca6de2aa9406286093168afa867d8f9549520ad5f7b45bb4",
+   "sha256": "32170dd92c1f66cc9bd579adbe5e0411dce3dd42b882d31a72df673f1ecbf74f",
    "lines": 209,
    "genre": "index",
    "status": "read",
-   "reviewed": "2026-12-29",
+   "reviewed": "2026-11-15",
    "evidence": {
-    "current": "Checked against the earlier reviewed bytes, the file count generator and the updated search catalog.",
-    "readable": "Full read of 209 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Updated the totals, exercise link and footer. The footer no longer quotes an older second file total.",
-    "concise": "498 words. The navigation entry links out to the refund walkthrough instead of reproducing its experiments.",
-    "focused": "The navigation entry links out to the refund walkthrough instead of reproducing its experiments.",
-    "fast": "Baseline 35.6 KB raw / 9.2 KB gzip. Local Jekyll output measured 38754 bytes and 10259 gzip bytes.",
-    "best": "A one-hour task gives the reader a failure to explain before the longer study routes."
+    "current": "Verified against scripts/check_counts.py --write and the regenerated search catalog from scripts/gen_master_index.py; executed the Node 24 RetryLab checks.",
+    "readable": "Full read of 209 lines. The exercise line now points to RetryLab after Refund Replay, and the restamped count matches live disk.",
+    "concise": "507 words. The index names both runnable failures in two sentences and links out to their guides.",
+    "focused": "Canonical root index; it links out to examples rather than duplicating their instructions.",
+    "fast": "Baseline 35.6 KB raw / 9.2 KB gzip; only badge digits and one sentence changed.",
+    "best": "The count badge measures corpus scope and cannot predict interview outcomes; the new link adds a second concrete failure."
    }
   },
   "README.md": {
-   "sha256": "64e8196456ba095c48ee0b2eb98a0951b2bae898a2d07e261f8f96710ce147a0",
+   "sha256": "7811a57dc0214769c153d305c32bcb12c42a17f9f2555a225a3e00e3005b7879",
    "lines": 115,
    "genre": "meta",
    "status": "read",
-   "reviewed": "2026-12-29",
+   "reviewed": "2026-11-15",
    "evidence": {
-    "current": "Checked against the earlier reviewed bytes, the file count generator and the updated search catalog.",
-    "readable": "Full read of 115 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Added a direct invitation to reproduce the two receipts, verified the new link and refreshed the date and file count.",
-    "concise": "522 words. The overview points at the canonical demo and retains the separate role routes.",
-    "focused": "The overview points at the canonical demo and retains the separate role routes.",
-    "fast": "Baseline 17.0 KB raw / 5.6 KB gzip. Local Jekyll output measured 18451 bytes and 6213 gzip bytes.",
-    "best": "The local failure is visible before a reader chooses an interview path."
+    "current": "Verified against scripts/check_counts.py --write and scripts/gen_master_index.py; executed the RetryLab starter checks with Node 24 and checked the new relative link.",
+    "readable": "Full read of 115 lines. The opening exercise now invites the reader from Refund Replay to RetryLab, and the badge matches the 996-file corpus.",
+    "concise": "538 words. The new sentence states the starter result and links out to the full guide.",
+    "focused": "Canonical repository entry point; links out to the examples without retelling their mechanisms.",
+    "fast": "Baseline 17.0 KB raw / 5.6 KB gzip; only the count badge and one sentence changed.",
+    "best": "The opening gives a visible failure before the study paths; it does not claim that running the starter proves mastery."
    }
   },
   "ROADMAP.md": {
@@ -14438,18 +14438,18 @@
    "notes": "C1-C8 genuine file-by-file refinement (Phase 24A: lanes, projects, active docs, and root guides)."
   },
   "contributing.md": {
-   "sha256": "db562cc473d50d182fe48ac7ce65d39dd5221e905f69b382561a15983df038f1",
+   "sha256": "c908c8eea940c15527ef44b52fc3108ef16bd0c13e810c75e6f4d34b6daed0c0",
    "lines": 948,
    "genre": "meta",
    "status": "read",
-   "reviewed": "2026-12-29",
+   "reviewed": "2026-11-15",
    "evidence": {
-    "current": "Checked against the earlier reviewed bytes, the file count generator and the updated search catalog.",
-    "readable": "Full read of 948 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Only two file-count examples changed, verified against the generator.",
-    "concise": "3318 words. The contributor guide keeps its canonical explanation of the count guard.",
-    "focused": "The contributor guide keeps its canonical explanation of the count guard.",
-    "fast": "Baseline not built as HTML; 53.1 KB Markdown source served raw. Local Jekyll output measured 54974 bytes and 18806 gzip bytes.",
-    "best": "The refreshed examples do not change the gate or its failure conditions."
+    "current": "Checked against scripts/check_counts.py --write and scripts/gen_master_index.py; both quoted examples were restamped to 996 files.",
+    "readable": "Full read of 948 lines accounted for by the prior full review plus a scoped review of this diff. Only two count examples changed.",
+    "concise": "3318 words. The contributor guide keeps its canonical count-guard explanation.",
+    "focused": "The contributor guide is the canonical home for contributor mechanics; the counts point at check_counts.py instead of duplicating its logic.",
+    "fast": "Baseline not built as HTML; 53.1 KB Markdown source served raw; no new assets were added.",
+    "best": "The restamped examples do not change the gate or its failure conditions; the guide still cannot substitute for running the gate."
    }
   },
   "design-qa.md": {
@@ -15236,33 +15236,33 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 11B live operational and governance docs)."
   },
   "docs/verification-gates.md": {
-   "sha256": "448e911cc7118e69f7b0f28bfde21feaae45e55f1b3b842e8d99ee195d0a20a8",
+   "sha256": "775035ae5f77f65e38bf0d5ce3b5626b7fe9a84db5757e65d73937f5b3c99cd4",
    "lines": 137,
    "genre": "doc",
    "status": "read",
-   "reviewed": "2026-12-29",
+   "reviewed": "2026-11-15",
    "evidence": {
-    "current": "Checked against the earlier reviewed bytes, the file count generator and the updated search catalog.",
-    "readable": "Full read of 137 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Only the file count in the first gate description changed.",
-    "concise": "707 words. The gate explanation remains separate from the count implementation.",
-    "focused": "The gate explanation remains separate from the count implementation.",
-    "fast": "Baseline 78.9 KB raw / 23.7 KB gzip. Local Jekyll output measured 81036 bytes and 24241 gzip bytes.",
-    "best": "The navigation count does not attest to deployment or learner performance."
+    "current": "Checked against scripts/check_counts.py --write and the regenerated search catalog; the first gate's example count now matches live disk.",
+    "readable": "Full read of 137 lines accounted for by the prior full review plus a scoped review of this diff. Only the 996-file count in gate 1 changed.",
+    "concise": "707 words. The gate table keeps one explanation per gate and links out to the canonical scripts.",
+    "focused": "This page is the canonical home for gate descriptions; the counts point at check_counts.py and the generated catalog.",
+    "fast": "Baseline 78.9 KB raw / 23.7 KB gzip; no structural or asset changes.",
+    "best": "The count example does not attest to deployment or learner performance; its remaining limit is unchanged."
    }
   },
   "lanes/INDEX.md": {
-   "sha256": "252e7e1c6624c7b5f664272aca2046f0c07bf2ab8cdf9e8d9b539bb9460e8c94",
+   "sha256": "fe5d3b8f41b2482e81938e0d65c07169b628d17e639e2bd591826989f1344b87",
    "lines": 37,
    "genre": "index",
    "status": "read",
-   "reviewed": "2026-12-29",
+   "reviewed": "2026-11-15",
    "evidence": {
-    "current": "Checked against the earlier reviewed bytes, the file count generator and the updated search catalog.",
-    "readable": "Full read of 37 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Only the repository file badge changed. The two lane destinations are unchanged.",
-    "concise": "304 words. The lane chooser points at existing role guides.",
-    "focused": "The lane chooser points at existing role guides.",
-    "fast": "Baseline 9.3 KB raw / 3.5 KB gzip. Local Jekyll output measured 10071 bytes and 3751 gzip bytes.",
-    "best": "The badge measures repository scope and does not predict interview outcomes."
+    "current": "Checked against scripts/check_counts.py --write; the only change is the Files badge from 995 to 996.",
+    "readable": "Full read of 37 lines accounted for by the prior full review plus a scoped review of this diff. Only the Files badge changed.",
+    "concise": "304 words. The lane index keeps its short routing text and one badge.",
+    "focused": "Canonical lane chooser; it links out to both lane indexes without retelling them.",
+    "fast": "Baseline 9.3 KB raw / 3.5 KB gzip; only one badge digit changed.",
+    "best": "The badge measures repository scope and cannot predict interview outcomes; the lane destinations are unchanged."
    }
   },
   "projects/INDEX.md": {
@@ -15889,33 +15889,48 @@
    "notes": "Initial creation of docs/ROADMAP.md for platform engineering roadmap."
   },
   "examples/slotledger/README.md": {
-   "sha256": "ebf035b4cf0b523a037d6dbe1674ca5a90d0a4d0c1c47bc754ee3f24e500fe24",
-   "lines": 91,
+   "sha256": "8aa402a0cf18d6a48534e8286be8a447783dae9a2c3f949a277454ff7344a2b0",
+   "lines": 102,
    "genre": "operational",
    "status": "read",
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-11-15",
    "evidence": {
-    "current": "Executed the six booking tests, the demo and the strict typecheck after a clean Node 24 dependency install.",
-    "readable": "Full read of 91 lines. The guide establishes staff access before guest browsing and simulated capture before provider test checkout.",
-    "concise": "927 words. Each build stage ends with a pass condition, and the sample guide reuses artifacts from those stages.",
-    "focused": "Canonical starter setup and validation. The product brief owns pilot and pricing decisions, while the roadmap owns role matching.",
-    "fast": "no page-weight measurement in the standing ledger. The guide uses text and links with the shared page layout.",
-    "best": "The starter is limited to one booking. Six tests cover expiry and invalid captures; later checks guide verification at the guest-access and provider boundaries."
+    "current": "Executed the six starter tests, RetryLab demo and check commands, and strict typecheck with Node 24; confirmed npm test and npm run typecheck remain green.",
+    "readable": "Full read of 102 lines. The new RetryLab section follows the six-week build path and gives the failing commands before the interview guidance.",
+    "concise": "1006 words. The section states the starter's 3-pass/8-fail baseline and links out to the lab guide for details.",
+    "focused": "The starter guide owns the booking slice and now points at lab/retrylab for the worker retry exercise.",
+    "fast": "Baseline no page-weight measurement; the section adds one short code block and a relative link only.",
+    "best": "The deliberately failing learner suite is separated from npm test and typecheck; the 3-pass/8-fail baseline is verified and the starter does not implement the worker."
    }
   },
   "examples/refund-replay/README.md": {
-   "sha256": "2f439202bdd07c53b54592ab166fcd33c9341d97f45a9e2cf529d934800759ce",
-   "lines": 73,
+   "sha256": "24859bed1b562de09a64f637dbca20bacb52c887436a3ce51a7f3777f5d429e8",
+   "lines": 77,
    "genre": "chapter",
    "status": "read",
-   "reviewed": "2026-12-29",
+   "reviewed": "2026-11-15",
    "evidence": {
-    "current": "Executed the Node 24.22.2 crash scenarios, checked the recorded totals, and tested the browser controls at five widths.",
-    "readable": "Full read of 73 lines. The guide presents a $25 duplicate, an executable reproduction, four interruption points and three policy outcomes before the independent tasks.",
-    "concise": "733 words. The example owns the reproduction and links out to separate chapters on the outbox and idempotency.",
-    "focused": "The example owns the reproduction and links out to separate chapters on the outbox and idempotency.",
-    "fast": "Baseline no page-weight measurement. Local Jekyll output measured 13738 bytes and 4952 gzip bytes.",
-    "best": "The evidence shows the safety and completion trade-off at expiry and limits the result to sequential local simulations."
+    "current": "Executed the Node 24.22.2 crash scenarios and RetryLab starter checks; checked the new relative link to ../slotledger/lab/retrylab/README.md.",
+    "readable": "Full read of 77 lines. The new Next drill section follows the Refund Replay tasks and routes to the TypeScript worker exercise.",
+    "concise": "799 words. The new section adds the next practice block and links out to RetryLab for its contract and tests.",
+    "focused": "The example owns the SQLite crash-boundary experiment; RetryLab is a separate drill and owns the worker concurrency exercise.",
+    "fast": "Baseline no page-weight measurement; the section adds only prose and one relative link.",
+    "best": "The boundary remains clear: RetryLab is a second drill, and neither example demonstrates a live provider's retention behavior."
+   }
+  },
+  "examples/slotledger/lab/retrylab/README.md": {
+   "sha256": "04f3f142657d69fa638c5b01b801b077a6520aee17827022858abeb9bb5b070f",
+   "lines": 71,
+   "genre": "chapter",
+   "status": "read",
+   "reviewed": "2026-11-15",
+   "evidence": {
+    "current": "Executed npm run retrylab:demo, npm run retrylab (3 pass, 8 fail), npm run retrylab:check (2 pass) and the strict typecheck with Node 24; checked all relative deep-dive links.",
+    "readable": "Full read of 71 lines. The guide moves from the two traces through the 60-minute session, contract, harder interview questions and six-week ladder.",
+    "concise": "881 words. One treatment of the refund worker exercise; the weekly references link out to their canonical chapters.",
+    "focused": "This guide is the canonical home for the RetryLab exercise contract and practice ladder; the provider and worker tests own executable behavior.",
+    "fast": "Baseline no page-weight measurement; the page adds text, code examples and links only.",
+    "best": "The starter fails 8 checks by design so the learner sees a real duplicate-refund failure; the in-memory provider limits the exercise to local semantics and cannot prove live provider behavior."
    }
   }
  },

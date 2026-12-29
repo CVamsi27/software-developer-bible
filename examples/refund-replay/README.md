@@ -62,6 +62,10 @@ Start from the [tests](replay.test.mjs). Keep the counterexample that produces t
 
 Share the exact change you made, a test that fails without it and one observed result. Credit the starting example. Keep local results separate from production impact, customer adoption or claims of exactly-once delivery.
 
+## Next drill: RetryLab
+
+The [SlotLedger starter](../slotledger/lab/retrylab/README.md) carries the same failure into a TypeScript worker exercise called RetryLab. One refund produces two receipts after a timeout; the faulty starter passes 3 checks and fails 8. Use it for a second practice block after you can explain why the retry key expires at hour 24 here. RetryLab adds simultaneous deliveries, tenant-local identifiers, payload conflicts and a restart with no shared memory.
+
 ## Scope and further reading
 
 This model exercises real process exits, transactions and file recovery. It simulates the queue, provider and passage of time. The provider runs inside the worker process with an independent database, so a crash during its transaction also kills the provider code. There is no remote network, live payment, simultaneous delivery, clock skew or completed reconciliation service here.

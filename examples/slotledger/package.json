@@ -9,6 +9,9 @@
   "scripts": {
     "demo": "node src/demo.ts",
     "test": "node --test test/booking.test.ts",
+    "retrylab": "node --test --test-reporter=spec lab/retrylab/lab.test.ts",
+    "retrylab:demo": "node lab/retrylab/demo.ts",
+    "retrylab:check": "node --test lab/retrylab.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

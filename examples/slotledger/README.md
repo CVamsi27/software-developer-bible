@@ -82,6 +82,17 @@ Money is stored in integer paise. Time is passed as milliseconds so tests can ex
 
 **Pass when** a second person can run the workflow, the payment results agree with the provider log, and you have evidence to decide whether to run a paid pilot.
 
+## RetryLab · one refund, two receipts
+
+Continue the payment-reliability thread with [RetryLab](lab/retrylab/README.md), a 60-minute technical-depth exercise included in this starter. Run it from this directory:
+
+```bash
+npm run retrylab:demo
+npm run retrylab
+```
+
+The deliberately faulty worker passes 3 checks and fails 8, so you start with a real duplicate-refund failure. `npm test` and `npm run typecheck` remain green; `npm run retrylab:check` verifies the starter state without treating the learner failures as a broken repository. Finish the worker, add a twelfth test, then defend the design with the changed-failure questions in the guide.
+
 ## Prepare a project sample for interviews
 
 Publish a synthetic demo or a short recording and one link to the relevant test or pull request. Include the setup command and a brief architecture diagram that follows a request from the browser to the database. Show one failure case, the check you used and the design decision it changed. Describe your own contribution and label fixture, provider test-mode and pilot results accurately. Check that a reviewer can open every link without seeing customer data or credentials.

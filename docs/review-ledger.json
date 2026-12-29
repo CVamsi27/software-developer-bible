@@ -27,20 +27,19 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 6 60-realtime and 00-strategy)."
   },
   "00-strategy/00.02-resume-tips.md": {
-   "sha256": "d1bd8138f98f0d57a37912cea083ac4be52221ea88e9baae4026a632d486b852",
-   "lines": 105,
+   "sha256": "3257b7af3b2005164604ed1de12c98f40f727ea797d0ff955172763c8576b89e",
+   "lines": 104,
    "genre": "chapter",
    "status": "read",
-   "reviewed": "2026-11-24",
+   "reviewed": "2026-12-29",
    "evidence": {
-    "current": "No version-sensitive claim; checked against MIT Career Advising resume guidance and 00-strategy REVISION.md resume-scope and non-percentage evidence pairs.",
-    "readable": "Full read of 105 lines (815 prose words). Rewritten with 3 concrete weak-vs-strong senior full-stack bullet rewrites, page-one hierarchy, senior scope proof, ATS parseability checklist, and common-mistakes repairs.",
-    "concise": "815 words across 105 lines. Every section adds a concrete resume construction or validation check without filler.",
-    "focused": "Canonical home for senior resume structure and tailoring; behavioral stories stay in 00.03 and personal CVs stay outside this public repo.",
-    "fast": "Measured 16.8 KB raw / 6.4 KB gzip (on the shared Jekyll shell; well under the 64 KiB gzip budget.)",
-    "best": "Gives concrete rewrite patterns and PDF copy-paste validation; remaining limit is that no resume template can replace real owned outcomes."
-   },
-   "notes": "C1-C8 genuine file-by-file refinement (Wave 6 60-realtime and 00-strategy)."
+    "current": "No version-sensitive claim. Checked against the linked strategy chapter, study sequence and retrieval questions.",
+    "readable": "Full read of 104 lines. The opening discrepancy in dates leads to a public profile comparison, example bullets and a check of the contact path.",
+    "concise": "801 words. One treatment of independent experience and attribution. Vacancy checks and behavioral stories link to their separate chapters.",
+    "focused": "One treatment of independent experience and attribution. Vacancy checks and behavioral stories link to their separate chapters.",
+    "fast": "Ledger baseline 16.8 KB raw / 6.4 KB gzip. Local Jekyll build measured 16432 bytes and 6214 gzip bytes.",
+    "best": "The exercise separates code authorship from reporting a bug and does not infer employer interest from profile visits."
+   }
   },
   "00-strategy/00.03-star-method.md": {
    "sha256": "f236c710e1160d5eb80d3313b0e93f4c8bf325c434bcd8287534e9cc902bfcaa",
@@ -91,36 +90,34 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 6 60-realtime and 00-strategy)."
   },
   "00-strategy/INDEX.md": {
-   "sha256": "edc481f1662c62af26b813b89c6fac41ac17ed7b69e86450db182d553f0a4fc3",
+   "sha256": "a23d9196e2d765e563001bbd43e186030b53f6d0fcf7249b4a95242ffd0104dc",
    "lines": 57,
    "genre": "index",
    "status": "read",
-   "reviewed": "2026-11-24",
+   "reviewed": "2026-12-29",
    "evidence": {
-    "current": "No version-sensitive claim; study-time badge and section total restamped from live disk by scripts/read_time.py on 2026-11-23.",
-    "readable": "Full read of 57 lines (255 prose words). Section flow matches all five updated strategy chapters and separate revision companion.",
-    "concise": "255 words across 57 lines. Compact navigation map with zero duplicated chapter explanations.",
-    "focused": "Canonical index for 00-strategy; chapter mechanisms remain in 00.01-00.05 and revision in REVISION.md.",
-    "fast": "Measured 10.6 KB raw / 3.7 KB gzip (on the shared Jekyll shell; well under the 64 KiB gzip budget.)",
-    "best": "Sets the strategy reading sequence; does not substitute for practicing the chapters or verifying employer terms."
-   },
-   "notes": "C1-C8 genuine file-by-file refinement (Wave 6 60-realtime and 00-strategy)."
+    "current": "No version-sensitive claim. Checked against the linked strategy chapter, study sequence and retrieval questions.",
+    "readable": "Full read of 57 lines. The role search now leads to a cross-check of the resume, profile and portfolio before communication and story practice.",
+    "concise": "255 words. The index points at the canonical resume chapter for the decisions about dates and attribution.",
+    "focused": "The index points at the canonical resume chapter for the decisions about dates and attribution.",
+    "fast": "Ledger baseline 10.6 KB raw / 3.7 KB gzip. Local Jekyll build measured 11359 bytes and 4004 gzip bytes.",
+    "best": "The new outcome identifies what to compare. The remaining check of work eligibility belongs to the real opening."
+   }
   },
   "00-strategy/REVISION.md": {
-   "sha256": "49d18db2a5c442a4ec051ee933ced66f2b5a9bf95881d91163e5e62429ea12a2",
-   "lines": 89,
+   "sha256": "7d23b316caca17d3ce34b04a21ac1209ac5d69c9a585dc51c1f05b415af76e2a",
+   "lines": 101,
    "genre": "revision",
    "status": "read",
-   "reviewed": "2026-11-24",
+   "reviewed": "2026-12-29",
    "evidence": {
-    "current": "Every prompt was checked against its source-chapter link; the prompts cover the authority, funding, equity and tooling sections.",
-    "readable": "Full read of 89 lines (731 prose words) prompts are grouped by source chapter and each answer states a mechanism before a boundary.",
-    "concise": "731 words across 89 lines. questions are fresh-worded and answers avoid restating the chapter examples.",
-    "focused": "Revision companion; it points at source chapters and adds no new teaching.",
-    "fast": "Measured 12.5 KB raw / 4.5 KB gzip (the shared Jekyll shell is included.)",
-    "best": "Retrieval practice cannot replace source reading; the opening says to close the chapters first and return when reasoning is incomplete."
-   },
-   "notes": "C1-C8 genuine file-by-file refinement (Wave 6 60-realtime and 00-strategy)."
+    "current": "No version-sensitive claim. Checked against the linked strategy chapter, study sequence and retrieval questions.",
+    "readable": "Full read of 101 lines. Three added questions test an ended project, a maintainer-authored fix and a visit without a reply. Existing role and offer questions stay in place.",
+    "concise": "888 words. The source-linked questions test recall and leave the complete walkthrough in the canonical resume chapter.",
+    "focused": "The source-linked questions test recall and leave the complete walkthrough in the canonical resume chapter.",
+    "fast": "Ledger baseline 12.5 KB raw / 4.5 KB gzip. Local Jekyll build measured 14248 bytes and 5150 gzip bytes.",
+    "best": "A reader can check attribution and explain the limit of a visit count before sending a message."
+   }
   },
   "10-frontend/10.1-javascript/01-execution-and-scope/10.1.1.01-execution-context.md": {
    "sha256": "786cc873f4fbe7efb490dedca6dcfdb0af6795c032577606d85e51b2bb6d43f7",

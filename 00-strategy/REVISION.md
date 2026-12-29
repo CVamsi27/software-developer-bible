@@ -34,6 +34,18 @@ Source: [Resume Tips for Senior Full Stack Engineers](00.02-resume-tips.md)
 
 **A:** Describe the change, scope, and observable outcome with verifiable evidence. Use counts, adoption, or a concrete before-and-after comparison if available; never invent a metric to satisfy a template.
 
+**Q:** A product is still online and someone merged a change last week. You stopped working on it months ago. Which date belongs in Experience?
+
+**A:** Use the last month you worked on it. State the independent relationship and put recent, separate contributions in their own context. Check the public download as well as the profile.
+
+**Q:** Your issue led to a fix by a maintainer. What can you show a recruiter?
+
+**A:** Link your report and the reproduction. Credit the maintainer for the patch and describe the result you observed. Keep a count of your merged changes separate from resolved reports.
+
+**Q:** Profile visits increased this week but nobody booked a call. What would you check first?
+
+**A:** Read the public page as a visitor. Look for the target role, work location, start date, one relevant example and a usable contact link. Record replies and screens separately so visits alone cannot count as progress through interviews.
+
 ## STAR Method: Complete Guide for Senior Engineers
 
 Source: [STAR Method: Complete Guide for Senior Engineers](00.03-star-method.md)

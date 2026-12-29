@@ -13,9 +13,9 @@ This section turns work evidence into clear interview explanations. Start here w
 ## Build an evidence chain
 
 | Pass | Chapter | Concrete outcome | Role priority | General importance |
-| ---- | ------------------------------------------------- | ---------------------------------------------------------------------------- | ------------- | ------------------ |
+| ---- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------- | ------------------ |
 | 0 | [Find startup roles](00.05-find-startup-roles.md) | A current opening verified at the employer's Applicant Tracking System (ATS) | Essential | Important |
-| 1 | [Resume](00.02-resume-tips.md) | A role-relevant claim you can substantiate and explain | Essential | Important |
+| 1 | [Resume](00.02-resume-tips.md) | A resume, LinkedIn entry and portfolio example with consistent dates, attribution and a clear contact route | Essential | Important |
 | 2 | [Communication](00.01-communication.md) | A technical decision with a visible problem, trade-off, and result | Essential | Important |
 | 3 | [STAR stories](00.03-star-method.md) | One incident with your own actions and credible evidence | Essential | Important |
 | 4 | [HR preparation](00.04-hr-questions.md) | Clear motivations, constraints, and offer-comparison questions | Essential | Important |

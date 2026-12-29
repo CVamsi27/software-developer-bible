@@ -45,36 +45,38 @@
     },
     {
       "path": "00-strategy/00.02-resume-tips.md",
-      "sha256": "d1bd8138f98f0d57a37912cea083ac4be52221ea88e9baae4026a632d486b852",
+      "sha256": "3257b7af3b2005164604ed1de12c98f40f727ea797d0ff955172763c8576b89e",
       "genre": "learning-or-reference",
       "status": "reviewed",
       "structure": {
         "headings": [
           "Definition",
           "First Principles",
-          "1. Turn Job Duties Into Evidence-Backed Bullets",
-          "2. Structure Page One for Fast Scanning",
-          "3. Show Senior Scope Explicitly",
-          "4. Keep Formatting Clean for Both Humans and ATS Parsers",
-          "5. Tailor From One Master Document",
+          "Describe an independent product after the work ends",
+          "Turn a duty into a change you can explain",
+          "Structure page one for a quick read",
+          "Show senior responsibility",
+          "Check the exported file",
+          "Tailor from one record",
+          "When profile views lead nowhere",
           "Common Mistakes",
           "Summary",
           "See Also",
           "References & Learn More"
         ],
-        "code_fences": 1,
+        "code_fences": 0,
         "revision_questions": 0,
         "has_summary": true,
         "has_first_principles": true
       },
       "review": {
         "path": "00-strategy/00.02-resume-tips.md",
-        "sha256": "d1bd8138f98f0d57a37912cea083ac4be52221ea88e9baae4026a632d486b852",
+        "sha256": "3257b7af3b2005164604ed1de12c98f40f727ea797d0ff955172763c8576b89e",
         "status": "reviewed",
         "reviewer": "root",
-        "reviewDate": "2026-11-24",
+        "reviewDate": "2026-12-29",
         "fullContentRead": true,
-        "notes": "Wave 6 C1-C8 refinement (2026-11-24): Full read of 105 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and version alignment.",
+        "notes": "Full read of 104 lines. The opening discrepancy in dates leads to a public profile comparison, example bullets and a check of the contact path. The exercise separates code authorship from reporting a bug and does not infer employer interest from profile visits.",
         "findings": []
       }
     },
@@ -185,7 +187,7 @@
     },
     {
       "path": "00-strategy/INDEX.md",
-      "sha256": "edc481f1662c62af26b813b89c6fac41ac17ed7b69e86450db182d553f0a4fc3",
+      "sha256": "a23d9196e2d765e563001bbd43e186030b53f6d0fcf7249b4a95242ffd0104dc",
       "genre": "learning-index",
       "status": "reviewed",
       "structure": {
@@ -204,18 +206,18 @@
       },
       "review": {
         "path": "00-strategy/INDEX.md",
-        "sha256": "edc481f1662c62af26b813b89c6fac41ac17ed7b69e86450db182d553f0a4fc3",
+        "sha256": "a23d9196e2d765e563001bbd43e186030b53f6d0fcf7249b4a95242ffd0104dc",
         "status": "reviewed",
         "reviewer": "root",
-        "reviewDate": "2026-11-24",
+        "reviewDate": "2026-12-29",
         "fullContentRead": true,
-        "notes": "Wave 6 C1-C8 refinement (2026-11-24): Full read of 57 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and version alignment.",
+        "notes": "Full read of 57 lines. The role search now leads to a cross-check of the resume, profile and portfolio before communication and story practice. The new outcome identifies what to compare. The remaining check of work eligibility belongs to the real opening.",
         "findings": []
       }
     },
     {
       "path": "00-strategy/REVISION.md",
-      "sha256": "49d18db2a5c442a4ec051ee933ced66f2b5a9bf95881d91163e5e62429ea12a2",
+      "sha256": "7d23b316caca17d3ce34b04a21ac1209ac5d69c9a585dc51c1f05b415af76e2a",
       "genre": "revision",
       "status": "reviewed",
       "structure": {
@@ -230,18 +232,18 @@
           "References"
         ],
         "code_fences": 0,
-        "revision_questions": 11,
+        "revision_questions": 14,
         "has_summary": true,
         "has_first_principles": false
       },
       "review": {
         "path": "00-strategy/REVISION.md",
-        "sha256": "49d18db2a5c442a4ec051ee933ced66f2b5a9bf95881d91163e5e62429ea12a2",
+        "sha256": "7d23b316caca17d3ce34b04a21ac1209ac5d69c9a585dc51c1f05b415af76e2a",
         "status": "reviewed",
         "reviewer": "root",
-        "reviewDate": "2026-11-24",
+        "reviewDate": "2026-12-29",
         "fullContentRead": true,
-        "notes": "Wave 6 C1-C8 refinement (2026-11-24): Full read of 89 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and version alignment.",
+        "notes": "Full read of 101 lines. Three added questions test an ended project, a maintainer-authored fix and a visit without a reply. Existing role and offer questions stay in place. A reader can check attribution and explain the limit of a visit count before sending a message.",
         "findings": []
       }
     },

@@ -10,13 +10,15 @@ permalink: /README.html
 
 [![Lanes](https://img.shields.io/badge/lanes-2-blue)](lanes/INDEX.md)
 [![Stacks](https://img.shields.io/badge/stacks-7-green)](INDEX.md)
-[![Files](https://img.shields.io/badge/files-994-orange)](INDEX.md)
+[![Files](https://img.shields.io/badge/files-995-orange)](INDEX.md)
 [![Search](https://img.shields.io/badge/search-try%20it-blueviolet)](search.html)
 [![API](https://img.shields.io/badge/corpus%20API-json-informational)](api/index.json)
 [![GoF Coverage](https://img.shields.io/badge/design%20patterns-23%2F23-success)](30-architecture/30.1-design-patterns/INDEX.md)
-[![Last Updated](https://img.shields.io/badge/last%20updated-November%202026-purple)](#)
+[![Last Updated](https://img.shields.io/badge/last%20updated-December%202026-purple)](#)
 
 ---
+
+**Try [Refund Replay](examples/refund-replay/README.md).** A $25 refund went through twice. Kill a Node.js worker at four different points, inspect two SQLite ledgers and find the case where a retry key stops protecting the customer. The offline demo includes all 24 recorded runs.
 
 ## Choose work from the confirmed interview format
 

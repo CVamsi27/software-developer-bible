@@ -27,18 +27,18 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 6 60-realtime and 00-strategy)."
   },
   "00-strategy/00.02-resume-tips.md": {
-   "sha256": "3257b7af3b2005164604ed1de12c98f40f727ea797d0ff955172763c8576b89e",
-   "lines": 104,
+   "sha256": "2c7e5832ccdeb529ea2c9214057fb4c2047965d4db5acb2e182e24f2cf261aa5",
+   "lines": 112,
    "genre": "chapter",
    "status": "read",
    "reviewed": "2026-12-29",
    "evidence": {
-    "current": "No version-sensitive claim. Checked against the linked strategy chapter, study sequence and retrieval questions.",
-    "readable": "Full read of 104 lines. The opening discrepancy in dates leads to a public profile comparison, example bullets and a check of the contact path.",
-    "concise": "801 words. One treatment of independent experience and attribution. Vacancy checks and behavioral stories link to their separate chapters.",
-    "focused": "One treatment of independent experience and attribution. Vacancy checks and behavioral stories link to their separate chapters.",
-    "fast": "Ledger baseline 16.8 KB raw / 6.4 KB gzip. Local Jekyll build measured 16432 bytes and 6214 gzip bytes.",
-    "best": "The exercise separates code authorship from reporting a bug and does not infer employer interest from profile visits."
+    "current": "Executed the Node 24.22.2 crash scenarios, checked the recorded totals, and tested the browser controls at five widths.",
+    "readable": "Full read of 112 lines. The hiring example follows attribution and points to a duplicate refund that an interviewer can reproduce.",
+    "concise": "935 words. One treatment of resume evidence links out to the executable case and the separate behavioral story chapter.",
+    "focused": "One treatment of resume evidence links out to the executable case and the separate behavioral story chapter.",
+    "fast": "Baseline 16.8 KB raw / 6.4 KB gzip. Local Jekyll output measured 17439 bytes and 6624 gzip bytes.",
+    "best": "The reviewer can distinguish reproducing a failure from implementing a new case or reporting production impact."
    }
   },
   "00-strategy/00.03-star-method.md": {
@@ -90,33 +90,33 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 6 60-realtime and 00-strategy)."
   },
   "00-strategy/INDEX.md": {
-   "sha256": "a23d9196e2d765e563001bbd43e186030b53f6d0fcf7249b4a95242ffd0104dc",
-   "lines": 57,
+   "sha256": "0cffdad8b7439d1882138824ba3638e3e89fb525b27ead493f5adfa2cdcb94d7",
+   "lines": 61,
    "genre": "index",
    "status": "read",
    "reviewed": "2026-12-29",
    "evidence": {
-    "current": "No version-sensitive claim. Checked against the linked strategy chapter, study sequence and retrieval questions.",
-    "readable": "Full read of 57 lines. The role search now leads to a cross-check of the resume, profile and portfolio before communication and story practice.",
-    "concise": "255 words. The index points at the canonical resume chapter for the decisions about dates and attribution.",
-    "focused": "The index points at the canonical resume chapter for the decisions about dates and attribution.",
-    "fast": "Ledger baseline 10.6 KB raw / 3.7 KB gzip. Local Jekyll build measured 11359 bytes and 4004 gzip bytes.",
-    "best": "The new outcome identifies what to compare. The remaining check of work eligibility belongs to the real opening."
+    "current": "Executed the Node 24.22.2 crash scenarios, checked the recorded totals, and tested the browser controls at five widths.",
+    "readable": "Full read of 61 lines. The practice paragraph places the refund exercise between the resume and communication passes.",
+    "concise": "296 words. This route points at the executable example and leaves the recovery mechanism there.",
+    "focused": "This route points at the executable example and leaves the recovery mechanism there.",
+    "fast": "Baseline 10.6 KB raw / 3.7 KB gzip. Local Jekyll output measured 11750 bytes and 4186 gzip bytes.",
+    "best": "The reader must predict a crash result and explain a failure case before presenting a repair."
    }
   },
   "00-strategy/REVISION.md": {
-   "sha256": "7d23b316caca17d3ce34b04a21ac1209ac5d69c9a585dc51c1f05b415af76e2a",
-   "lines": 101,
+   "sha256": "b0c6cc3e98d31812a23b62eeb7678bcf80dc7e843c2ab15129fec37c5724bd4c",
+   "lines": 109,
    "genre": "revision",
    "status": "read",
    "reviewed": "2026-12-29",
    "evidence": {
-    "current": "No version-sensitive claim. Checked against the linked strategy chapter, study sequence and retrieval questions.",
-    "readable": "Full read of 101 lines. Three added questions test an ended project, a maintainer-authored fix and a visit without a reply. Existing role and offer questions stay in place.",
-    "concise": "888 words. The source-linked questions test recall and leave the complete walkthrough in the canonical resume chapter.",
-    "focused": "The source-linked questions test recall and leave the complete walkthrough in the canonical resume chapter.",
-    "fast": "Ledger baseline 12.5 KB raw / 4.5 KB gzip. Local Jekyll build measured 14248 bytes and 5150 gzip bytes.",
-    "best": "A reader can check attribution and explain the limit of a visit count before sending a message."
+    "current": "Executed the Node 24.22.2 crash scenarios, checked the recorded totals, and tested the browser controls at five widths.",
+    "readable": "Full read of 109 lines. The new pair asks for the provider evidence missing from a success status and the limits of running supplied cases.",
+    "concise": "987 words. The new questions link out to the canonical experiment and keep the remaining experience and hiring questions intact.",
+    "focused": "The new questions link out to the canonical experiment and keep the remaining experience and hiring questions intact.",
+    "fast": "Baseline 12.5 KB raw / 4.5 KB gzip. Local Jekyll output measured 15005 bytes and 5425 gzip bytes.",
+    "best": "An interview answer cannot confuse supplied work with the candidate\u2019s own contribution."
    }
   },
   "10-frontend/10.1-javascript/01-execution-and-scope/10.1.1.01-execution-context.md": {
@@ -14392,36 +14392,34 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 11A root repository docs)."
   },
   "INDEX.md": {
-   "sha256": "bc9024f73f07bf1c04bed07bc90294199750bcdfaed2be400e7bea99e9ffa8ad",
-   "lines": 207,
+   "sha256": "0d8a853727615006ca6de2aa9406286093168afa867d8f9549520ad5f7b45bb4",
+   "lines": 209,
    "genre": "index",
    "status": "read",
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-29",
    "evidence": {
-    "current": "Checked against docs/verification-gates.md gate list and https://github.com/CVamsi27/software-developer-bible repository navigation. Rechecked the generated count against the current tree.",
-    "readable": "Full read of 207 lines (475 prose words); verified updated navigation links and live count restamp (993 files).",
-    "concise": "475 words after count restamp and docs/ROADMAP.md navigation update.",
-    "focused": "Owned: this is the canonical root navigation index; it links out to stack indexes rather than retelling their content.",
-    "fast": "Measured 35.6 KB raw / 9.2 KB gzip. (no separate page weight measured beyond source bytes.)",
-    "best": "Does not duplicate stack index content; its boundary is navigation only and it cannot replace reading any chapter."
-   },
-   "notes": "Verified the count-only diff from check_counts.py against the prior reviewed text."
+    "current": "Checked against the earlier reviewed bytes, the file count generator and the updated search catalog.",
+    "readable": "Full read of 209 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Updated the totals, exercise link and footer. The footer no longer quotes an older second file total.",
+    "concise": "498 words. The navigation entry links out to the refund walkthrough instead of reproducing its experiments.",
+    "focused": "The navigation entry links out to the refund walkthrough instead of reproducing its experiments.",
+    "fast": "Baseline 35.6 KB raw / 9.2 KB gzip. Local Jekyll output measured 38754 bytes and 10259 gzip bytes.",
+    "best": "A one-hour task gives the reader a failure to explain before the longer study routes."
+   }
   },
   "README.md": {
-   "sha256": "38720b8c44a14877ab561a63e6107fd8ff6e899b21d3b1a8cdd40f821518efe4",
-   "lines": 113,
+   "sha256": "64e8196456ba095c48ee0b2eb98a0951b2bae898a2d07e261f8f96710ce147a0",
+   "lines": 115,
    "genre": "meta",
    "status": "read",
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-29",
    "evidence": {
-    "current": "Checked against https://github.com/CVamsi27/software-developer-bible repository metadata and CNAME domain study.buildora.work. Rechecked the generated count against the current tree.",
-    "readable": "Full read of 113 lines (481 prose words); verified updated navigation links and live count restamp (993 files).",
-    "concise": "481 words after count restamp and docs/ROADMAP.md navigation update.",
-    "focused": "Owned: this is the canonical project landing page; it links out to stack content rather than duplicating it.",
-    "fast": "17.0 KB raw / 5.6 KB gzip; no separate page weight measured beyond source bytes.",
-    "best": "Does not retell any chapter; its boundary is orientation and it cannot substitute for reading study content."
-   },
-   "notes": "Verified the count-only diff from check_counts.py against the prior reviewed text."
+    "current": "Checked against the earlier reviewed bytes, the file count generator and the updated search catalog.",
+    "readable": "Full read of 115 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Added a direct invitation to reproduce the two receipts, verified the new link and refreshed the date and file count.",
+    "concise": "522 words. The overview points at the canonical demo and retains the separate role routes.",
+    "focused": "The overview points at the canonical demo and retains the separate role routes.",
+    "fast": "Baseline 17.0 KB raw / 5.6 KB gzip. Local Jekyll output measured 18451 bytes and 6213 gzip bytes.",
+    "best": "The local failure is visible before a reader chooses an interview path."
+   }
   },
   "ROADMAP.md": {
    "sha256": "6c570c5cb14f622d6f43a9dd99a2aa5a447f1f09b2127a0d06d7945a940015ad",
@@ -14440,20 +14438,19 @@
    "notes": "C1-C8 genuine file-by-file refinement (Phase 24A: lanes, projects, active docs, and root guides)."
   },
   "contributing.md": {
-   "sha256": "f193668b567fa061985ec2eb98d5ac36e9a3c5c09e95fd048eb50d489ed2e94f",
+   "sha256": "db562cc473d50d182fe48ac7ce65d39dd5221e905f69b382561a15983df038f1",
    "lines": 948,
    "genre": "meta",
    "status": "read",
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-29",
    "evidence": {
-    "current": "Checked against https://github.com/CVamsi27/software-developer-bible contributing conventions and AGENTS.md operating rules. Rechecked the generated count against the current tree.",
-    "readable": "Full read of 948 lines (3318 prose words); verified updated navigation links and live count restamp (993 files).",
-    "concise": "3318 words after count restamp and docs/ROADMAP.md navigation update.",
-    "focused": "Owned: this is the canonical contributor contract; it links to scripts and gates rather than restating their checks.",
-    "fast": "Measured not built as HTML; 53.1 KB Markdown source served raw. 1 KB Markdown source served raw. 1 KB Markdown source served raw. 1 KB Markdown source served raw. 1 KB Markdown source served raw.",
-    "best": "Does not retell stack content; its boundary is contribution process and it cannot replace reading any chapter."
-   },
-   "notes": "Verified the count-only diff from check_counts.py against the prior reviewed text."
+    "current": "Checked against the earlier reviewed bytes, the file count generator and the updated search catalog.",
+    "readable": "Full read of 948 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Only two file-count examples changed, verified against the generator.",
+    "concise": "3318 words. The contributor guide keeps its canonical explanation of the count guard.",
+    "focused": "The contributor guide keeps its canonical explanation of the count guard.",
+    "fast": "Baseline not built as HTML; 53.1 KB Markdown source served raw. Local Jekyll output measured 54974 bytes and 18806 gzip bytes.",
+    "best": "The refreshed examples do not change the gate or its failure conditions."
+   }
   },
   "design-qa.md": {
    "sha256": "79c264d4f4d6cac8aeca0326ef47a59c76353d71b1533ffb99e0942a4d927df7",
@@ -14696,20 +14693,19 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 11C historical reports and review ledgers)."
   },
   "docs/api-contract.md": {
-   "sha256": "b8afd4553a2c7ce048961f3df8aad8883d47386ab2ce401a8b1f38c646aa0e01",
+   "sha256": "343d7329a55da104056eeca898772f5ac0054c6d5cd757bad4d9248bbc429a9a",
    "lines": 115,
    "genre": "doc",
    "status": "read",
-   "reviewed": "2026-11-24",
+   "reviewed": "2026-12-29",
    "evidence": {
-    "current": "2026-11 repository governance/reference doc (api-contract) verified against current 34-gate tooling.",
-    "readable": "Full read of 115 lines (260 prose words) verified against C1-C8 criteria; prose, headings, and code blocks scannable.",
-    "concise": "260 words of prose after genuine file-by-file C1-C8 editorial refinement.",
-    "focused": "Canonical docs/ home for api-contract; avoids duplicating AGENTS.md or script logic.",
-    "fast": "Measured 23.5 KB raw / 5.5 KB gzip. (with verified backlinks, uniform headings, and concise prose structure.)",
-    "best": "States explicit gate boundary, failure condition, and verification limit for api-contract."
-   },
-   "notes": "Synced live read-time and counts after Phase 24B: final TypeScript AST and Node.js/Architecture prose polish."
+    "current": "Checked against the earlier reviewed bytes, the file count generator and the updated search catalog.",
+    "readable": "Full read of 115 lines accounted for by the 2026-11-24 review of unchanged text plus a scoped review of this diff. The generated total reading time increased by two minutes, with no schema or path change.",
+    "concise": "260 words. The API example stays aligned with the canonical generated chapter catalog.",
+    "focused": "The API example stays aligned with the canonical generated chapter catalog.",
+    "fast": "Baseline 23.5 KB raw / 5.5 KB gzip. Local Jekyll output measured 24653 bytes and 5788 gzip bytes.",
+    "best": "The estimate cannot establish completion or mastery."
+   }
   },
   "docs/deployment.md": {
    "sha256": "6de8af2afffaa122368c5911b71463a4109716592dbeb891418cdda639ef2e77",
@@ -15240,36 +15236,34 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 11B live operational and governance docs)."
   },
   "docs/verification-gates.md": {
-   "sha256": "54bd3fbe780c8bb866bf5f87a870cb7bc5a1ceb02454c23b2f1ec091dc563739",
+   "sha256": "448e911cc7118e69f7b0f28bfde21feaae45e55f1b3b842e8d99ee195d0a20a8",
    "lines": 137,
    "genre": "doc",
    "status": "read",
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-29",
    "evidence": {
-    "current": "Checked against scripts/verify.sh and the 34-gate enumeration in the repository. Rechecked the generated count against the current tree.",
-    "readable": "Full read of 137 lines (707 prose words); verified updated navigation links and live count restamp (993 files).",
-    "concise": "707 words after count restamp and docs/ROADMAP.md navigation update.",
-    "focused": "Owned: this is the canonical gate registry; it points at scripts rather than restating their logic.",
-    "fast": "Measured 78.9 KB raw / 23.7 KB gzip. (no separate page weight measured beyond source bytes.)",
-    "best": "Does not implement any gate; its boundary is documentation and it cannot replace running scripts/verify.sh."
-   },
-   "notes": "Verified the count-only diff from check_counts.py against the prior reviewed text."
+    "current": "Checked against the earlier reviewed bytes, the file count generator and the updated search catalog.",
+    "readable": "Full read of 137 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Only the file count in the first gate description changed.",
+    "concise": "707 words. The gate explanation remains separate from the count implementation.",
+    "focused": "The gate explanation remains separate from the count implementation.",
+    "fast": "Baseline 78.9 KB raw / 23.7 KB gzip. Local Jekyll output measured 81036 bytes and 24241 gzip bytes.",
+    "best": "The navigation count does not attest to deployment or learner performance."
+   }
   },
   "lanes/INDEX.md": {
-   "sha256": "81cd594f6776f83712a899384b9e96f21b9bf07a9905bd3c0c4ef2e250134390",
+   "sha256": "252e7e1c6624c7b5f664272aca2046f0c07bf2ab8cdf9e8d9b539bb9460e8c94",
    "lines": 37,
    "genre": "index",
    "status": "read",
-   "reviewed": "2026-12-11",
+   "reviewed": "2026-12-29",
    "evidence": {
-    "current": "Checked against https://github.com/CVamsi27/software-developer-bible lanes content and 80-lanes-abroad-full-stack stack structure. Rechecked the generated count against the current tree.",
-    "readable": "Full read of 37 lines (304 prose words); verified updated navigation links and live count restamp (993 files).",
-    "concise": "304 words after count restamp and docs/ROADMAP.md navigation update.",
-    "focused": "Owned: this is the canonical lanes navigation index; it links out to lane content rather than duplicating it.",
-    "fast": "9.3 KB raw / 3.5 KB gzip; no separate page weight measured beyond source bytes.",
-    "best": "Does not retell any lane chapter; its boundary is navigation and it cannot substitute for reading study content."
-   },
-   "notes": "Verified the count-only diff from check_counts.py against the prior reviewed text."
+    "current": "Checked against the earlier reviewed bytes, the file count generator and the updated search catalog.",
+    "readable": "Full read of 37 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Only the repository file badge changed. The two lane destinations are unchanged.",
+    "concise": "304 words. The lane chooser points at existing role guides.",
+    "focused": "The lane chooser points at existing role guides.",
+    "fast": "Baseline 9.3 KB raw / 3.5 KB gzip. Local Jekyll output measured 10071 bytes and 3751 gzip bytes.",
+    "best": "The badge measures repository scope and does not predict interview outcomes."
+   }
   },
   "projects/INDEX.md": {
    "sha256": "b368400e3dd171971a9f9def4cec0449faa10ab8db4b64b33bf74a4badb5f377",
@@ -15907,6 +15901,21 @@
     "focused": "Canonical starter setup and validation. The product brief owns pilot and pricing decisions, while the roadmap owns role matching.",
     "fast": "no page-weight measurement in the standing ledger. The guide uses text and links with the shared page layout.",
     "best": "The starter is limited to one booking. Six tests cover expiry and invalid captures; later checks guide verification at the guest-access and provider boundaries."
+   }
+  },
+  "examples/refund-replay/README.md": {
+   "sha256": "2f439202bdd07c53b54592ab166fcd33c9341d97f45a9e2cf529d934800759ce",
+   "lines": 73,
+   "genre": "chapter",
+   "status": "read",
+   "reviewed": "2026-12-29",
+   "evidence": {
+    "current": "Executed the Node 24.22.2 crash scenarios, checked the recorded totals, and tested the browser controls at five widths.",
+    "readable": "Full read of 73 lines. The guide presents a $25 duplicate, an executable reproduction, four interruption points and three policy outcomes before the independent tasks.",
+    "concise": "733 words. The example owns the reproduction and links out to separate chapters on the outbox and idempotency.",
+    "focused": "The example owns the reproduction and links out to separate chapters on the outbox and idempotency.",
+    "fast": "Baseline no page-weight measurement. Local Jekyll output measured 13738 bytes and 4952 gzip bytes.",
+    "best": "The evidence shows the safety and completion trade-off at expiry and limits the result to sequential local simulations."
    }
   }
  },

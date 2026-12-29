@@ -2,7 +2,7 @@
 [![Section](https://img.shields.io/badge/section-Interview%20Strategy-blue)](#)
 [![Category](https://img.shields.io/badge/category-Reference-lightgrey)](#)
 [![Tags](https://img.shields.io/badge/tags-revision%20%C2%B7%20retrieval--practice-lightgrey)](#)
-[![Read time](https://img.shields.io/badge/read--time-2_min-informational)](#)
+[![Read time](https://img.shields.io/badge/read--time-3_min-informational)](#)
 [![Role priority](https://img.shields.io/badge/role--priority-Essential-brightgreen)](../docs/topic-importance.md)
 [![General importance](https://img.shields.io/badge/general--importance-Important-blue)](../docs/topic-importance.md)
 
@@ -45,6 +45,14 @@ Source: [Resume Tips for Senior Full Stack Engineers](00.02-resume-tips.md)
 **Q:** Profile visits increased this week but nobody booked a call. What would you check first?
 
 **A:** Read the public page as a visitor. Look for the target role, work location, start date, one relevant example and a usable contact link. Record replies and screens separately so visits alone cannot count as progress through interviews.
+
+**Q:** A demo shows a successful retry. What evidence would expose a second refund?
+
+**A:** Compare the provider's receipts and total with the single refund request. In [Refund Replay](../examples/refund-replay/README.md), a saved success can coexist with two receipts. Show both observations and name the exact crash boundary.
+
+**Q:** You ran all the supplied cases and the tests passed. What have you demonstrated?
+
+**A:** You reproduced the example. To demonstrate independent engineering, keep a prediction, a new failure or constraint, your own change and a test that distinguishes the old behavior from the new one. Explain where the result stops applying.
 
 ## STAR Method: Complete Guide for Senior Engineers
 

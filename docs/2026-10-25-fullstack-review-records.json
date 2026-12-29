@@ -14,12 +14,12 @@
     },
     {
       "path": "00-strategy/00.02-resume-tips.md",
-      "sha256": "3257b7af3b2005164604ed1de12c98f40f727ea797d0ff955172763c8576b89e",
+      "sha256": "2c7e5832ccdeb529ea2c9214057fb4c2047965d4db5acb2e182e24f2cf261aa5",
       "status": "reviewed",
-      "reviewer": "root",
+      "reviewer": "Codex",
       "reviewDate": "2026-12-29",
       "fullContentRead": true,
-      "notes": "Full read of 104 lines. The opening discrepancy in dates leads to a public profile comparison, example bullets and a check of the contact path. The exercise separates code authorship from reporting a bug and does not infer employer interest from profile visits.",
+      "notes": "Full read of 112 lines. The hiring example follows attribution and points to a duplicate refund that an interviewer can reproduce. The reviewer can distinguish reproducing a failure from implementing a new case or reporting production impact.",
       "findings": []
     },
     {
@@ -54,22 +54,22 @@
     },
     {
       "path": "00-strategy/INDEX.md",
-      "sha256": "a23d9196e2d765e563001bbd43e186030b53f6d0fcf7249b4a95242ffd0104dc",
+      "sha256": "0cffdad8b7439d1882138824ba3638e3e89fb525b27ead493f5adfa2cdcb94d7",
       "status": "reviewed",
-      "reviewer": "root",
+      "reviewer": "Codex",
       "reviewDate": "2026-12-29",
       "fullContentRead": true,
-      "notes": "Full read of 57 lines. The role search now leads to a cross-check of the resume, profile and portfolio before communication and story practice. The new outcome identifies what to compare. The remaining check of work eligibility belongs to the real opening.",
+      "notes": "Full read of 61 lines. The practice paragraph places the refund exercise between the resume and communication passes. The reader must predict a crash result and explain a failure case before presenting a repair.",
       "findings": []
     },
     {
       "path": "00-strategy/REVISION.md",
-      "sha256": "7d23b316caca17d3ce34b04a21ac1209ac5d69c9a585dc51c1f05b415af76e2a",
+      "sha256": "b0c6cc3e98d31812a23b62eeb7678bcf80dc7e843c2ab15129fec37c5724bd4c",
       "status": "reviewed",
-      "reviewer": "root",
+      "reviewer": "Codex",
       "reviewDate": "2026-12-29",
       "fullContentRead": true,
-      "notes": "Full read of 101 lines. Three added questions test an ended project, a maintainer-authored fix and a visit without a reply. Existing role and offer questions stay in place. A reader can check attribution and explain the limit of a visit count before sending a message.",
+      "notes": "Full read of 109 lines. The new pair asks for the provider evidence missing from a success status and the limits of running supplied cases. An interview answer cannot confuse supplied work with the candidate’s own contribution.",
       "findings": []
     },
     {
@@ -10101,22 +10101,22 @@
     },
     {
       "path": "INDEX.md",
-      "sha256": "bc9024f73f07bf1c04bed07bc90294199750bcdfaed2be400e7bea99e9ffa8ad",
+      "sha256": "0d8a853727615006ca6de2aa9406286093168afa867d8f9549520ad5f7b45bb4",
       "status": "reviewed",
-      "reviewer": "root",
-      "reviewDate": "2026-12-11",
+      "reviewer": "Codex",
+      "reviewDate": "2026-12-29",
       "fullContentRead": true,
-      "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 207 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md. 2026-12-11: Verified generated corpus count change against the prior reviewed text.",
+      "notes": "Full read of 209 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Updated the totals, exercise link and footer. The footer no longer quotes an older second file total. A one-hour task gives the reader a failure to explain before the longer study routes.",
       "findings": []
     },
     {
       "path": "README.md",
-      "sha256": "38720b8c44a14877ab561a63e6107fd8ff6e899b21d3b1a8cdd40f821518efe4",
+      "sha256": "64e8196456ba095c48ee0b2eb98a0951b2bae898a2d07e261f8f96710ce147a0",
       "status": "reviewed",
-      "reviewer": "root",
-      "reviewDate": "2026-12-11",
+      "reviewer": "Codex",
+      "reviewDate": "2026-12-29",
       "fullContentRead": true,
-      "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 113 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md. 2026-12-11: Verified generated corpus count change against the prior reviewed text.",
+      "notes": "Full read of 115 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Added a direct invitation to reproduce the two receipts, verified the new link and refreshed the date and file count. The local failure is visible before a reader chooses an interview path.",
       "findings": []
     },
     {
@@ -10131,12 +10131,12 @@
     },
     {
       "path": "contributing.md",
-      "sha256": "f193668b567fa061985ec2eb98d5ac36e9a3c5c09e95fd048eb50d489ed2e94f",
+      "sha256": "db562cc473d50d182fe48ac7ce65d39dd5221e905f69b382561a15983df038f1",
       "status": "reviewed",
-      "reviewer": "root",
-      "reviewDate": "2026-12-11",
+      "reviewer": "Codex",
+      "reviewDate": "2026-12-29",
       "fullContentRead": true,
-      "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 948 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md. 2026-12-11: Verified generated corpus count change against the prior reviewed text.",
+      "notes": "Full read of 948 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Only two file-count examples changed, verified against the generator. The refreshed examples do not change the gate or its failure conditions.",
       "findings": []
     },
     {
@@ -10296,12 +10296,12 @@
     },
     {
       "path": "docs/api-contract.md",
-      "sha256": "b8afd4553a2c7ce048961f3df8aad8883d47386ab2ce401a8b1f38c646aa0e01",
+      "sha256": "343d7329a55da104056eeca898772f5ac0054c6d5cd757bad4d9248bbc429a9a",
       "status": "reviewed",
-      "reviewer": "root",
-      "reviewDate": "2026-11-24",
+      "reviewer": "Codex",
+      "reviewDate": "2026-12-29",
       "fullContentRead": true,
-      "notes": "Phase 24B: final TypeScript AST and Node.js/Architecture prose polish count/read-time sync (2026-11-24): Full read of 115 lines. Updated generated counts/read-time navigation after Phase 24B: final TypeScript AST and Node.js/Architecture prose polish.",
+      "notes": "Full read of 115 lines accounted for by the 2026-11-24 review of unchanged text plus a scoped review of this diff. The generated total reading time increased by two minutes, with no schema or path change. The estimate cannot establish completion or mastery.",
       "findings": [],
       "metadataReview": {
         "previousReviewedSha256": "48780da8ce4f3fd3468b51ff2f7e0654bc40de383d3d001428b95d4179abb985",
@@ -10653,22 +10653,22 @@
     },
     {
       "path": "docs/verification-gates.md",
-      "sha256": "54bd3fbe780c8bb866bf5f87a870cb7bc5a1ceb02454c23b2f1ec091dc563739",
+      "sha256": "448e911cc7118e69f7b0f28bfde21feaae45e55f1b3b842e8d99ee195d0a20a8",
       "status": "reviewed",
-      "reviewer": "root",
-      "reviewDate": "2026-12-11",
+      "reviewer": "Codex",
+      "reviewDate": "2026-12-29",
       "fullContentRead": true,
-      "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 137 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md. 2026-12-11: Verified generated corpus count change against the prior reviewed text.",
+      "notes": "Full read of 137 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Only the file count in the first gate description changed. The navigation count does not attest to deployment or learner performance.",
       "findings": []
     },
     {
       "path": "lanes/INDEX.md",
-      "sha256": "81cd594f6776f83712a899384b9e96f21b9bf07a9905bd3c0c4ef2e250134390",
+      "sha256": "252e7e1c6624c7b5f664272aca2046f0c07bf2ab8cdf9e8d9b539bb9460e8c94",
       "status": "reviewed",
-      "reviewer": "root",
-      "reviewDate": "2026-12-11",
+      "reviewer": "Codex",
+      "reviewDate": "2026-12-29",
       "fullContentRead": true,
-      "notes": "Count restamp & roadmap link sync (2026-12-07): Full read of 37 lines. Hash re-pinned after restamping repository count (993 files) and linking docs/ROADMAP.md. 2026-12-11: Verified generated corpus count change against the prior reviewed text.",
+      "notes": "Full read of 37 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Only the repository file badge changed. The two lane destinations are unchanged. The badge measures repository scope and does not predict interview outcomes.",
       "findings": []
     },
     {
@@ -11040,6 +11040,16 @@
       "fullContentRead": true,
       "notes": "Platform & engineering roadmap authored (2026-12-07): Full read of 78 lines. Covers security hygiene, corpus freshness, reader UX/API contracts, and browser/ledger quality checks.",
       "findings": []
+    },
+    {
+      "path": "examples/refund-replay/README.md",
+      "status": "reviewed",
+      "fullContentRead": true,
+      "findings": [],
+      "sha256": "2f439202bdd07c53b54592ab166fcd33c9341d97f45a9e2cf529d934800759ce",
+      "reviewDate": "2026-12-29",
+      "reviewer": "Codex",
+      "notes": "Full read of 73 lines. The guide presents a $25 duplicate, an executable reproduction, four interruption points and three policy outcomes before the independent tasks. The evidence shows the safety and completion trade-off at expiry and limits the result to sequential local simulations."
     }
   ]
 }

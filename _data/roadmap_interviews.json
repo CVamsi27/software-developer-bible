@@ -4,7 +4,7 @@
     "focus": "Scoping a real pilot before building",
     "question": "A music school agrees to try your trial-booking workflow for 14 days. What would you ask in the first call, and what would you refuse to build before their first booking?",
     "followUp": "The owner already uses a spreadsheet and WhatsApp. What would make it worth switching for one paid trial?",
-    "evidence": "State the pilot user, the current workflow you observed, one constraint you changed in the product, and the first real action with a date. Show the booking-rule tests you rely on. Distinguish real conversations from assumptions.",
+    "evidence": "Describe who handles bookings, how they resolve late payments and which assumption you would test first. Show a boundary test. State whether you have spoken with staff and give the next step with a date.",
     "reading": "70-interview-toolkit/70.1-behavioral/70.1.03-judgment-calls-ambiguity.html",
     "label": "Making decisions under uncertainty"
   },
@@ -22,7 +22,7 @@
     "focus": "Onboarding a school without exposing bookings",
     "question": "Two schools want one staff dashboard. How would you add shared staff access without exposing bookings, and what would you verify before the pilot school signs in?",
     "followUp": "One school revokes access while a staff member is signed in. What happens on the next request, and what do you tell the school?",
-    "evidence": "Trace one request from identity to the database in ASP.NET Core or Node.js. Compare where to check membership. Show an allowed request, tests for a different school, another customer and revoked access, and one onboarding friction the pilot surfaced.",
+    "evidence": "Trace a request from identity to the database in ASP.NET Core or Node.js. Show one allowed request, then tests for a different school, another customer and revoked access. Discuss a problem found in onboarding or rehearsal.",
     "reading": "20-backend/20.5-security/01-auth/20.5.1.09-rbac-abac.html",
     "label": "Roles and resource ownership"
   },
@@ -49,7 +49,7 @@
     "focus": "Publishing a launch case study with real numbers",
     "question": "The pilot school tried your workflow and one payment exception is still unresolved. What do you publish, what do you say in interviews, and what must you not claim?",
     "followUp": "A recruiter asks how many users you had and what broke. Give the 90-second answer for a real pilot or for a rehearsal if you had no users yet.",
-    "evidence": "Name user count and real usage precisely, separate local fixture, provider test-mode and real-pilot results, explain one failure and fix with evidence, and state the pilot paid, continue or stop decision honestly. Distinguish your own work from the team’s.",
+    "evidence": "Separate prototype testers, live bookings and paid invoices. Explain one failure and fix with a test. State what remains unresolved and whether the school agreed to continue, declined or has yet to decide.",
     "reading": "50-quality/50.4-production-engineering/50.4.04-production-readiness-reviews.html",
     "label": "Production readiness reviews"
   }

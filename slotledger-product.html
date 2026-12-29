@@ -13,6 +13,7 @@ title: SlotLedger
   <nav class="slotledger-links" aria-label="SlotLedger brief">
     <a href="#try-it">Interactive demo</a>
     <a href="#pilot-scope">Pilot scope</a>
+    <a href="#launch-loop">Launch loop</a>
     <a href="#revenue-test">Revenue test</a>
     <a href="#build-order">Build order</a>
     <a href="examples/slotledger/README.html">Starter guide</a>
@@ -121,21 +122,29 @@ title: SlotLedger
     <li>Continue if at least 16 of 20 intended bookings confirm without staff intervention, every captured payment is accounted for, and at least one owner pays the first invoice. If time matching or payment follow-up dominates the failures, fix that workflow before adding another segment.</li>
   </ol>
 
+  {% assign roadmap = site.data.six_week_roadmap %}
+  {% assign start = roadmap.startDate | append: " 12:00:00" | date: "%s" | plus: 0 %}
+  {% assign duration = roadmap.weeks.size | times: 604800 | minus: 86400 %}
+  <h2 id="launch-loop">Test the workflow with a school</h2>
+  <p>The six weeks run from <strong>{{ start | date: "%A %-d %B %Y" }}</strong> to <strong>{{ start | plus: duration | date: "%A %-d %B %Y" }}</strong>. Start with a <a href="dedicated-roadmap.html#launch-week-1">short invitation</a> and one question about a late payment. Give a willing staff member a demo with fictional data before discussing a paid pilot.</p>
+  <p>{{ roadmap.launch.truth | escape }}</p>
+  <p>The study calendar ends independently of the pilot. If the <a href="#revenue-test">14-day and 20-attempt thresholds</a> are still pending, publish an interim result and schedule the next review. A test checkout does not count toward those attempts.</p>
+
   <h2 id="build-order">Build one workflow across six weeks</h2>
-  <p>Start with the <a href="examples/slotledger/README.html">runnable starter and step-by-step validation guide</a>. Run <code>npm test</code> in <code>examples/slotledger</code> to check the booking rules before adding a browser or database.</p>
+  <p>Open the <a href="dedicated-roadmap.html#day-{{ roadmap.startDate }}">first session</a> for the full SlotLedger lab or use the <a href="examples/slotledger/README.html">standalone starter</a>. Each week pairs an engineering test with a question for a school.</p>
   <table>
-    <thead><tr><th>Week</th><th>What the school can try</th></tr></thead>
+    <thead><tr><th>Week and lab</th><th>Try with a school</th><th>Show in an interview</th></tr></thead>
     <tbody>
-      <tr><td><a href="dedicated-roadmap.html#slotledger-week-1">1 · Booking rules</a></td><td>Predict the outcome for an on-time payment, an expired hold, and a late payment.</td></tr>
-      <tr><td><a href="dedicated-roadmap.html#slotledger-week-2">2 · Mobile booking</a></td><td>Open a sample booking link and pick a date and time. Observe a slow response and recover from an error.</td></tr>
-      <tr><td><a href="dedicated-roadmap.html#slotledger-week-3">3 · Staff workspace</a></td><td>Sign in, create slots for a trial lesson, and confirm that records from a second school stay isolated.</td></tr>
-      <tr><td><a href="dedicated-roadmap.html#slotledger-week-4">4 · Safe availability</a></td><td>Open the last slot on two phones and prove only one can hold it.</td></tr>
-      <tr><td><a href="dedicated-roadmap.html#slotledger-week-5">5 · Checkout and exceptions</a></td><td>Walk through the hosted test checkout and resolve a simulated late payment from the staff queue.</td></tr>
-      <tr><td><a href="dedicated-roadmap.html#slotledger-week-6">6 · Pilot rehearsal</a></td><td>Set up a school, rehearse a booking and refund, and walk through outage recovery with a second person.</td></tr>
+      {% for week in roadmap.weeks %}
+      <tr>
+        <td><a href="dedicated-roadmap.html#slotledger-week-{{ week.number }}">{{ week.number }} · {{ week.lab.title | escape }}</a></td>
+        <td><a href="dedicated-roadmap.html#launch-week-{{ week.number }}">Week {{ week.number }} checklist</a> · {{ week.launch.goal | escape }}</td>
+        <td>{{ week.hiring.artifact | escape }}</td>
+      </tr>
+      {% endfor %}
     </tbody>
   </table>
-  <p>Prove tenant isolation with the lab’s authenticated API. Then add guest booking with scoped access to one booking and test that the holder can return from checkout or reload without a staff login. Use the hosted provider’s test mode for the product rehearsal after the local payment simulator passes.</p>
-  <p>Use <a href="dedicated-roadmap.html#capstone-project">the engineering labs</a> for implementation and test design. Keep the first customer’s workflow and constraints in the product README, along with the demo, setup commands and verified pilot results.</p>
+  <p>Prove tenant isolation with the authenticated API before granting staff access. Scope guest access to one booking and test that the holder can return from checkout or reload without a staff login. Use provider test mode for the study exercises.</p>
   <h3 id="show-the-work">Show the work in an interview</h3>
   <p>Keep a shareable demo with fictional data. In a short walkthrough, show the parent booking a trial, then show how staff resolve one payment exception. Open the test that verifies the failure path and explain the decision you made. Report measured pilot outcomes only after a school has used the workflow.</p>
   <p><a href="examples/slotledger/README.html#prepare-a-project-sample-for-interviews">Prepare your project sample</a> · <a href="dedicated-roadmap.html#role-match">Choose evidence for a role</a></p>

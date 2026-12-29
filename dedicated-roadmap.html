@@ -20,6 +20,7 @@ title: Six-week full-stack roadmap
       <a href="{{ roadmap.product.path }}" {{ resource_attrs }}>SlotLedger demo</a>
       <a href="examples/slotledger/README.html#run-the-first-slice" {{ resource_attrs }}>Starter guide</a>
       <a href="#daily-loop">How to use this plan</a>
+      <a href="#launch-loop">Try it with a school</a>
       <a href="#actual-interview-questions">Interview prep</a>
     </div>
   </header>
@@ -39,6 +40,22 @@ title: Six-week full-stack roadmap
       <button type="button" class="roadmap-pill-btn" data-view-toggle aria-pressed="false" hidden>Show all 6 weeks</button>
     </div>
   </div>
+
+  {% if roadmap.launch %}
+  <section class="roadmap-launch" id="launch-loop" aria-labelledby="launch-loop-title">
+    <p class="dedicated-card-kicker">{{ roadmap.launch.kicker | escape }}</p>
+    <h2 id="launch-loop-title">{{ roadmap.launch.title | escape }}</h2>
+    <p>{{ roadmap.launch.summary | escape }}</p>
+    <ol class="roadmap-launch-steps">
+      {% for step in roadmap.launch.steps %}
+      <li><strong>{{ step.label | escape }}</strong> {{ step.detail | escape }}</li>
+      {% endfor %}
+    </ol>
+    <p class="roadmap-outcome"><strong>By {{ roadmap_end | date: "%-d %B" }}</strong> {{ roadmap.launch.done | escape }}</p>
+    <p class="roadmap-outcome"><strong>What counts</strong> {{ roadmap.launch.truth | escape }}</p>
+    <a class="roadmap-action" href="#day-{{ roadmap.startDate }}">Start Day 1 · {{ start | date: "%a %-d %b" }}</a>
+  </section>
+  {% endif %}
 
   <nav id="six-week-overview" class="roadmap-nav" aria-label="Choose a week">
     {% for week in roadmap.weeks %}
@@ -97,6 +114,8 @@ title: Six-week full-stack roadmap
           {% if weekday == "0" %}
           <div class="roadmap-rest" id="day-{{ date | date: '%Y-%m-%d' }}">{{ stamp }}<span>Day off</span></div>
           {% else %}
+          {% comment %}The standalone lab has its rest day second. Map by session order so Sunday stays free here.{% endcomment %}
+          {% assign lab_day = week.number | minus: 1 | times: 7 | plus: roadmap.product.labDays[workday] %}
           {% if workday == plan.sessions.size %}
           {% assign title = "Review and rehearse" %}
           {% assign task = plan.review %}
@@ -124,6 +143,7 @@ title: Six-week full-stack roadmap
                 </li>
                 <li>
                   <span class="roadmap-step-label">Drill &amp; mock</span>
+                  <p class="roadmap-task-copy">In the full SlotLedger repo, run <code>npm run through -- {{ lab_day }}</code> and explain one result without notes.</p>
                   <div class="roadmap-step-links">
                     <a class="roadmap-step-link" href="#{{ week.drill }}">Interview questions</a>
                     <a class="roadmap-step-link" href="#mock-week-{{ week.number }}">Senior mock · 10 min</a>
@@ -139,8 +159,16 @@ title: Six-week full-stack roadmap
                 <li>
                   <span class="roadmap-step-label">Build &amp; verify</span>
                   <p class="roadmap-task-copy">{{ task | escape }}</p>
+                  <p class="roadmap-task-copy">Full SlotLedger repo · <code>npm run day -- {{ lab_day }}</code> then <code>npm run check -- {{ lab_day }}</code></p>
+                  {% if week.number == 1 and workday == 1 %}
+                  <p class="roadmap-task-copy">Use the lab number here even if the CLI prints an older date. Run <code>npm run baseline</code> and <code>npm run demo</code> first. The first exercise expects you to add <code>transition(state, action, now)</code> in <code>src/booking.ts</code>. Save the first failing assertion, then make it pass.</p>
+                  {% endif %}
                   <div class="roadmap-step-links">
-                    {% if week.number == 1 and workday == 1 %}<a class="roadmap-step-link" href="examples/slotledger/README.html#run-the-first-slice" {{ resource_attrs }}>Run the starter</a>{% endif %}
+                    {% if week.number == 1 and workday == 1 %}
+                    <a class="roadmap-step-link" href="examples/slotledger/README.html#run-the-first-slice" {{ resource_attrs }}>Run the starter</a>
+                    <a class="roadmap-step-link" href="#launch-week-1">First invitation and call questions</a>
+                    {% endif %}
+                    {% if week.number == 5 and workday == 3 %}<a class="roadmap-step-link" href="examples/slotledger/README.html#retrylab--one-refund-two-receipts" {{ resource_attrs }}>Try the duplicate refund in RetryLab</a>{% endif %}
                     <a class="roadmap-step-link" href="#slotledger-week-{{ week.number }}">Week {{ week.number }} lab steps</a>
                   </div>
                 </li>
@@ -154,17 +182,17 @@ title: Six-week full-stack roadmap
                     {% endif %}
                   </div>
                 </li>
-                {% if workday == 1 %}
+                {% endif %}
+                {% if weekday != "6" %}
                 <li>
                   <span class="roadmap-step-label">Apply today</span>
-                  {% if week.number == 1 %}
+                  {% if week.number == 1 and key == 1 %}
                   <p class="roadmap-task-copy">Choose a role that fits your experience. Match one requirement to a decision you made at work and send a tailored application.</p>
                   <a href="#role-match">How to choose a senior role</a>
                   {% else %}
                   <a href="#role-match-week-{{ week.number }}">Choose a work sample for this week’s applications</a>
                   {% endif %}
                 </li>
-                {% endif %}
                 {% endif %}
               </ol>
               <div class="roadmap-session-actions">
@@ -182,6 +210,11 @@ title: Six-week full-stack roadmap
           <h3 id="goal-{{ week.number }}">{{ week.lab.title | escape }}</h3>
           <p>{{ week.lab.scenario | escape }}</p>
           <a class="roadmap-action" href="#slotledger-week-{{ week.number }}">Open lab steps <span aria-hidden="true">↓</span></a>
+          {% if week.launch %}
+          <p class="dedicated-card-kicker">Pilot goal</p>
+          <p>{{ week.launch.goal | escape }}</p>
+          <a class="roadmap-action" href="#launch-week-{{ week.number }}">Open pilot checklist <span aria-hidden="true">↓</span></a>
+          {% endif %}
           <h3 id="pass-{{ week.number }}">Ready to move on?</h3>
           <p>{{ week.check | escape }}</p>
           <a class="roadmap-case-link" href="#mock-week-{{ week.number }}">
@@ -193,6 +226,7 @@ title: Six-week full-stack roadmap
             <div class="roadmap-tools">
               <a href="#read-week-{{ week.number }}">Chapters</a>
               <a href="#{{ week.drill }}">Interview Q&amp;A</a>
+              <a href="#launch-week-{{ week.number }}">Real users</a>
               <a href="#role-match-week-{{ week.number }}">Job evidence</a>
             </div>
           </div>
@@ -386,6 +420,27 @@ title: Six-week full-stack roadmap
             <p>For the final rehearsal, review <a href="40-platform/40.4-observability/01-pillars/40.4.1.01-logging.html" {{ resource_attrs }}>structured logging</a>, <a href="40-platform/40.4-observability/02-errors-and-health/40.4.2.02-health-checks.html" {{ resource_attrs }}>health checks</a>, and <a href="50-quality/50.1-testing/05-advanced/50.1.5.01-performance-load-testing.html" {{ resource_attrs }}>load testing</a>.</p>
           {% endcase %}
         </details>
+
+        {% if week.launch %}
+        {% assign launch_week = week.number %}
+        <details class="roadmap-panel" id="launch-week-{{ launch_week }}">
+          <summary>Pilot checklist and evidence <span data-practice-count></span></summary>
+          {% if launch_week == 1 %}
+          <p><strong>First invitation</strong></p>
+          <blockquote>Hi, I saw that your school offers paid trial lessons. I’m building a booking tool and want to understand how you handle a time slot when payment arrives late. Would you have 20 minutes this week to walk me through a recent booking? No student or payment details needed.</blockquote>
+          <p>Ask where staff had to follow up, how long that took and what they would change. If the issue recurs, ask whether they would try one lesson on a phone with fictional details.</p>
+          {% endif %}
+          <p class="roadmap-panel-note">Keep a private log of the date, tester type, task, expected result, observed result, test link and next step. Share only anonymized evidence you have permission to use.</p>
+          <p class="roadmap-outcome"><strong>Pilot goal</strong> {{ week.launch.goal | escape }}</p>
+          <p class="roadmap-outcome"><strong>What to record</strong> {{ week.launch.signal | escape }}</p>
+          <p class="roadmap-outcome"><strong>Publish or share</strong> {{ week.launch.share | escape }}</p>
+          <ul class="dedicated-checklist">
+            {% for item in week.launch.checks %}
+            <li><label><input type="checkbox" data-track-id="launch-{{ launch_week }}-{{ forloop.index }}"> {{ item | escape }}</label></li>
+            {% endfor %}
+          </ul>
+        </details>
+        {% endif %}
 
         <details class="roadmap-panel" id="{{ week.drill }}">
           <summary>Interview questions and coding drills <span data-practice-count></span></summary>
@@ -866,8 +921,9 @@ Rules:
   <div class="roadmap-guide-grid">
   <details id="daily-loop" class="roadmap-directory">
     <summary>How to use this plan</summary>
-    <p>Open the first unfinished session or choose a date. Build on Saturday and Monday through Thursday, review on Friday and take Sunday off. Dates use India time.</p>
-    <p>On study days, apply to a suitable role, work through the session and solve one problem unaided. Explain your decision aloud and keep one test, trace or short recording. Mark the session complete when you can repeat it without notes.</p>
+    <p>Open the first unfinished session or choose a date. Build Wednesday through Saturday and Monday, review on Tuesday and take Sunday off. Dates use India time.</p>
+    <p>On weekdays, start with a tailored application. Try the exercise unaided, then run the check and explain the result. On Tuesdays, rehearse your answer and count applications, replies and interviews.</p>
+    <p>Use the calendar here for dates. The full SlotLedger lab numbers its rest day second in each week, so the commands skip those numbers. If you use only the Bible starter, follow the weekly setup guide instead. Both paths cover the same booking workflow.</p>
     <p>Use the weekly check to decide when to move on. If it fails, repeat the smallest failing example. Save deeper topics like V8 optimization and distributed consensus for a role that needs them.</p>
     <div class="roadmap-tools">
       <a href="#capstone-project">Project setup</a>
@@ -880,16 +936,16 @@ Rules:
   </details>
   <details id="capstone-project" class="roadmap-directory">
     <summary>SlotLedger project and setup</summary>
-    <p>Build a paid trial-lesson booking app for independent music schools. A parent chooses a teacher and a time, then pays through the school’s checkout. Staff can see confirmed lessons and payments that need review.</p>
-    <p>Start with the <a href="examples/slotledger/README.html" {{ resource_attrs }}>TypeScript starter and tests</a>. Add React in Week 2, a Node API and PostgreSQL in Week 3, and a worker in Week 5. Use two synthetic schools and simulated payments before connecting test checkout.</p>
-    <p>The <a href="{{ roadmap.product.path }}" {{ resource_attrs }}>product brief and demo</a> covers the pilot, pricing experiment and release checks.</p>
+    <p>Build a paid trial-lesson booking app for independent music schools, then put it in front of one real school. A parent chooses a teacher and a time, then pays through the school’s checkout. Staff can see confirmed lessons and payments that need review.</p>
+    <p>Use the numbered commands in your full SlotLedger checkout, or start with the <a href="examples/slotledger/README.html" {{ resource_attrs }}>standalone TypeScript starter</a>. Add React in Week 2, a Node API and PostgreSQL in Week 3, and a worker in Week 5. Use two synthetic schools and simulated payments before connecting test checkout.</p>
+    <p>See the <a href="{{ roadmap.product.path }}" {{ resource_attrs }}>product brief and demo</a> for the pilot and release checks. Follow the <a href="#launch-loop">weekly plan</a> even if you are waiting for a school to reply.</p>
   </details>
   <details id="role-match" class="roadmap-directory">
     <summary>Applying for senior roles from day one</summary>
     <p>{{ roadmap.hiring.match | escape }}</p>
     <ol>
       <li><strong>Check the scope.</strong> If a senior role asks for technical leadership, prepare a decision you drove across the team. If your strongest evidence is hands-on delivery, also apply to full-stack product and contract roles.</li>
-      <li><strong>Write one specific CV bullet.</strong> Describe the problem, what you changed and the result you can verify. Label SlotLedger as a project and keep employer data private.</li>
+      <li><strong>Write one specific CV bullet.</strong> Describe the problem, what you changed and the result you can verify. Label SlotLedger as a project, separate real pilot results from rehearsals, and keep employer and customer data private.</li>
       <li><strong>Rehearse before the screen.</strong> Trace a feature you shipped from React through an ASP.NET Core or Node.js API to the database. In 90 seconds, explain who you worked with, an alternative you rejected and how you knew the change helped.</li>
     </ol>
     <p>{{ roadmap.hiring.review | escape }}</p>

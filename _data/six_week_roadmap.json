@@ -1,17 +1,25 @@
 {
-  "startDate": "2026-12-26",
+  "startDate": "2026-12-30",
   "product": {
     "path": "slotledger-product.html",
-    "positioning": "Paid trial lessons for independent music schools."
+    "positioning": "Paid trial lessons for independent music schools.",
+    "labDays": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
   },
   "weeks": [
     {
       "number": 1,
-      "title": "JavaScript and TypeScript",
+      "title": "Booking rules and the first school interview",
       "study": "Closures, the event loop, promises, cancellation and type narrowing.",
       "practice": "Write debounce and a promise combinator from memory. Practise arrays, two pointers and sliding windows.",
-      "build": "Define SlotLedger's booking states in TypeScript and test allowed transitions with in-memory data.",
-      "check": "Explain the order of a timer and a resolved promise, then show a passing booking-state test.",
+      "build": "Define the booking states in TypeScript. Ask a school what happens if a payment arrives just as a hold expires.",
+      "check": "Show a passing boundary test. Explain one rule a school confirmed or one assumption you still need to check.",
       "drill": "round-js-ts",
       "lab": {
         "title": "Booking rules with a clock",
@@ -19,24 +27,34 @@
         "steps": [
           "Run the TypeScript starter, then extend its transition function and tests. Supply the timestamp from the caller so the rule can be exercised at an exact deadline.",
           "Write the expected state table before implementing. Cover a valid confirmation before expiry, rejection at expiry, and repeated or invalid actions that leave state unchanged.",
-          "Run the same tests with a shorter hold to expose an implementation that hardcodes the duration."
+          "Run the same tests with a shorter hold to expose an implementation that hardcodes the duration.",
+          "Write a cancellation test. Replay a late payment and explain why staff may need to review a payment even after the hold expires."
         ],
-        "evidence": "Save the state-transition test, its command and the output from the expiry-boundary run.",
+        "evidence": "Save the state table, first failing assertion, passing test and a dated question for the school.",
         "changedCase": "Move the payment one millisecond earlier. Predict the change before running the test."
       },
       "hiring": {
-        "requirement": "JavaScript and TypeScript fundamentals",
-        "artifact": "A booking-state test you added, with an expiry prediction and the command to reproduce it.",
-        "action": "Apply to eligible roles using a real work example you can explain. Add the test once you can walk through it."
+        "requirement": "TypeScript domain modeling and product judgment",
+        "artifact": "A booking-state test and a short explanation of how a real or hypothetical policy affects the decision.",
+        "action": "Apply today with a work example you can defend. Add the boundary test once it passes."
+      },
+      "launch": {
+        "goal": "Invite five schools that sell paid trials to a 20-minute call. Aim for one walkthrough of a recent booking. Offer a 14-day assisted pilot only if there is a problem worth solving.",
+        "signal": "Count invitations, replies and calls. Ask who handles refunds, how the last three bookings went and where staff had to intervene. Keep identifying notes private.",
+        "share": "Show the one-millisecond test and explain the school rule it checks. Label untested assumptions.",
+        "checks": [
+          "Five invitations logged with outcomes or a follow-up date",
+          "One observed rule or open question paired with a boundary test"
+        ]
       }
     },
     {
       "number": 2,
-      "title": "React",
+      "title": "Mobile booking and stale results",
       "study": "Rendering, state, effect cleanup, forms and server state.",
       "practice": "Build a debounced search screen. Practise binary search, intervals and stacks.",
-      "build": "Build the SlotLedger slot explorer against fixtures, with loading, empty and error states.",
-      "check": "Demonstrate that an older response cannot overwrite results for a newer search.",
+      "build": "Build a mobile slot picker with fictional data. Give a staff member a demo link that cannot take a payment.",
+      "check": "Show that a late response cannot overwrite the selected date. Describe where a tester paused or what your own rehearsal exposed.",
       "drill": "round-react",
       "lab": {
         "title": "Search that handles out-of-order results",
@@ -44,24 +62,34 @@
         "steps": [
           "Build the slot explorer with a fixture-backed data source that can succeed, return an empty result or fail on demand.",
           "Write a React test that controls the order in which the two responses resolve. Assert that only the Tuesday results render.",
-          "Cancel obsolete work when possible and ignore stale responses even when the data source cannot cancel. Add one keyboard navigation check."
+          "Cancel obsolete work when possible and ignore stale responses even when the data source cannot cancel. Add one keyboard navigation check.",
+          "Run the same phone task after the fix. Record the result and get permission before recording anyone."
         ],
-        "evidence": "Save the out-of-order response test and a short clip showing loading, retry and the final result.",
+        "evidence": "Save the response-order test and an anonymized observation from the phone task.",
         "changedCase": "Switch dates while the first request is failing. Explain which request owns the error state."
       },
       "hiring": {
-        "requirement": "React forms, accessibility and async UI",
-        "artifact": "A mobile booking clip and a test showing that a stale response cannot replace the current search.",
-        "action": "Tailor a frontend application to one feature you built or fixed. Link the clip once it is ready."
+        "requirement": "React forms, accessibility and asynchronous state",
+        "artifact": "A mobile demo and a test that completes requests out of order.",
+        "action": "Link the clip in a frontend application and explain which request owns the screen."
+      },
+      "launch": {
+        "goal": "Ask school staff to choose a trial time on their phone without coaching. If no school is available, recruit a peer or run a timed self-test.",
+        "signal": "Record who tested, time to select a slot, the first hesitation and whether help was needed. A prototype attempt counts as a usability test.",
+        "share": "Recreate the problem with fictional names and a controlled network delay. Share a short before-and-after clip with the test.",
+        "checks": [
+          "Mobile attempt timed and labeled as school, peer or self-test",
+          "Stale response reproduced and covered by a regression test"
+        ]
       }
     },
     {
       "number": 3,
-      "title": "APIs and authentication",
+      "title": "Staff access and tenant isolation",
       "study": "Node.js, HTTP contracts, validation, sessions and tenant authorization.",
       "practice": "Implement a validated endpoint and explain the response for each failure. Practise tree and graph traversal.",
-      "build": "Create the SlotLedger schema and tenant-scoped slots API. Connect the explorer and add authentication.",
-      "check": "Show an end-to-end slots request and a test proving that tenant A cannot read tenant B's data.",
+      "build": "Build a tenant-scoped API and staff workspace. Use two synthetic schools until the access tests pass.",
+      "check": "Demonstrate an allowed request, a denied cross-school request and a guest view with only published fields.",
       "drill": "round-backend-auth",
       "lab": {
         "title": "Tenant-scoped API with real PostgreSQL",
@@ -69,24 +97,34 @@
         "steps": [
           "Run a fresh migration against local PostgreSQL and seed two synthetic tenants. Read the API identity from the authenticated session.",
           "Connect the React explorer and query slots under that tenant identity. Run booking-policy tests with the restricted application role.",
-          "Give the same tenant two customer identities. Verify list results include only bookings owned by the caller for the customer role."
+          "Give the same tenant two customer identities. Verify list results include only bookings owned by the caller for the customer role.",
+          "Verify the guest route exposes only published availability. Rehearse publishing one trial and record any assistance required."
         ],
-        "evidence": "Save a clean migration run and integration results for allowed reads, cross-tenant isolation and customer ownership.",
+        "evidence": "Save a clean migration run, authorized and denied requests, and the setup time for one trial.",
         "changedCase": "Reuse a pooled database connection across two tenant transactions. Assert that a transaction with no tenant context sees no booking rows."
       },
       "hiring": {
-        "requirement": "REST API design, authentication and data ownership",
-        "artifact": "A request trace from browser to database and tests for allowed access, a wrong school and a wrong customer.",
-        "action": "For a .NET role, explain the same request in ASP.NET Core using validation, authorization and persistence. A small C# endpoint with one test can back up the explanation."
+        "requirement": "API design, authentication and data ownership",
+        "artifact": "A request trace and tests for allowed access, a different school and a different customer.",
+        "action": "For an API role, show where identity enters the request and where access is enforced."
+      },
+      "launch": {
+        "goal": "After isolation checks pass, invite a staff member to publish one agreed trial in a private workspace. Use fictional customers. Rehearse with a synthetic school if needed.",
+        "signal": "Time setup and count the prompts needed to publish. Record any confusing permissions, the tester type and which fields guests could see.",
+        "share": "Show an anonymized request trace and the test protecting a second school’s records.",
+        "checks": [
+          "School and customer isolation verified with a restricted role",
+          "Publishing attempt documented with tester type and setup time"
+        ]
       }
     },
     {
       "number": 4,
-      "title": "PostgreSQL and caching",
+      "title": "Two requests for the last slot",
       "study": "Indexes, execution plans, transactions, locking and Redis cache-aside.",
       "practice": "Read an execution plan and test two concurrent transactions. Practise heaps and priority queues.",
-      "build": "Implement concurrent booking holds and compare two PostgreSQL query plans. Add cursor pagination and a Redis cache only after the write is safe.",
-      "check": "Prove that only one of two concurrent holds succeeds. Explain when the availability cache can be stale.",
+      "build": "Implement concurrent booking holds. Run a controlled race and measure query plans on seeded data.",
+      "check": "Prove that only one active hold survives two competing requests. Show the response the losing user sees.",
       "drill": "round-sql-cache",
       "lab": {
         "title": "Concurrent booking and measurable reads",
@@ -94,24 +132,34 @@
         "steps": [
           "On two independent database connections, start two booking requests together with distinct idempotency keys. Read the database after both responses.",
           "Repeat an identical request with the same key, then reuse that key with a different slot. Record the difference in API behavior.",
-          "Compare query plans on identical seeded data before and after adding the index. If you add Redis, disable it and verify that the booking decision still uses PostgreSQL."
+          "Compare query plans on identical seeded data before and after adding the index. If you add Redis, disable it and verify that the booking decision still uses PostgreSQL.",
+          "Repeat the race in staging with a fictional trial. Make sure the losing screen offers another available time."
         ],
-        "evidence": "Save the race-test output, the resulting booking row count, and both query plans with dataset size and buffers read.",
+        "evidence": "Save the race output, active row count, query plans, dataset size and buffers read.",
         "changedCase": "Let the winning hold expire and repeat the race. Describe how the service retires the expired row."
       },
       "hiring": {
-        "requirement": "PostgreSQL, concurrency and query performance",
-        "artifact": "The two-request race result, the final booking row count and a before-and-after query plan on the same seeded dataset.",
-        "action": "Use the race test for full-stack roles that own data writes. Explain where the database enforces the rule."
+        "requirement": "PostgreSQL concurrency and query performance",
+        "artifact": "Two competing requests, one active row and a query-plan comparison.",
+        "action": "Show the database rule that prevents double booking. Explain why a faster read cannot replace it."
+      },
+      "launch": {
+        "goal": "Rehearse with two devices or independent connections against one fictional slot in staging. Ask a tester to recover from the losing response.",
+        "signal": "Capture both responses, the final active row count and two query plans on the same dataset. Record whether the tester could select another time.",
+        "share": "Show both requests side by side, the winning row and the test. Label the load as synthetic and report actual timings.",
+        "checks": [
+          "One active hold verified after the race and again after expiry",
+          "Before-and-after plans saved with dataset size and buffer counts"
+        ]
       }
     },
     {
       "number": 5,
-      "title": "System design and reliability",
+      "title": "Payment replay and worker recovery",
       "study": "Queues, idempotency, retries, caching boundaries and system-design trade-offs.",
       "practice": "Design ticket booking in 35 minutes. Practise backtracking and core dynamic programming.",
-      "build": "Prove replay and worker recovery with simulated captures, then connect hosted test checkout and the staff payment review screen.",
-      "check": "Demonstrate that replaying a payment event produces one confirmation and one outbox event.",
+      "build": "Prove replay and worker recovery locally. Use hosted test checkout to rehearse a late capture and a refund.",
+      "check": "Show one confirmation, one outbox event and one receiver effect after a replay and a crash. Reconcile the late capture.",
       "drill": "round-system-design",
       "lab": {
         "title": "Payment replay and worker recovery",
@@ -119,24 +167,34 @@
         "steps": [
           "Send a valid synthetic payment event and its duplicate. Assert one confirmed booking and one outbox row.",
           "Simulate a worker crash after the receiver commits but before the worker marks the event sent. Retry after the lease expires with the same outbox event ID.",
-          "Send a payment after the hold expires. Record a reconciliation outcome while leaving the booking unchanged."
+          "Send a payment after the hold expires. Record a reconciliation outcome while leaving the booking unchanged.",
+          "Rehearse a refund in test mode. Use a duplicate simulated event to check that the staff screen still shows one outcome."
         ],
-        "evidence": "Save the replay and crash-recovery test results, including the event ID and the receiver's final receipt count.",
+        "evidence": "Save the replay and recovery tests, receiver receipt count and a redacted staff-review timeline.",
         "changedCase": "Let the original worker finish after a new worker claims its expired lease. Check which worker may acknowledge the attempt."
       },
       "hiring": {
         "requirement": "Payment integration, retries and background work",
-        "artifact": "Test-mode checkout and an automated replay or recovery test that shows one recorded outcome.",
-        "action": "For an early-stage team or contract, use one failure demo to show how you would handle a payment or notification integration."
+        "artifact": "A test-mode checkout timeline and a replay test showing one recorded effect.",
+        "action": "Explain the failure window between receiver commit and worker acknowledgement. Show how you tested it."
+      },
+      "launch": {
+        "goal": "Invite staff to try test checkout and find a late capture in the review queue. If unavailable, run the same script with synthetic accounts.",
+        "signal": "Record confirmation time, receiver effects and review outcome. Keep provider references private. Count test transactions separately from real bookings.",
+        "share": "Publish a sanitized timeline of the simulated failure, the recovery test and the remaining risk when a receipt is uncertain.",
+        "checks": [
+          "Checkout and refund reconciled in provider test mode",
+          "Worker crash reproduced in isolation with a passing replay test"
+        ]
       }
     },
     {
       "number": 6,
-      "title": "Interview rehearsal",
+      "title": "Case study and interview defense",
       "study": "Project walkthroughs, behavioral stories and timed technical screens.",
       "practice": "Rework missed problems, practise a ten-minute project defense and rehearse two stories grounded in your work.",
-      "build": "Finish SlotLedger's failure-path tests and prepare a short demo with a reproducible setup.",
-      "check": "Run a timed mock and record one technical gap, one communication fix and the next practice task.",
+      "build": "Give another engineer a clean setup guide. Publish a demo with fictional data, one failure, a test and the results you actually measured.",
+      "check": "Defend the case study in a timed mock. Distinguish real usage from rehearsals and state which question remains open.",
       "drill": "mock-interview-protocol",
       "lab": {
         "title": "Release rehearsal and incident explanation",
@@ -144,20 +202,59 @@
         "steps": [
           "Write a setup guide that starts an empty database, runs migrations and seeds synthetic data. Give it a clean-checkout rehearsal.",
           "Stop the worker, confirm a booking and inspect the outbox and structured logs. Restart the worker and show that the backlog drains.",
-          "Add a short troubleshooting runbook, a request trace and a ten-minute walkthrough. Label all measurements with their local setup and dataset."
+          "Add a short troubleshooting runbook, a request trace and a ten-minute walkthrough. Label all measurements with their local setup and dataset.",
+          "Ask whether the workflow is worth ₹999 per month. Treat that as a pricing question. Keep the decision open until the pilot criteria are met."
         ],
-        "evidence": "Save the setup commands, a passing smoke test, the backlog recovery log and one follow-up from the walkthrough.",
+        "evidence": "Save the smoke test, recovery log, demo link and a dated decision or next step.",
         "changedCase": "Explain what signal would tell you that the API is healthy while the notification worker is stuck."
       },
       "hiring": {
-        "requirement": "End-to-end ownership and communication",
-        "artifact": "A shareable synthetic demo, clean-checkout setup, one release or recovery test and a short walkthrough of your own decisions.",
-        "action": "Bring one relevant artifact to each interview. Update your application or next mock with the specific feedback you received."
+        "requirement": "End-to-end ownership and incident communication",
+        "artifact": "A two-minute demo, a clean setup guide, a recovery test and honest usage counts.",
+        "action": "Give a 90-second walkthrough. Use the first follow-up question to improve the case study."
+      },
+      "launch": {
+        "goal": "Ask the school what would make it continue, pay or stop. If a pilot is incomplete, agree on a review date. If none began, report zero and the next outreach step.",
+        "signal": "Count school interviews, prototype testers, live attempts, unassisted confirmations and unresolved payments separately. Report time saved only with comparable measurements.",
+        "share": "Publish a two-minute demo, a reproducible test and a short case study. Include the failed assumption, the fix and the next decision.",
+        "checks": [
+          "Case study published with labeled evidence and a runnable test",
+          "School decision, pending review or next outreach date recorded"
+        ]
       }
     }
   ],
   "hiring": {
-    "match": "Find a current posting and check level, location, work authorization and contract terms. Pick one core requirement and attach a work example you can explain or a finished SlotLedger artifact. Ask about unclear requirements before spending time on a take-home.",
-    "review": "Start applying in Week 1. Each week review submissions and replies. If eligible applications get few replies, revisit role selection and the first CV bullet. If screens stall, repeat the exact exercise or explanation that broke down."
+    "match": "Check the level, location and work authorization in a current posting. Pick one requirement and match it to a decision from your past work or a tested part of SlotLedger. Be ready to rerun the test.",
+    "review": "Apply on weekdays from the first week. Each Tuesday count applications, replies and interviews. If few roles reply, revise your targeting and first CV bullet. If a screen stalls, practise the exact question you missed."
+  },
+  "launch": {
+    "kicker": "SlotLedger · six weeks",
+    "title": "Can a music school book a paid trial with less follow-up?",
+    "summary": "Start with the last booking a school handled manually. Watch where staff lose time, test one change and show what happened. Keep applying for jobs while you build.",
+    "steps": [
+      {
+        "label": "Ask.",
+        "detail": "Invite five schools to describe a recent booking. Look for a repeated problem before offering a pilot."
+      },
+      {
+        "label": "Observe.",
+        "detail": "Give one staff member a phone demo with fictional slots. Ask them to pick a lesson and watch where they pause."
+      },
+      {
+        "label": "Reproduce.",
+        "detail": "Turn the first confusing result into a failing test. Inject faults only in an isolated test environment."
+      },
+      {
+        "label": "Measure.",
+        "detail": "Repeat the same task after the fix. Save the test, the outcome and the conditions of both runs."
+      },
+      {
+        "label": "Share.",
+        "detail": "Link a short demo and one regression test in an application. Explain what you personally changed."
+      }
+    ],
+    "done": "A runnable demo, a failure you can reproduce, a regression test and a case study that reports who tried it and what changed.",
+    "truth": "Count interviews, prototype tests, live bookings and paying schools separately. If nobody replies, record zero, schedule a follow-up and use a labeled rehearsal for the engineering work. Keep contacts, transaction IDs and raw recordings private."
   }
 }

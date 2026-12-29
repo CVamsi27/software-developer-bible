@@ -4,12 +4,12 @@
   "repos/resume-generator",
   "repos/docita"
  ],
- "corpus_digest": "cf6243aa955f3fe5e9884ddde2d5c69009a2f9e7c230626283b42b890c1ef70b",
+ "corpus_digest": "83f3c7d8ff6c1fe51eb28a44c87dab6478acf9562d74c64749d0d76b4d375cba",
  "totals": {
   "chapters": 680,
   "sections": 46,
   "categories": 13,
-  "read_minutes": 5620
+  "read_minutes": 5622
  },
  "chapters": [
   {
@@ -32,7 +32,7 @@
     "concept",
     "guide"
    ],
-   "m": 5
+   "m": 6
   },
   {
    "p": "00-strategy/00.03-star-method.html",
@@ -78,7 +78,7 @@
     "retrieval-practice",
     "revision"
    ],
-   "m": 2
+   "m": 3
   },
   {
    "p": "10-frontend/10.1-javascript/01-execution-and-scope/10.1.1.01-execution-context.html",

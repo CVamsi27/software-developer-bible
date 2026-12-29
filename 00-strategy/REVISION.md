@@ -2,7 +2,7 @@
 [![Section](https://img.shields.io/badge/section-Interview%20Strategy-blue)](#)
 [![Category](https://img.shields.io/badge/category-Reference-lightgrey)](#)
 [![Tags](https://img.shields.io/badge/tags-revision%20%C2%B7%20retrieval--practice-lightgrey)](#)
-[![Read time](https://img.shields.io/badge/read--time-2_min-informational)](#)
+[![Read time](https://img.shields.io/badge/read--time-3_min-informational)](#)
 [![Role priority](https://img.shields.io/badge/role--priority-Essential-brightgreen)](../docs/topic-importance.md)
 [![General importance](https://img.shields.io/badge/general--importance-Important-blue)](../docs/topic-importance.md)
 
@@ -33,6 +33,26 @@ Source: [Resume Tips for Senior Full Stack Engineers](00.02-resume-tips.md)
 **Q:** How can an impact bullet remain credible when you lack a precise percentage?
 
 **A:** Describe the change, scope, and observable outcome with verifiable evidence. Use counts, adoption, or a concrete before-and-after comparison if available; never invent a metric to satisfy a template.
+
+**Q:** A product is still online and someone merged a change last week. You stopped working on it months ago. Which date belongs in Experience?
+
+**A:** Use the last month you worked on it. State the independent relationship and put recent, separate contributions in their own context. Check the public download as well as the profile.
+
+**Q:** Your issue led to a fix by a maintainer. What can you show a recruiter?
+
+**A:** Link your report and the reproduction. Credit the maintainer for the patch and describe the result you observed. Keep a count of your merged changes separate from resolved reports.
+
+**Q:** Profile visits increased this week but nobody booked a call. What would you check first?
+
+**A:** Read the public page as a visitor. Look for the target role, work location, start date, one relevant example and a usable contact link. Record replies and screens separately so visits alone cannot count as progress through interviews.
+
+**Q:** A demo shows a successful retry. What evidence would expose a second refund?
+
+**A:** Compare the provider's receipts and total with the single refund request. In [Refund Replay](../examples/refund-replay/README.md), a saved success can coexist with two receipts. Show both observations and name the exact crash boundary.
+
+**Q:** You ran all the supplied cases and the tests passed. What have you demonstrated?
+
+**A:** You reproduced the example. To demonstrate independent engineering, keep a prediction, a new failure or constraint, your own change and a test that distinguishes the old behavior from the new one. Explain where the result stops applying.
 
 ## STAR Method: Complete Guide for Senior Engineers
 

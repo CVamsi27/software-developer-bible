@@ -1,26 +1,30 @@
 # Interview Strategy — Index
 
-> **Study time:** ≈ 34 min of reading (6 files, ~6 min average).
+> **Study time:** ≈ 36 min of reading (6 files, ~6 min average).
 > **6 files** — Essential interview strategy covering role discovery, local job-search tooling, resume tips, communication, the Situation, Task, Action, and Result (STAR) method, and Human Resources (HR) questions. **Cross-lane**: applies to both the Indian Software Development Engineer (SDE) and FAANG lane and the Abroad Full-Stack lane. **Read this BEFORE any interview.**
 
 [![Files](https://img.shields.io/badge/files-6-blue)](../INDEX.md)
 [![Category](https://img.shields.io/badge/category-Interview-red)](#)
 [![Status](https://img.shields.io/badge/status-complete-brightgreen)](#)
-[![Read time](https://img.shields.io/badge/read--time-34_min-blueviolet)](#)
+[![Read time](https://img.shields.io/badge/read--time-36_min-blueviolet)](#)
 
 This section turns work evidence into clear interview explanations. Start here when your resume, project explanation, behavioral story, or practical constraints need preparation. Use the lane guides afterward for the role-specific process.
 
 ## Build an evidence chain
 
 | Pass | Chapter | Concrete outcome | Role priority | General importance |
-| ---- | ------------------------------------------------- | ---------------------------------------------------------------------------- | ------------- | ------------------ |
+| ---- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------- | ------------------ |
 | 0 | [Find startup roles](00.05-find-startup-roles.md) | A current opening verified at the employer's Applicant Tracking System (ATS) | Essential | Important |
-| 1 | [Resume](00.02-resume-tips.md) | A role-relevant claim you can substantiate and explain | Essential | Important |
+| 1 | [Resume](00.02-resume-tips.md) | A resume, LinkedIn entry and portfolio example with consistent dates, attribution and a clear contact route | Essential | Important |
 | 2 | [Communication](00.01-communication.md) | A technical decision with a visible problem, trade-off, and result | Essential | Important |
 | 3 | [STAR stories](00.03-star-method.md) | One incident with your own actions and credible evidence | Essential | Important |
 | 4 | [HR preparation](00.04-hr-questions.md) | Clear motivations, constraints, and offer-comparison questions | Essential | Important |
 
 A resume opens an evidence trail; an interview tests that trail through questions. Find a real opening before tailoring the trail to it, and practice explaining one claim before adding more material. STAR is one useful structure rather than a required format for every behavioral answer. The file numbers keep existing links stable; the pass order above is the reading order.
+
+## Show a difficult bug in one minute
+
+After the resume pass, use [Refund Replay](../examples/refund-replay/README.md) to investigate a duplicate payment. Predict which writes survive a worker crash, reproduce the result, then add a failure case of your own. Take the failing test and your repair into the communication pass.
 
 ## Check the explanation before adding another story
 

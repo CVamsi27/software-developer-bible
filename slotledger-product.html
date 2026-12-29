@@ -13,6 +13,7 @@ title: SlotLedger
   <nav class="slotledger-links" aria-label="SlotLedger brief">
     <a href="#try-it">Interactive demo</a>
     <a href="#pilot-scope">Pilot scope</a>
+    <a href="#launch-loop">Launch loop</a>
     <a href="#revenue-test">Revenue test</a>
     <a href="#build-order">Build order</a>
     <a href="examples/slotledger/README.html">Starter guide</a>
@@ -121,21 +122,36 @@ title: SlotLedger
     <li>Continue if at least 16 of 20 intended bookings confirm without staff intervention, every captured payment is accounted for, and at least one owner pays the first invoice. If time matching or payment follow-up dominates the failures, fix that workflow before adding another segment.</li>
   </ol>
 
+  <h2 id="launch-loop">Run the six-week real-user launch loop</h2>
+  <p>The roadmap starts <strong>Wednesday 30 December 2026</strong> and runs to <strong>Tuesday 9 February 2027</strong>. Each week should produce a real-user signal, a production-level problem fixed with a test, and a short artifact someone can share. The point is not another private tutorial build; it is the interview story that starts “I built it, launched it, people used it, here is what broke, and here is how I improved it.”</p>
+  <table>
+    <thead><tr><th>Week</th><th>Real-user move</th><th>Failure to hunt</th><th>Share</th></tr></thead>
+    <tbody>
+      <tr><td><a href="dedicated-roadmap.html#launch-week-1">1 · Recruit</a></td><td>Talk to five schools that sell paid trials; get one real pilot slice.</td><td>Booking-rule edge cases the school actually cares about.</td><td>Dated school note and the booking-state test.</td></tr>
+      <tr><td><a href="dedicated-roadmap.html#launch-week-2">2 · First real attempt</a></td><td>Put a public link in front of one pilot user on their phone.</td><td>Stale search, hesitation, validation or focus failures.</td><td>Short clip and the stale-response regression test.</td></tr>
+      <tr><td><a href="dedicated-roadmap.html#launch-week-3">3 · Onboard the school</a></td><td>Set up the pilot school’s own trial and have staff publish it.</td><td>Permission, tenant or onboarding confusion.</td><td>Before-and-after onboarding note and isolation test.</td></tr>
+      <tr><td><a href="dedicated-roadmap.html#launch-week-4">4 · Last-slot contention</a></td><td>Open one trial time from two independent devices or buyers.</td><td>Double-hold race, slow query or stale availability.</td><td>Failure-and-fix post with query plans and row counts.</td></tr>
+      <tr><td><a href="dedicated-roadmap.html#launch-week-5">5 · Checkout rehearsal</a></td><td>Run one approved test-mode or low-value live booking and refund.</td><td>Duplicate, late or missing payment or notification.</td><td>Short incident note, provider reference and replay test.</td></tr>
+      <tr><td><a href="dedicated-roadmap.html#launch-week-6">6 · Launch story</a></td><td>Ask the pilot user to continue, pay or stop; publish the case study.</td><td>What the real user said broke or did not matter.</td><td>Launch case study, demo clip and honest pilot numbers.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Honesty rule:</strong> never invent users, usage or production results. Label local fixture, provider test-mode and real-pilot outcomes separately, get consent before naming a school or parent, and keep real contact data out of public demos. If no school agrees to a pilot yet, record the real conversations and the dated next step instead of claiming a launch.</p>
+
   <h2 id="build-order">Build one workflow across six weeks</h2>
   <p>Start with the <a href="examples/slotledger/README.html">runnable starter and step-by-step validation guide</a>. Run <code>npm test</code> in <code>examples/slotledger</code> to check the booking rules before adding a browser or database.</p>
   <table>
     <thead><tr><th>Week</th><th>What the school can try</th></tr></thead>
     <tbody>
-      <tr><td><a href="dedicated-roadmap.html#slotledger-week-1">1 · Booking rules</a></td><td>Predict the outcome for an on-time payment, an expired hold, and a late payment.</td></tr>
-      <tr><td><a href="dedicated-roadmap.html#slotledger-week-2">2 · Mobile booking</a></td><td>Open a sample booking link and pick a date and time. Observe a slow response and recover from an error.</td></tr>
-      <tr><td><a href="dedicated-roadmap.html#slotledger-week-3">3 · Staff workspace</a></td><td>Sign in, create slots for a trial lesson, and confirm that records from a second school stay isolated.</td></tr>
-      <tr><td><a href="dedicated-roadmap.html#slotledger-week-4">4 · Safe availability</a></td><td>Open the last slot on two phones and prove only one can hold it.</td></tr>
-      <tr><td><a href="dedicated-roadmap.html#slotledger-week-5">5 · Checkout and exceptions</a></td><td>Walk through the hosted test checkout and resolve a simulated late payment from the staff queue.</td></tr>
-      <tr><td><a href="dedicated-roadmap.html#slotledger-week-6">6 · Pilot rehearsal</a></td><td>Set up a school, rehearse a booking and refund, and walk through outage recovery with a second person.</td></tr>
+      <tr><td><a href="dedicated-roadmap.html#slotledger-week-1">1 · Booking rules</a></td><td>Predict on-time, expired-hold and late-payment outcomes, then recruit one pilot school that sells paid trials.</td></tr>
+      <tr><td><a href="dedicated-roadmap.html#slotledger-week-2">2 · Mobile booking</a></td><td>Open a public booking link on a phone, observe one real attempt and fix the friction or stale-response failure it exposes.</td></tr>
+      <tr><td><a href="dedicated-roadmap.html#slotledger-week-3">3 · Staff workspace</a></td><td>Have the pilot staff publish their trial, verify school and customer isolation, and fix one onboarding failure.</td></tr>
+      <tr><td><a href="dedicated-roadmap.html#slotledger-week-4">4 · Safe availability</a></td><td>Open the last trial slot on two devices and prove only one can hold it; measure the query plan on pilot-shaped data.</td></tr>
+      <tr><td><a href="dedicated-roadmap.html#slotledger-week-5">5 · Checkout and exceptions</a></td><td>Run one approved test-mode or low-value live booking and refund; fix one late, duplicate or missing event.</td></tr>
+      <tr><td><a href="dedicated-roadmap.html#slotledger-week-6">6 · Pilot review and launch story</a></td><td>Ask the pilot school to continue, pay or stop; publish a shareable case study with honest metrics and a clean setup.</td></tr>
     </tbody>
   </table>
   <p>Prove tenant isolation with the lab’s authenticated API. Then add guest booking with scoped access to one booking and test that the holder can return from checkout or reload without a staff login. Use the hosted provider’s test mode for the product rehearsal after the local payment simulator passes.</p>
-  <p>Use <a href="dedicated-roadmap.html#capstone-project">the engineering labs</a> for implementation and test design. Keep the first customer’s workflow and constraints in the product README, along with the demo, setup commands and verified pilot results.</p>
+  <p>Use <a href="dedicated-roadmap.html#capstone-project">the engineering labs</a> for implementation and test design. Keep the first customer’s workflow and constraints in the product README, along with the demo, setup commands and verified pilot results. See the <a href="dedicated-roadmap.html#launch-loop">weekly launch loop</a> for the real-user goal, signal to record and shareable artifact.</p>
   <h3 id="show-the-work">Show the work in an interview</h3>
   <p>Keep a shareable demo with fictional data. In a short walkthrough, show the parent booking a trial, then show how staff resolve one payment exception. Open the test that verifies the failure path and explain the decision you made. Report measured pilot outcomes only after a school has used the workflow.</p>
   <p><a href="examples/slotledger/README.html#prepare-a-project-sample-for-interviews">Prepare your project sample</a> · <a href="dedicated-roadmap.html#role-match">Choose evidence for a role</a></p>

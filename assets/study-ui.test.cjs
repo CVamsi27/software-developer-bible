@@ -474,9 +474,12 @@ test('the six senior mocks use the selected case, keep the answer hidden and pre
 test('each roadmap week offers five workdays and a review with real reading and exercise targets',()=>{
  const plan=require('../_data/roadmap_sessions.json');
  const roadmap=require('../_data/six_week_roadmap.json');
- assert.equal(roadmap.startDate,'2026-12-26');
+ assert.equal(roadmap.startDate,'2026-12-30');
  const html=fs.readFileSync(path.join(root,'dedicated-roadmap.html'),'utf8');
  const starter=fs.readFileSync(path.join(root,'examples/slotledger/README.md'),'utf8');
+ assert.ok(roadmap.launch && roadmap.launch.steps.length>=4,'launch loop brief is present');
+ assert.ok(html.includes('id="launch-loop"') && html.includes('Build Wednesday through Saturday and Monday'));
+ assert.ok(html.includes('id="launch-week-{{ launch_week }}"') && html.includes('data-track-id="launch-{{ launch_week }}-{{ forloop.index }}"'),'launch panel and checklist render from data');
  const ids=Array.from(html.matchAll(/data-track-id="([^"]+)"/g),m=>m[1]);
  assert.equal(new Set(ids).size,ids.length);
  const exercises=new JSDOM(html).window.document.querySelectorAll('li[id^="dsa-"]');
@@ -491,6 +494,8 @@ test('each roadmap week offers five workdays and a review with real reading and 
   assert.ok(week.review.trim());
   assert.ok(week.guide.startsWith('week-'+(index+1)+'--'));
   assert.ok(starter.toLowerCase().replace(/[^a-z0-9 -]/g,'').replaceAll(' ','-').includes(week.guide));
+  assert.ok(roadmap.weeks[index].launch && roadmap.weeks[index].launch.goal.trim() && roadmap.weeks[index].launch.signal.trim() && roadmap.weeks[index].launch.share.trim(),'week '+(index+1)+' has a real-user launch goal, signal and share step');
+  assert.equal(roadmap.weeks[index].launch.checks.length,2);
   for(const session of week.sessions){
    assert.ok(session.title.trim() && session.task.trim());
    assert.ok(ids.includes(session.chapter),session.chapter);

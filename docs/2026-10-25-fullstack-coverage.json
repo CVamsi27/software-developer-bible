@@ -3,9 +3,9 @@
   "scope": "Current non-ignored Markdown, excluding generated/vendor trees",
   "method": "Structure is machine-inspected; semantic review requires explicit exact-hash evidence.",
   "totals": {
-    "reviewed": 995
+    "reviewed": 996
   },
-  "files": 995,
+  "files": 996,
   "orphanedReviewPaths": [],
   "entries": [
     {
@@ -45,7 +45,7 @@
     },
     {
       "path": "00-strategy/00.02-resume-tips.md",
-      "sha256": "2c7e5832ccdeb529ea2c9214057fb4c2047965d4db5acb2e182e24f2cf261aa5",
+      "sha256": "0e5059538bad271a2076b9e443ce579b62b7c122497fed7510fd842876ec3ea0",
       "genre": "learning-or-reference",
       "status": "reviewed",
       "structure": {
@@ -72,12 +72,12 @@
       },
       "review": {
         "path": "00-strategy/00.02-resume-tips.md",
-        "sha256": "2c7e5832ccdeb529ea2c9214057fb4c2047965d4db5acb2e182e24f2cf261aa5",
+        "sha256": "0e5059538bad271a2076b9e443ce579b62b7c122497fed7510fd842876ec3ea0",
         "status": "reviewed",
-        "reviewer": "Codex",
+        "reviewer": "OpenCode",
         "reviewDate": "2026-12-29",
         "fullContentRead": true,
-        "notes": "Full read of 112 lines. The hiring example follows attribution and points to a duplicate refund that an interviewer can reproduce. The reviewer can distinguish reproducing a failure from implementing a new case or reporting production impact.",
+        "notes": "Full read of 114 lines. The new paragraph follows the Refund Replay section and routes the learner to a second reproducible failure before the export checklist. The section separates a reproducible local failure from production impact; the remaining limit is that practice cannot establish adoption.",
         "findings": []
       }
     },
@@ -31075,7 +31075,7 @@
     },
     {
       "path": "INDEX.md",
-      "sha256": "0d8a853727615006ca6de2aa9406286093168afa867d8f9549520ad5f7b45bb4",
+      "sha256": "32170dd92c1f66cc9bd579adbe5e0411dce3dd42b882d31a72df673f1ecbf74f",
       "genre": "learning-index",
       "status": "reviewed",
       "structure": {
@@ -31093,18 +31093,18 @@
       },
       "review": {
         "path": "INDEX.md",
-        "sha256": "0d8a853727615006ca6de2aa9406286093168afa867d8f9549520ad5f7b45bb4",
+        "sha256": "32170dd92c1f66cc9bd579adbe5e0411dce3dd42b882d31a72df673f1ecbf74f",
         "status": "reviewed",
-        "reviewer": "Codex",
+        "reviewer": "OpenCode",
         "reviewDate": "2026-12-29",
         "fullContentRead": true,
-        "notes": "Full read of 209 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Updated the totals, exercise link and footer. The footer no longer quotes an older second file total. A one-hour task gives the reader a failure to explain before the longer study routes.",
+        "notes": "Full read of 209 lines. The exercise line now points to RetryLab after Refund Replay, and the restamped count matches live disk. The count badge measures corpus scope and cannot predict interview outcomes; the new link adds a second concrete failure.",
         "findings": []
       }
     },
     {
       "path": "README.md",
-      "sha256": "64e8196456ba095c48ee0b2eb98a0951b2bae898a2d07e261f8f96710ce147a0",
+      "sha256": "7811a57dc0214769c153d305c32bcb12c42a17f9f2555a225a3e00e3005b7879",
       "genre": "operational-or-project",
       "status": "reviewed",
       "structure": {
@@ -31123,12 +31123,12 @@
       },
       "review": {
         "path": "README.md",
-        "sha256": "64e8196456ba095c48ee0b2eb98a0951b2bae898a2d07e261f8f96710ce147a0",
+        "sha256": "7811a57dc0214769c153d305c32bcb12c42a17f9f2555a225a3e00e3005b7879",
         "status": "reviewed",
-        "reviewer": "Codex",
+        "reviewer": "OpenCode",
         "reviewDate": "2026-12-29",
         "fullContentRead": true,
-        "notes": "Full read of 115 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Added a direct invitation to reproduce the two receipts, verified the new link and refreshed the date and file count. The local failure is visible before a reader chooses an interview path.",
+        "notes": "Full read of 115 lines. The opening exercise now invites the reader from Refund Replay to RetryLab, and the badge matches the 996-file corpus. The opening gives a visible failure before the study paths; it does not claim that running the starter proves mastery.",
         "findings": []
       }
     },
@@ -31172,7 +31172,7 @@
     },
     {
       "path": "contributing.md",
-      "sha256": "db562cc473d50d182fe48ac7ce65d39dd5221e905f69b382561a15983df038f1",
+      "sha256": "c908c8eea940c15527ef44b52fc3108ef16bd0c13e810c75e6f4d34b6daed0c0",
       "genre": "operational-or-project",
       "status": "reviewed",
       "structure": {
@@ -31200,12 +31200,12 @@
       },
       "review": {
         "path": "contributing.md",
-        "sha256": "db562cc473d50d182fe48ac7ce65d39dd5221e905f69b382561a15983df038f1",
+        "sha256": "c908c8eea940c15527ef44b52fc3108ef16bd0c13e810c75e6f4d34b6daed0c0",
         "status": "reviewed",
-        "reviewer": "Codex",
+        "reviewer": "OpenCode",
         "reviewDate": "2026-12-29",
         "fullContentRead": true,
-        "notes": "Full read of 948 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Only two file-count examples changed, verified against the generator. The refreshed examples do not change the gate or its failure conditions.",
+        "notes": "Full read of 948 lines accounted for by the prior full review plus a scoped review of this diff. Only two count examples changed. The restamped examples do not change the gate or its failure conditions; the guide still cannot substitute for running the gate.",
         "findings": []
       }
     },
@@ -32920,7 +32920,7 @@
     },
     {
       "path": "docs/verification-gates.md",
-      "sha256": "448e911cc7118e69f7b0f28bfde21feaae45e55f1b3b842e8d99ee195d0a20a8",
+      "sha256": "775035ae5f77f65e38bf0d5ce3b5626b7fe9a84db5757e65d73937f5b3c99cd4",
       "genre": "operational-or-project",
       "status": "reviewed",
       "structure": {
@@ -32935,18 +32935,18 @@
       },
       "review": {
         "path": "docs/verification-gates.md",
-        "sha256": "448e911cc7118e69f7b0f28bfde21feaae45e55f1b3b842e8d99ee195d0a20a8",
+        "sha256": "775035ae5f77f65e38bf0d5ce3b5626b7fe9a84db5757e65d73937f5b3c99cd4",
         "status": "reviewed",
-        "reviewer": "Codex",
+        "reviewer": "OpenCode",
         "reviewDate": "2026-12-29",
         "fullContentRead": true,
-        "notes": "Full read of 137 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Only the file count in the first gate description changed. The navigation count does not attest to deployment or learner performance.",
+        "notes": "Full read of 137 lines accounted for by the prior full review plus a scoped review of this diff. Only the 996-file count in gate 1 changed. The count example does not attest to deployment or learner performance; its remaining limit is unchanged.",
         "findings": []
       }
     },
     {
       "path": "examples/refund-replay/README.md",
-      "sha256": "2f439202bdd07c53b54592ab166fcd33c9341d97f45a9e2cf529d934800759ce",
+      "sha256": "24859bed1b562de09a64f637dbca20bacb52c887436a3ce51a7f3777f5d429e8",
       "genre": "learning-or-reference",
       "status": "reviewed",
       "structure": {
@@ -32954,6 +32954,7 @@
           "Reproduce it in a minute",
           "What survives a crash?",
           "Turn this into your own engineering sample",
+          "Next drill: RetryLab",
           "Scope and further reading"
         ],
         "code_fences": 1,
@@ -32963,18 +32964,18 @@
       },
       "review": {
         "path": "examples/refund-replay/README.md",
+        "sha256": "24859bed1b562de09a64f637dbca20bacb52c887436a3ce51a7f3777f5d429e8",
         "status": "reviewed",
-        "fullContentRead": true,
-        "findings": [],
-        "sha256": "2f439202bdd07c53b54592ab166fcd33c9341d97f45a9e2cf529d934800759ce",
+        "reviewer": "OpenCode",
         "reviewDate": "2026-12-29",
-        "reviewer": "Codex",
-        "notes": "Full read of 73 lines. The guide presents a $25 duplicate, an executable reproduction, four interruption points and three policy outcomes before the independent tasks. The evidence shows the safety and completion trade-off at expiry and limits the result to sequential local simulations."
+        "fullContentRead": true,
+        "notes": "Full read of 77 lines. The new Next drill section follows the Refund Replay tasks and routes to the TypeScript worker exercise. The boundary remains clear: RetryLab is a second drill, and neither example demonstrates a live provider's retention behavior.",
+        "findings": []
       }
     },
     {
       "path": "examples/slotledger/README.md",
-      "sha256": "ebf035b4cf0b523a037d6dbe1674ca5a90d0a4d0c1c47bc754ee3f24e500fe24",
+      "sha256": "8aa402a0cf18d6a48534e8286be8a447783dae9a2c3f949a277454ff7344a2b0",
       "genre": "learning-or-reference",
       "status": "reviewed",
       "structure": {
@@ -32986,27 +32987,58 @@
           "Week 4 · Keep the last slot safe",
           "Week 5 · Add test checkout and payment review",
           "Week 6 · Rehearse the pilot",
+          "RetryLab · one refund, two receipts",
           "Prepare a project sample for interviews"
         ],
-        "code_fences": 1,
+        "code_fences": 2,
         "revision_questions": 0,
         "has_summary": false,
         "has_first_principles": false
       },
       "review": {
         "path": "examples/slotledger/README.md",
-        "sha256": "ebf035b4cf0b523a037d6dbe1674ca5a90d0a4d0c1c47bc754ee3f24e500fe24",
+        "sha256": "8aa402a0cf18d6a48534e8286be8a447783dae9a2c3f949a277454ff7344a2b0",
         "status": "reviewed",
-        "reviewer": "Codex",
-        "reviewDate": "2026-12-11",
+        "reviewer": "OpenCode",
+        "reviewDate": "2026-12-29",
         "fullContentRead": true,
-        "notes": "Read the complete starter guide. Rechecked its six tests, demo and strict typecheck. Checked the guest route and test checkout build order against the roadmap and the boundary between simulated and pilot evidence.",
+        "notes": "Full read of 102 lines. The new RetryLab section follows the six-week build path and gives the failing commands before the interview guidance. The deliberately failing learner suite is separated from npm test and typecheck; the 3-pass/8-fail baseline is verified and the starter does not implement the worker.",
+        "findings": []
+      }
+    },
+    {
+      "path": "examples/slotledger/lab/retrylab/README.md",
+      "sha256": "04f3f142657d69fa638c5b01b801b077a6520aee17827022858abeb9bb5b070f",
+      "genre": "learning-or-reference",
+      "status": "reviewed",
+      "structure": {
+        "headings": [
+          "First session · 60 minutes",
+          "Contract",
+          "The harder interview",
+          "Six weeks of engineering depth",
+          "Measure your own progress",
+          "Related reading"
+        ],
+        "code_fences": 2,
+        "revision_questions": 0,
+        "has_summary": false,
+        "has_first_principles": false
+      },
+      "review": {
+        "path": "examples/slotledger/lab/retrylab/README.md",
+        "sha256": "04f3f142657d69fa638c5b01b801b077a6520aee17827022858abeb9bb5b070f",
+        "status": "reviewed",
+        "reviewer": "OpenCode",
+        "reviewDate": "2026-12-29",
+        "fullContentRead": true,
+        "notes": "Full read of 71 lines. The guide moves from the two traces through the 60-minute session, contract, harder interview questions and six-week ladder. The starter fails 8 checks by design so the learner sees a real duplicate-refund failure; the in-memory provider limits the exercise to local semantics and cannot prove live provider behavior.",
         "findings": []
       }
     },
     {
       "path": "lanes/INDEX.md",
-      "sha256": "252e7e1c6624c7b5f664272aca2046f0c07bf2ab8cdf9e8d9b539bb9460e8c94",
+      "sha256": "fe5d3b8f41b2482e81938e0d65c07169b628d17e639e2bd591826989f1344b87",
       "genre": "learning-index",
       "status": "reviewed",
       "structure": {
@@ -33023,12 +33055,12 @@
       },
       "review": {
         "path": "lanes/INDEX.md",
-        "sha256": "252e7e1c6624c7b5f664272aca2046f0c07bf2ab8cdf9e8d9b539bb9460e8c94",
+        "sha256": "fe5d3b8f41b2482e81938e0d65c07169b628d17e639e2bd591826989f1344b87",
         "status": "reviewed",
-        "reviewer": "Codex",
+        "reviewer": "OpenCode",
         "reviewDate": "2026-12-29",
         "fullContentRead": true,
-        "notes": "Full read of 37 lines accounted for by the 2026-12-11 review of unchanged text plus a scoped review of this diff. Only the repository file badge changed. The two lane destinations are unchanged. The badge measures repository scope and does not predict interview outcomes.",
+        "notes": "Full read of 37 lines accounted for by the prior full review plus a scoped review of this diff. Only the Files badge changed. The badge measures repository scope and cannot predict interview outcomes; the lane destinations are unchanged.",
         "findings": []
       }
     },

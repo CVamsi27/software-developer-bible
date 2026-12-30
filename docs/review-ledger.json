@@ -27,18 +27,18 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 6 60-realtime and 00-strategy)."
   },
   "00-strategy/00.02-resume-tips.md": {
-   "sha256": "0e5059538bad271a2076b9e443ce579b62b7c122497fed7510fd842876ec3ea0",
-   "lines": 114,
+   "sha256": "0518d752fbec0e9e501514625cdf2a4407063290e517efb1ec99979a76dfbd4f",
+   "lines": 129,
    "genre": "chapter",
    "status": "read",
-   "reviewed": "2026-11-15",
+   "reviewed": "2026-12-30",
    "evidence": {
-    "current": "Executed the Node 24 RetryLab starter checks, demo and strict typecheck; checked the new relative link to examples/slotledger. No version-sensitive claim.",
-    "readable": "Full read of 114 lines. The new paragraph follows the Refund Replay section and routes the learner to a second reproducible failure before the export checklist.",
-    "concise": "980 words. One treatment of resume evidence links out to the executable case; the new paragraph adds only the next practice step.",
-    "focused": "Canonical home for resume structure; links out to Refund Replay and RetryLab rather than retelling their worker mechanisms.",
-    "fast": "Baseline 16.8 KB raw / 6.4 KB gzip; the paragraph adds no assets or scripts.",
-    "best": "The section separates a reproducible local failure from production impact; the remaining limit is that practice cannot establish adoption."
+    "current": "No version-sensitive claim; checked new internal links and section anchors against 00.04, 00.05 and scripts/check_links.py.",
+    "readable": "Full read of 129 lines. Added a form-answering section between the export check and record-tailoring guidance, covering current-employer blanks, status truthfulness, conditional start dates and submission confirmation.",
+    "concise": "1191 words. The new section adds one four-row form table and two paragraphs; it points at the HR and startup chapters instead of repeating their scripts.",
+    "focused": "Canonical home for resume and application-form evidence; spoken gap wording stays owned by 00.04 and portal submission mechanics by 00.05.",
+    "fast": "Baseline 16.8 KB raw / 6.4 KB gzip from page-weight.json; the new prose adds no assets or scripts.",
+    "best": "The table separates truthful status choices from invented current employment; remaining limit is that recruiter screening preferences cannot be measured from the guidance."
    }
   },
   "00-strategy/00.03-star-method.md": {
@@ -58,65 +58,63 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 6 60-realtime and 00-strategy)."
   },
   "00-strategy/00.04-hr-questions.md": {
-   "sha256": "512caf354f5fa0d06610d419f7d459be8407b601290d608eceafa575dbef2dac",
-   "lines": 109,
+   "sha256": "a02ea222d7887f273a81a6d37a0338fcb16a362057f1cc692c3282e579dc18a3",
+   "lines": 123,
    "genre": "chapter",
    "status": "read",
-   "reviewed": "2026-11-24",
+   "reviewed": "2026-12-30",
    "evidence": {
-    "current": "No version-sensitive claim; checked against Levels.fyi compensation comparison boundary and 00-strategy REVISION.md sign-on separation pair.",
-    "readable": "Full read of 109 lines (666 prose words). Rewritten with concrete role-thesis script, 6 prompt-response formulas, component-by-component EUR offer arithmetic, calm counter-offer script, and decision-shaping recruiter questions.",
-    "concise": "666 words across 109 lines. Every table and script addresses a distinct HR screen or offer-comparison decision.",
-    "focused": "Canonical home for cross-lane HR screen and offer breakdown; EU/German negotiation specifics live in 80.05 and 80.31.",
-    "fast": "Measured 16.7 KB raw / 6.2 KB gzip (on the shared Jekyll shell; well under the 64 KiB gzip budget.)",
-    "best": "Separates guaranteed base, conditional bonus, one-time sign-on, and risky equity; remaining limit is that offer figures are illustrative and legal/immigration specifics require official sources."
-   },
-   "notes": "C1-C8 genuine file-by-file refinement (Wave 6 60-realtime and 00-strategy)."
+    "current": "No version-sensitive claim; checked the new links to 00.02 and the section anchor with scripts/check_links.py.",
+    "readable": "Full read of 123 lines. Expanded the career-gap row and added a reusable between-roles script with three truthfulness boundaries and a link to the resume-form section.",
+    "concise": "800 words. The new subsection adds one script and three bullets without restating the offer or negotiation arithmetic.",
+    "focused": "Canonical home for spoken HR screening answers; form fields point at 00.02 and compensation details stay in 80.05 and 80.31.",
+    "fast": "Baseline 16.7 KB raw / 6.2 KB gzip from page-weight.json; the new subsection adds no assets or scripts.",
+    "best": "The script keeps an ended venture distinct from current employment; remaining limit is that legal work-authorization questions still require official sources."
+   }
   },
   "00-strategy/00.05-find-startup-roles.md": {
-   "sha256": "d47120b25020886b492b90c88121c5f40e1f425b6f57fc3a34a21bb4e0713a22",
-   "lines": 228,
+   "sha256": "0d6ec195dcb52cec186e86179dd90304ca6221169d294d351ac92f3c148ffdd5",
+   "lines": 238,
    "genre": "chapter",
    "status": "read",
-   "reviewed": "2026-11-24",
+   "reviewed": "2026-12-30",
    "evidence": {
-    "current": "Checked against live HTTP 200 probes on 2026-11-23 for all new VC portfolio and startup hub URLs (Sequoia, Index Ventures, Point Nine, a16z, Accel, Arbeitnow, Remotive); scripts/job_board_watch.py --discover executed via offline unit test. Equity math is explicitly marked illustrative.",
-    "readable": "Full read of 228 lines (1694 prose words). Rewritten in plain senior-engineer prose: authority-vs-cache hook, VC portfolio hubs by market, copy-paste ATS search queries, 7-fact tracker table, worked ESOP/VSOP equity math, live automation workflow, and pipeline rules.",
-    "concise": "1694 words across 228 lines. Each section adds a distinct workflow stage (discovery hubs, ATS search queries, fact verification, equity math, automation boundaries, referrals) with no restated tables.",
-    "focused": "Canonical home for startup job discovery and ATS verification. Company research templates stay in 80.07 and German database schema in 80.23; personal target data remains outside this public repo.",
-    "fast": "Measured 30.7 KB raw / 10.2 KB gzip (on the shared Jekyll shell; text only, well under the 64 KiB gzip budget.)",
-    "best": "Gives concrete ATS search templates, live script usage, and worked equity dilution math while explicitly bounding what public boards cannot see (stealth/network roles) and what tools must never auto-submit."
-   },
-   "notes": "C1-C8 genuine file-by-file refinement (Wave 6 60-realtime and 00-strategy)."
+    "current": "No version-sensitive claim; checked the new internal links and heading slug with scripts/check_links.py and scripts/check_structure.py; ATS platform names were already verified.",
+    "readable": "Full read of 238 lines. Added section 8 on reading back form controls, submitting once, distinguishing transient warnings from verification failures, saving submitted answers and following up.",
+    "concise": "1950 words. The new section adds five bullets around submission verification and links out to the resume and tracker guidance rather than repeating them.",
+    "focused": "Canonical home for startup discovery and ATS application verification; disclosure wording stays in 00.02 and the weekly loop in 80.35.",
+    "fast": "Baseline 30.7 KB raw / 10.2 KB gzip from page-weight.json; the new section adds no assets or scripts.",
+    "best": "Separates portal success from inbox receipts and CAPTCHA failures; remaining limit is that outcomes depend on employer behavior outside the candidate's control."
+   }
   },
   "00-strategy/INDEX.md": {
-   "sha256": "0cffdad8b7439d1882138824ba3638e3e89fb525b27ead493f5adfa2cdcb94d7",
+   "sha256": "6fd15bdbb6cf7a6bb9c6ecea6963f8d20ced03d26cd13a9d14937cb7dc57c717",
    "lines": 61,
    "genre": "index",
    "status": "read",
-   "reviewed": "2026-12-29",
+   "reviewed": "2026-12-30",
    "evidence": {
-    "current": "Executed the Node 24.22.2 crash scenarios, checked the recorded totals, and tested the browser controls at five widths.",
-    "readable": "Full read of 61 lines. The practice paragraph places the refund exercise between the resume and communication passes.",
-    "concise": "296 words. This route points at the executable example and leaves the recovery mechanism there.",
-    "focused": "This route points at the executable example and leaves the recovery mechanism there.",
-    "fast": "Baseline 10.6 KB raw / 3.7 KB gzip. Local Jekyll output measured 11750 bytes and 4186 gzip bytes.",
-    "best": "The reader must predict a crash result and explain a failure case before presenting a repair."
+    "current": "Verified against scripts/read_time.py --write which restamped the section study time from 36 to 40 minutes after the four strategy edits.",
+    "readable": "Full read of 61 lines. Only the study-time blurb and Read time badge changed; the reading order and exercise links remain intact.",
+    "concise": "296 words. The index keeps one line per chapter and points at the chapters instead of reproducing their new tables.",
+    "focused": "The section index route points at the canonical chapters and leaves form, HR and startup details there.",
+    "fast": "Baseline 10.6 KB raw / 3.7 KB gzip from page-weight.json; only two read-time fields changed.",
+    "best": "The restamped estimate reflects the larger chapters but cannot prove readiness; remaining limit is unchanged."
    }
   },
   "00-strategy/REVISION.md": {
-   "sha256": "b0c6cc3e98d31812a23b62eeb7678bcf80dc7e843c2ab15129fec37c5724bd4c",
-   "lines": 109,
+   "sha256": "9cae36d28eecedcdf67dfd5da3878631b0c7017e9ae8741c9ade3217d9575479",
+   "lines": 125,
    "genre": "revision",
    "status": "read",
-   "reviewed": "2026-12-29",
+   "reviewed": "2026-12-30",
    "evidence": {
-    "current": "Executed the Node 24.22.2 crash scenarios, checked the recorded totals, and tested the browser controls at five widths.",
-    "readable": "Full read of 109 lines. The new pair asks for the provider evidence missing from a success status and the limits of running supplied cases.",
-    "concise": "987 words. The new questions link out to the canonical experiment and keep the remaining experience and hiring questions intact.",
-    "focused": "The new questions link out to the canonical experiment and keep the remaining experience and hiring questions intact.",
-    "fast": "Baseline 12.5 KB raw / 4.5 KB gzip. Local Jekyll output measured 15005 bytes and 5425 gzip bytes.",
-    "best": "An interview answer cannot confuse supplied work with the candidate\u2019s own contribution."
+    "current": "No version-sensitive claim; checked the new anchor links to 00.02 and 00.04 with scripts/check_links.py and the answers against the edited chapters.",
+    "readable": "Full read of 125 lines. Added retrieval questions on current-employer fields, missing email receipts, CAPTCHA loops and explaining a career gap without hiding it.",
+    "concise": "1273 words. Four new Q&A pairs test the new sections while keeping existing authored pairs and pointing to the canonical chapter anchors.",
+    "focused": "Canonical active-recall companion for 00-strategy; answers link out to the chapter sections instead of retelling them in full.",
+    "fast": "Baseline 12.5 KB raw / 4.5 KB gzip from page-weight.json; the new pairs add no assets or scripts.",
+    "best": "The pairs test form and screen wording recall; remaining limit is that they do not simulate a live recruiter conversation."
    }
   },
   "10-frontend/10.1-javascript/01-execution-and-scope/10.1.1.01-execution-context.md": {
@@ -13912,20 +13910,19 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 8 80-lanes-abroad-full-stack)."
   },
   "80-lanes-abroad-full-stack/80.35-germany-target-engine.md": {
-   "sha256": "f75e918759425ecb64e21b1367e9b951a66445b2e44e8b2881fda7e73600a216",
-   "lines": 77,
+   "sha256": "8e3cccbbf9c47a376ed782f09afb10ae6c90472b927eb69ce367d1b41a691cd1",
+   "lines": 79,
    "genre": "lane",
    "status": "read",
-   "reviewed": "2026-11-24",
+   "reviewed": "2026-12-30",
    "evidence": {
-    "current": "No version-sensitive claim; checked against scripts/job_board_watch.py --discover workflow, AGENTS.md private-workspace rules, and 80.x REVISION.md rejection-diagnosis Q&A.",
-    "readable": "Full read of 77 lines (617 prose words). Rewritten into a practical 6-step weekly search operating loop: live req check, 5-minute constraint screen, 4-record private layout, automation review boundary, honest rejection diagnosis, and weekly funnel math.",
-    "concise": "617 words across 77 lines. Focused operational engine with clear boundaries and zero duplicated company lists.",
-    "focused": "Canonical weekly job-search operating loop for Germany/EU; discovery channels stay in 00.05 and database schema in 80.23.",
-    "fast": "Measured 14.0 KB raw / 5.1 KB gzip. (on the shared Jekyll shell; well under the 64 KiB gzip budget.)",
-    "best": "Keeps outreach and applications evidence-driven; remaining limit is that fast rejections rarely expose their exact filter so funnel changes must be tracked over real sample sizes."
-   },
-   "notes": "C1-C8 genuine file-by-file refinement (Phase 24A: lanes, projects, active docs, and root guides)."
+    "current": "No version-sensitive claim; checked the new disclosure paragraph against 00.02 form guidance and 80.06 visa wording; internal links verified by scripts/check_links.py.",
+    "readable": "Full read of 79 lines. Added one paragraph fixing five disclosure facts and making German start dates conditional on work authorization and relocation.",
+    "concise": "715 words. The paragraph adds one reusable disclosure checklist without duplicating discovery channels or company lists.",
+    "focused": "Canonical weekly Germany target loop; form mechanics stay in 00.02 and visa route details in 80.06.",
+    "fast": "Baseline 14.0 KB raw / 5.1 KB gzip from page-weight.json; the paragraph adds no assets or scripts.",
+    "best": "Keeps location and sponsorship answers consistent across portals; remaining limit is that written employer support still needs confirmation."
+   }
   },
   "80-lanes-abroad-full-stack/80.36-docita-complete-interview-defense.md": {
    "sha256": "cd895589dccc652fa5115b57cfa702816f3b364b1f479eb49cd0d33414aa61c7",
@@ -13960,20 +13957,19 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 8 80-lanes-abroad-full-stack)."
   },
   "80-lanes-abroad-full-stack/REVISION.md": {
-   "sha256": "c45d49449d693f802faad13af71a3f6f52517d928b8395fad82b208a29e741ce",
-   "lines": 378,
+   "sha256": "fc3ef460d1daa3904eda90d18f09c2245ef867a477c19e1db47b3fccc8c2bcb0",
+   "lines": 382,
    "genre": "revision",
    "status": "read",
-   "reviewed": "2026-11-24",
+   "reviewed": "2026-12-30",
    "evidence": {
-    "current": "Checked against rewritten 80-lanes-abroad-full-stack/ chapters and 2026 EU hiring/visa thresholds; all source links verified.",
-    "readable": "Full read of 378 lines (2937 prose words). Full read verified all authored Q&A pairs remain accurate, well-structured, and aligned with the rewritten 80.01-80.36 guides.",
-    "concise": "2937 words across 378 lines. Trimmed filler and kept direct explanations, tables, and actionable checklists.",
-    "focused": "Canonical active-recall companion for Lane 80; kept separate from learning guides per repo convention.",
-    "fast": "Measured 33.4 KB raw / 11.1 KB gzip.",
-    "best": "Remaining limit is written recall questions test conceptual readiness and should be paired with live timed mock interviews."
-   },
-   "notes": "C1-C8 genuine file-by-file refinement (Wave 8 80-lanes-abroad-full-stack)."
+    "current": "Checked against 80.35 and its new disclosure paragraph; no version-sensitive or threshold claim.",
+    "readable": "Full read of 382 lines. Added one question on keeping sponsorship, location, on-site ability and conditional start dates consistent across German forms and interviews.",
+    "concise": "3005 words. The single added pair tests disclosure consistency without repeating the visa playbook or company database.",
+    "focused": "Canonical active-recall companion for Lane 80; it points at the target engine rather than duplicating route thresholds.",
+    "fast": "Baseline 33.4 KB raw / 11.1 KB gzip from page-weight.json; the added pair adds no assets or scripts.",
+    "best": "Tests whether a candidate can keep conditional start-date facts stable; remaining limit is that written recall does not equal live negotiation skill."
+   }
   },
   "81-lanes-indian-sde-faang/81.01-complete-guide.md": {
    "sha256": "8f4f83e03638631fdc9c96fac0742c3ee43ddfafb308ad419f7f1b802aad4d1d",
@@ -14392,18 +14388,18 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 11A root repository docs)."
   },
   "INDEX.md": {
-   "sha256": "32170dd92c1f66cc9bd579adbe5e0411dce3dd42b882d31a72df673f1ecbf74f",
+   "sha256": "9bd49a6136a902d49104024fbcb1f1f705d915fc4e058d4585eb52d651791c55",
    "lines": 209,
    "genre": "index",
    "status": "read",
-   "reviewed": "2026-11-15",
+   "reviewed": "2026-12-30",
    "evidence": {
-    "current": "Verified against scripts/check_counts.py --write and the regenerated search catalog from scripts/gen_master_index.py; executed the Node 24 RetryLab checks.",
-    "readable": "Full read of 209 lines. The exercise line now points to RetryLab after Refund Replay, and the restamped count matches live disk.",
-    "concise": "507 words. The index names both runnable failures in two sentences and links out to their guides.",
-    "focused": "Canonical root index; it links out to examples rather than duplicating their instructions.",
-    "fast": "Baseline 35.6 KB raw / 9.2 KB gzip; only badge digits and one sentence changed.",
-    "best": "The count badge measures corpus scope and cannot predict interview outcomes; the new link adds a second concrete failure."
+    "current": "Verified against scripts/check_counts.py --write and scripts/read_time.py --write; the study time, line count and generated search catalog were restamped.",
+    "readable": "Full read of 209 lines accounted for by the prior full review plus a scoped review of this diff. Only the study-time total changed from 93 h 42 m to 93 h 46 m and the line count from 165K to 166K.",
+    "concise": "507 words. The root index keeps one navigation entry per stack and links out to chapters.",
+    "focused": "Canonical root index; it links out to stack pages and leaves the new form guidance inside 00-strategy.",
+    "fast": "Baseline 35.6 KB raw / 9.2 KB gzip from page-weight.json; only totals and digits changed.",
+    "best": "The larger study estimate reflects added prose but cannot predict interview outcomes; remaining limit is unchanged."
    }
   },
   "README.md": {
@@ -14438,18 +14434,18 @@
    "notes": "C1-C8 genuine file-by-file refinement (Phase 24A: lanes, projects, active docs, and root guides)."
   },
   "contributing.md": {
-   "sha256": "c908c8eea940c15527ef44b52fc3108ef16bd0c13e810c75e6f4d34b6daed0c0",
+   "sha256": "f11dd39ab9e47d1b15bd519b3efd3a50076e3c1201ad003656d1b59d826af97e",
    "lines": 948,
    "genre": "meta",
    "status": "read",
-   "reviewed": "2026-11-15",
+   "reviewed": "2026-12-30",
    "evidence": {
-    "current": "Checked against scripts/check_counts.py --write and scripts/gen_master_index.py; both quoted examples were restamped to 996 files.",
-    "readable": "Full read of 948 lines accounted for by the prior full review plus a scoped review of this diff. Only two count examples changed.",
-    "concise": "3318 words. The contributor guide keeps its canonical count-guard explanation.",
-    "focused": "The contributor guide is the canonical home for contributor mechanics; the counts point at check_counts.py instead of duplicating its logic.",
-    "fast": "Baseline not built as HTML; 53.1 KB Markdown source served raw; no new assets were added.",
-    "best": "The restamped examples do not change the gate or its failure conditions; the guide still cannot substitute for running the gate."
+    "current": "Verified against scripts/check_counts.py --write; both quoted repo-scale examples were restamped to 166K lines after the strategy edits.",
+    "readable": "Full read of 948 lines accounted for by the prior full review plus a scoped review of this diff. Only the two repo-scale line-count examples changed.",
+    "concise": "3318 words. The contributor guide keeps its canonical count-guard explanation with one updated example.",
+    "focused": "Canonical contributor mechanics home; the count guard is referenced rather than reimplemented in prose.",
+    "fast": "Baseline not built as HTML; 53.1 KB Markdown source served raw from page-weight.json; no new assets.",
+    "best": "The restamped examples do not change the gates or failure conditions; the guide still cannot replace running verify.sh."
    }
   },
   "design-qa.md": {
@@ -14693,18 +14689,18 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 11C historical reports and review ledgers)."
   },
   "docs/api-contract.md": {
-   "sha256": "343d7329a55da104056eeca898772f5ac0054c6d5cd757bad4d9248bbc429a9a",
+   "sha256": "74f4cc8869d0e5f584c2ffff8c710f113146ec95c25bb1ebec4661c6eabd6f7b",
    "lines": 115,
    "genre": "doc",
    "status": "read",
-   "reviewed": "2026-12-29",
+   "reviewed": "2026-12-30",
    "evidence": {
-    "current": "Checked against the earlier reviewed bytes, the file count generator and the updated search catalog.",
-    "readable": "Full read of 115 lines accounted for by the 2026-11-24 review of unchanged text plus a scoped review of this diff. The generated total reading time increased by two minutes, with no schema or path change.",
+    "current": "Verified against scripts/check_counts.py --write and the regenerated api/index.json; the example read_minutes total changed from 5622 to 5626.",
+    "readable": "Full read of 115 lines accounted for by the prior full review plus a scoped review of this diff. Only the example read_minutes total changed.",
     "concise": "260 words. The API example stays aligned with the canonical generated chapter catalog.",
-    "focused": "The API example stays aligned with the canonical generated chapter catalog.",
-    "fast": "Baseline 23.5 KB raw / 5.5 KB gzip. Local Jekyll output measured 24653 bytes and 5788 gzip bytes.",
-    "best": "The estimate cannot establish completion or mastery."
+    "focused": "This contract documents the generated API example; generator behavior stays owned by scripts/gen_master_index.py.",
+    "fast": "Baseline 23.5 KB raw / 5.5 KB gzip from page-weight.json; only one total changed.",
+    "best": "The read-minute total cannot establish completion or learning; remaining limit is unchanged."
    }
   },
   "docs/deployment.md": {
@@ -15236,18 +15232,18 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 11B live operational and governance docs)."
   },
   "docs/verification-gates.md": {
-   "sha256": "775035ae5f77f65e38bf0d5ce3b5626b7fe9a84db5757e65d73937f5b3c99cd4",
+   "sha256": "cf10fbf3924b06bf4a91ececaf906aab2cb3652d0e16aeebaf787e5e333a9a13",
    "lines": 137,
    "genre": "doc",
    "status": "read",
-   "reviewed": "2026-11-15",
+   "reviewed": "2026-12-30",
    "evidence": {
-    "current": "Checked against scripts/check_counts.py --write and the regenerated search catalog; the first gate's example count now matches live disk.",
-    "readable": "Full read of 137 lines accounted for by the prior full review plus a scoped review of this diff. Only the 996-file count in gate 1 changed.",
-    "concise": "707 words. The gate table keeps one explanation per gate and links out to the canonical scripts.",
-    "focused": "This page is the canonical home for gate descriptions; the counts point at check_counts.py and the generated catalog.",
-    "fast": "Baseline 78.9 KB raw / 23.7 KB gzip; no structural or asset changes.",
-    "best": "The count example does not attest to deployment or learner performance; its remaining limit is unchanged."
+    "current": "Verified against scripts/check_counts.py --write; gate 1's repo-scale example was restamped to 166K lines after the strategy edits.",
+    "readable": "Full read of 137 lines accounted for by the prior full review plus a scoped review of this diff. Only the 166K-line count in gate 1 changed.",
+    "concise": "707 words. The gate table keeps one explanation per gate and points at the canonical scripts.",
+    "focused": "Canonical gate description home; counts point at check_counts.py and the generated catalog.",
+    "fast": "Baseline 78.9 KB raw / 23.7 KB gzip from page-weight.json; no structural or asset changes.",
+    "best": "The updated example does not attest to deployment or learner performance; remaining limit is unchanged."
    }
   },
   "lanes/INDEX.md": {

@@ -45,7 +45,7 @@
     },
     {
       "path": "00-strategy/00.02-resume-tips.md",
-      "sha256": "0e5059538bad271a2076b9e443ce579b62b7c122497fed7510fd842876ec3ea0",
+      "sha256": "0518d752fbec0e9e501514625cdf2a4407063290e517efb1ec99979a76dfbd4f",
       "genre": "learning-or-reference",
       "status": "reviewed",
       "structure": {
@@ -58,6 +58,7 @@
           "Show senior responsibility",
           "Give a reviewer a failure they can reproduce",
           "Check the exported file",
+          "Answer employment status truthfully on application forms",
           "Tailor from one record",
           "When profile views lead nowhere",
           "Common Mistakes",
@@ -72,12 +73,12 @@
       },
       "review": {
         "path": "00-strategy/00.02-resume-tips.md",
-        "sha256": "0e5059538bad271a2076b9e443ce579b62b7c122497fed7510fd842876ec3ea0",
+        "sha256": "0518d752fbec0e9e501514625cdf2a4407063290e517efb1ec99979a76dfbd4f",
         "status": "reviewed",
         "reviewer": "OpenCode",
-        "reviewDate": "2026-12-29",
+        "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Full read of 114 lines. The new paragraph follows the Refund Replay section and routes the learner to a second reproducible failure before the export checklist. The section separates a reproducible local failure from production impact; the remaining limit is that practice cannot establish adoption.",
+        "notes": "Full read of 129 lines. Added a form-answering section between the export check and record-tailoring guidance, covering current-employer blanks, status truthfulness, conditional start dates and submission confirmation. The table separates truthful status choices from invented current employment; remaining limit is that recruiter screening preferences cannot be measured from the guidance.",
         "findings": []
       }
     },
@@ -117,7 +118,7 @@
     },
     {
       "path": "00-strategy/00.04-hr-questions.md",
-      "sha256": "512caf354f5fa0d06610d419f7d459be8407b601290d608eceafa575dbef2dac",
+      "sha256": "a02ea222d7887f273a81a6d37a0338fcb16a362057f1cc692c3282e579dc18a3",
       "genre": "learning-or-reference",
       "status": "reviewed",
       "structure": {
@@ -141,18 +142,18 @@
       },
       "review": {
         "path": "00-strategy/00.04-hr-questions.md",
-        "sha256": "512caf354f5fa0d06610d419f7d459be8407b601290d608eceafa575dbef2dac",
+        "sha256": "a02ea222d7887f273a81a6d37a0338fcb16a362057f1cc692c3282e579dc18a3",
         "status": "reviewed",
-        "reviewer": "root",
-        "reviewDate": "2026-11-24",
+        "reviewer": "OpenCode",
+        "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Wave 6 C1-C8 refinement (2026-11-24): Full read of 109 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and version alignment.",
+        "notes": "Full read of 123 lines. Expanded the career-gap row and added a reusable between-roles script with three truthfulness boundaries and a link to the resume-form section. The script keeps an ended venture distinct from current employment; remaining limit is that legal work-authorization questions still require official sources.",
         "findings": []
       }
     },
     {
       "path": "00-strategy/00.05-find-startup-roles.md",
-      "sha256": "d47120b25020886b492b90c88121c5f40e1f425b6f57fc3a34a21bb4e0713a22",
+      "sha256": "0d6ec195dcb52cec186e86179dd90304ca6221169d294d351ac92f3c148ffdd5",
       "genre": "learning-or-reference",
       "status": "reviewed",
       "structure": {
@@ -166,6 +167,7 @@
           "5. Verify Legitimacy Before Investing Time",
           "6. Automate Live Discovery and Liveness Checks Without Outsourcing Decisions",
           "7. Run a Small Pipeline and Know What Boards Cannot See",
+          "8. Submit, Confirm and Record the Application",
           "Summary",
           "See Also",
           "References & Learn More"
@@ -177,18 +179,18 @@
       },
       "review": {
         "path": "00-strategy/00.05-find-startup-roles.md",
-        "sha256": "d47120b25020886b492b90c88121c5f40e1f425b6f57fc3a34a21bb4e0713a22",
+        "sha256": "0d6ec195dcb52cec186e86179dd90304ca6221169d294d351ac92f3c148ffdd5",
         "status": "reviewed",
-        "reviewer": "root",
-        "reviewDate": "2026-11-24",
+        "reviewer": "OpenCode",
+        "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Wave 6 C1-C8 refinement (2026-11-24): Full read of 228 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and version alignment.",
+        "notes": "Full read of 238 lines. Added section 8 on reading back form controls, submitting once, distinguishing transient warnings from verification failures, saving submitted answers and following up. Separates portal success from inbox receipts and CAPTCHA failures; remaining limit is that outcomes depend on employer behavior outside the candidate's control.",
         "findings": []
       }
     },
     {
       "path": "00-strategy/INDEX.md",
-      "sha256": "0cffdad8b7439d1882138824ba3638e3e89fb525b27ead493f5adfa2cdcb94d7",
+      "sha256": "6fd15bdbb6cf7a6bb9c6ecea6963f8d20ced03d26cd13a9d14937cb7dc57c717",
       "genre": "learning-index",
       "status": "reviewed",
       "structure": {
@@ -208,18 +210,18 @@
       },
       "review": {
         "path": "00-strategy/INDEX.md",
-        "sha256": "0cffdad8b7439d1882138824ba3638e3e89fb525b27ead493f5adfa2cdcb94d7",
+        "sha256": "6fd15bdbb6cf7a6bb9c6ecea6963f8d20ced03d26cd13a9d14937cb7dc57c717",
         "status": "reviewed",
-        "reviewer": "Codex",
-        "reviewDate": "2026-12-29",
+        "reviewer": "OpenCode",
+        "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Full read of 61 lines. The practice paragraph places the refund exercise between the resume and communication passes. The reader must predict a crash result and explain a failure case before presenting a repair.",
+        "notes": "Full read of 61 lines. Only the study-time blurb and Read time badge changed; the reading order and exercise links remain intact. The restamped estimate reflects the larger chapters but cannot prove readiness; remaining limit is unchanged.",
         "findings": []
       }
     },
     {
       "path": "00-strategy/REVISION.md",
-      "sha256": "b0c6cc3e98d31812a23b62eeb7678bcf80dc7e843c2ab15129fec37c5724bd4c",
+      "sha256": "9cae36d28eecedcdf67dfd5da3878631b0c7017e9ae8741c9ade3217d9575479",
       "genre": "revision",
       "status": "reviewed",
       "structure": {
@@ -234,18 +236,18 @@
           "References"
         ],
         "code_fences": 0,
-        "revision_questions": 16,
+        "revision_questions": 20,
         "has_summary": true,
         "has_first_principles": false
       },
       "review": {
         "path": "00-strategy/REVISION.md",
-        "sha256": "b0c6cc3e98d31812a23b62eeb7678bcf80dc7e843c2ab15129fec37c5724bd4c",
+        "sha256": "9cae36d28eecedcdf67dfd5da3878631b0c7017e9ae8741c9ade3217d9575479",
         "status": "reviewed",
-        "reviewer": "Codex",
-        "reviewDate": "2026-12-29",
+        "reviewer": "OpenCode",
+        "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Full read of 109 lines. The new pair asks for the provider evidence missing from a success status and the limits of running supplied cases. An interview answer cannot confuse supplied work with the candidate’s own contribution.",
+        "notes": "Full read of 125 lines. Added retrieval questions on current-employer fields, missing email receipts, CAPTCHA loops and explaining a career gap without hiding it. The pairs test form and screen wording recall; remaining limit is that they do not simulate a live recruiter conversation.",
         "findings": []
       }
     },
@@ -30048,7 +30050,7 @@
     },
     {
       "path": "80-lanes-abroad-full-stack/80.35-germany-target-engine.md",
-      "sha256": "f75e918759425ecb64e21b1367e9b951a66445b2e44e8b2881fda7e73600a216",
+      "sha256": "8e3cccbbf9c47a376ed782f09afb10ae6c90472b927eb69ce367d1b41a691cd1",
       "genre": "role-guide",
       "status": "reviewed",
       "structure": {
@@ -30070,12 +30072,12 @@
       },
       "review": {
         "path": "80-lanes-abroad-full-stack/80.35-germany-target-engine.md",
-        "sha256": "f75e918759425ecb64e21b1367e9b951a66445b2e44e8b2881fda7e73600a216",
+        "sha256": "8e3cccbbf9c47a376ed782f09afb10ae6c90472b927eb69ce367d1b41a691cd1",
         "status": "reviewed",
-        "reviewer": "root",
-        "reviewDate": "2026-11-24",
+        "reviewer": "OpenCode",
+        "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Phase 24A: lanes, projects, active docs, and root guides C1-C8 refinement (2026-11-24): Full read of 77 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and completeness.",
+        "notes": "Full read of 79 lines. Added one paragraph fixing five disclosure facts and making German start dates conditional on work authorization and relocation. Keeps location and sponsorship answers consistent across portals; remaining limit is that written employer support still needs confirmation.",
         "findings": []
       }
     },
@@ -30147,7 +30149,7 @@
     },
     {
       "path": "80-lanes-abroad-full-stack/REVISION.md",
-      "sha256": "c45d49449d693f802faad13af71a3f6f52517d928b8395fad82b208a29e741ce",
+      "sha256": "fc3ef460d1daa3904eda90d18f09c2245ef867a477c19e1db47b3fccc8c2bcb0",
       "genre": "revision",
       "status": "reviewed",
       "structure": {
@@ -30195,18 +30197,18 @@
           "References & Learn More"
         ],
         "code_fences": 0,
-        "revision_questions": 51,
+        "revision_questions": 52,
         "has_summary": true,
         "has_first_principles": false
       },
       "review": {
         "path": "80-lanes-abroad-full-stack/REVISION.md",
-        "sha256": "c45d49449d693f802faad13af71a3f6f52517d928b8395fad82b208a29e741ce",
+        "sha256": "fc3ef460d1daa3904eda90d18f09c2245ef867a477c19e1db47b3fccc8c2bcb0",
         "status": "reviewed",
-        "reviewer": "root",
-        "reviewDate": "2026-11-24",
+        "reviewer": "OpenCode",
+        "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Wave 8 C1-C8 refinement (2026-11-24): Full read of 378 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and completeness.",
+        "notes": "Full read of 382 lines. Added one question on keeping sponsorship, location, on-site ability and conditional start dates consistent across German forms and interviews. Tests whether a candidate can keep conditional start-date facts stable; remaining limit is that written recall does not equal live negotiation skill.",
         "findings": []
       }
     },
@@ -31075,7 +31077,7 @@
     },
     {
       "path": "INDEX.md",
-      "sha256": "32170dd92c1f66cc9bd579adbe5e0411dce3dd42b882d31a72df673f1ecbf74f",
+      "sha256": "9bd49a6136a902d49104024fbcb1f1f705d915fc4e058d4585eb52d651791c55",
       "genre": "learning-index",
       "status": "reviewed",
       "structure": {
@@ -31093,12 +31095,12 @@
       },
       "review": {
         "path": "INDEX.md",
-        "sha256": "32170dd92c1f66cc9bd579adbe5e0411dce3dd42b882d31a72df673f1ecbf74f",
+        "sha256": "9bd49a6136a902d49104024fbcb1f1f705d915fc4e058d4585eb52d651791c55",
         "status": "reviewed",
         "reviewer": "OpenCode",
-        "reviewDate": "2026-12-29",
+        "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Full read of 209 lines. The exercise line now points to RetryLab after Refund Replay, and the restamped count matches live disk. The count badge measures corpus scope and cannot predict interview outcomes; the new link adds a second concrete failure.",
+        "notes": "Full read of 209 lines accounted for by the prior full review plus a scoped review of this diff. Only the study-time total changed from 93 h 42 m to 93 h 46 m and the line count from 165K to 166K. The larger study estimate reflects added prose but cannot predict interview outcomes; remaining limit is unchanged.",
         "findings": []
       }
     },
@@ -31172,7 +31174,7 @@
     },
     {
       "path": "contributing.md",
-      "sha256": "c908c8eea940c15527ef44b52fc3108ef16bd0c13e810c75e6f4d34b6daed0c0",
+      "sha256": "f11dd39ab9e47d1b15bd519b3efd3a50076e3c1201ad003656d1b59d826af97e",
       "genre": "operational-or-project",
       "status": "reviewed",
       "structure": {
@@ -31200,12 +31202,12 @@
       },
       "review": {
         "path": "contributing.md",
-        "sha256": "c908c8eea940c15527ef44b52fc3108ef16bd0c13e810c75e6f4d34b6daed0c0",
+        "sha256": "f11dd39ab9e47d1b15bd519b3efd3a50076e3c1201ad003656d1b59d826af97e",
         "status": "reviewed",
         "reviewer": "OpenCode",
-        "reviewDate": "2026-12-29",
+        "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Full read of 948 lines accounted for by the prior full review plus a scoped review of this diff. Only two count examples changed. The restamped examples do not change the gate or its failure conditions; the guide still cannot substitute for running the gate.",
+        "notes": "Full read of 948 lines accounted for by the prior full review plus a scoped review of this diff. Only the two repo-scale line-count examples changed. The restamped examples do not change the gates or failure conditions; the guide still cannot replace running verify.sh.",
         "findings": []
       }
     },
@@ -31707,7 +31709,7 @@
     },
     {
       "path": "docs/api-contract.md",
-      "sha256": "343d7329a55da104056eeca898772f5ac0054c6d5cd757bad4d9248bbc429a9a",
+      "sha256": "74f4cc8869d0e5f584c2ffff8c710f113146ec95c25bb1ebec4661c6eabd6f7b",
       "genre": "operational-or-project",
       "status": "reviewed",
       "structure": {
@@ -31725,12 +31727,12 @@
       },
       "review": {
         "path": "docs/api-contract.md",
-        "sha256": "343d7329a55da104056eeca898772f5ac0054c6d5cd757bad4d9248bbc429a9a",
+        "sha256": "74f4cc8869d0e5f584c2ffff8c710f113146ec95c25bb1ebec4661c6eabd6f7b",
         "status": "reviewed",
-        "reviewer": "Codex",
-        "reviewDate": "2026-12-29",
+        "reviewer": "OpenCode",
+        "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Full read of 115 lines accounted for by the 2026-11-24 review of unchanged text plus a scoped review of this diff. The generated total reading time increased by two minutes, with no schema or path change. The estimate cannot establish completion or mastery.",
+        "notes": "Full read of 115 lines accounted for by the prior full review plus a scoped review of this diff. Only the example read_minutes total changed. The read-minute total cannot establish completion or learning; remaining limit is unchanged.",
         "findings": [],
         "metadataReview": {
           "previousReviewedSha256": "48780da8ce4f3fd3468b51ff2f7e0654bc40de383d3d001428b95d4179abb985",
@@ -32920,7 +32922,7 @@
     },
     {
       "path": "docs/verification-gates.md",
-      "sha256": "775035ae5f77f65e38bf0d5ce3b5626b7fe9a84db5757e65d73937f5b3c99cd4",
+      "sha256": "cf10fbf3924b06bf4a91ececaf906aab2cb3652d0e16aeebaf787e5e333a9a13",
       "genre": "operational-or-project",
       "status": "reviewed",
       "structure": {
@@ -32935,12 +32937,12 @@
       },
       "review": {
         "path": "docs/verification-gates.md",
-        "sha256": "775035ae5f77f65e38bf0d5ce3b5626b7fe9a84db5757e65d73937f5b3c99cd4",
+        "sha256": "cf10fbf3924b06bf4a91ececaf906aab2cb3652d0e16aeebaf787e5e333a9a13",
         "status": "reviewed",
         "reviewer": "OpenCode",
-        "reviewDate": "2026-12-29",
+        "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Full read of 137 lines accounted for by the prior full review plus a scoped review of this diff. Only the 996-file count in gate 1 changed. The count example does not attest to deployment or learner performance; its remaining limit is unchanged.",
+        "notes": "Full read of 137 lines accounted for by the prior full review plus a scoped review of this diff. Only the 166K-line count in gate 1 changed. The updated example does not attest to deployment or learner performance; remaining limit is unchanged.",
         "findings": []
       }
     },

@@ -54,6 +54,14 @@ Source: [Resume Tips for Senior Full Stack Engineers](00.02-resume-tips.md)
 
 **A:** You reproduced the example. To demonstrate independent engineering, keep a prediction, a new failure or constraint, your own change and a test that distinguishes the old behavior from the new one. Explain where the result stops applying.
 
+**Q:** An application form asks for your current employer after a salaried role and an independent project both ended. What do you enter?
+
+**A:** Leave the field blank if optional, or use a neutral not-currently-employed label. Never leave the former salaried employer selected as current. Choose self-employed only when the independent work was genuinely self-employment and your records support it; otherwise choose not currently employed and add one context sentence. If you need work authorization or relocation, give an earliest start date conditional on approval. See [Resume Tips](00.02-resume-tips.md#answer-employment-status-truthfully-on-application-forms).
+
+**Q:** You clicked submit on an employer portal but received no email receipt. Should you submit again?
+
+**A:** No. Treat the employer portal's success state as the primary record and copy its exact text with the time into your tracker. A missing email may lag or never arrive, while a duplicate submission can confuse reviewers. Wait and retry only when the portal explicitly reports a transient form update; treat a verification loop as unsubmitted and retry manually later.
+
 ## STAR Method: Complete Guide for Senior Engineers
 
 Source: [STAR Method: Complete Guide for Senior Engineers](00.03-star-method.md)
@@ -86,6 +94,10 @@ Source: [Find Startup and Product Roles Without a Stale Job List](00.05-find-sta
 
 **A:** Local-first says where the files live, not who receives them. The curriculum vitae (CV), reports, and recruiter names remain personal data on disk, and the configured model provider may receive the content. Keep the workspace in a private repository or ignored directory, read the provider boundary, and pin the version before running third-party code.
 
+**Q:** A portal shows a CAPTCHA loop after you click submit. How should the tracker record it?
+
+**A:** Unsubmitted, not applied. A verification or CAPTCHA loop means the employer did not accept the application; retry manually later. By contrast, a success screen counts as submitted even if no email arrives overnight.
+
 ## HR Round Strategy for Senior Full Stack Engineers
 
 Source: [HR Round Strategy for Senior Full Stack Engineers](00.04-hr-questions.md)
@@ -93,6 +105,10 @@ Source: [HR Round Strategy for Senior Full Stack Engineers](00.04-hr-questions.m
 **Q:** Why should a sign-on bonus be separated from an offer's recurring compensation?
 
 **A:** It is a one-time payment and may have repayment conditions. Compare recurring cash, equity assumptions, benefits, and first-year extras separately before evaluating the offer.
+
+**Q:** How do you answer "Why are you not currently employed?" without hiding the gap?
+
+**A:** State the fact once, give the last salaried role and dates, name what you built or did since and when it ended, then state availability and target role. Make any start date conditional on work authorization or relocation, and do not present an ended independent venture as a current employer. See [HR questions](00.04-hr-questions.md#answer-a-career-gap-without-inventing-current-employment).
 
 ## Summary
 

@@ -322,6 +322,10 @@ Source: [Role-focused brushup](80.29-topic-brushup-roadmap.md#check-senior-readi
 
 **A:** The rejection is observed; its cause may be unknown. Check the exact vacancy and submitted answers, correct demonstrable mismatches, and preserve truthful claims rather than treating an Applicant Tracking System (ATS) hypothesis as proven.
 
+**Q:** You need visa sponsorship to relocate to Germany. Which facts should stay identical across every application form and interview answer?
+
+**A:** Current country, work-authorization status and sponsorship need, on-site or hybrid ability, and earliest start date. For a role that requires relocation and authorization, write the start date as conditional on approval, verify custom yes/no and datepicker selections before submitting, and log each disclosure in the tracker.
+
 ## [Docita Interview Defense](80.36-docita-complete-interview-defense.md)
 
 **Q:** What can you establish from a source file, a passing test, and a production measurement?

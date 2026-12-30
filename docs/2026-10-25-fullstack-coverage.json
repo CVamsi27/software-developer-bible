@@ -29989,7 +29989,7 @@
     },
     {
       "path": "80-lanes-abroad-full-stack/80.33-weekly-study-tracker.md",
-      "sha256": "a53544751e67bb4e6f14fc924d87a07cbe0f3649a4e5bd63839bd1e6753050de",
+      "sha256": "d8a14d47a0d32ec8ab9b9e467de781eabb1f30815d0b200ce7b75dba2d18bbe1",
       "genre": "role-guide",
       "status": "reviewed",
       "structure": {
@@ -29997,6 +29997,7 @@
           "First Principles",
           "1. The 8-Field Sunday Review Template (Copy Into Your Private Log)",
           "2. How to Adjust Next Week From Six Common Signals",
+          "3. Keep the Four Working Habits Visible",
           "Summary",
           "See Also"
         ],
@@ -30007,12 +30008,12 @@
       },
       "review": {
         "path": "80-lanes-abroad-full-stack/80.33-weekly-study-tracker.md",
-        "sha256": "a53544751e67bb4e6f14fc924d87a07cbe0f3649a4e5bd63839bd1e6753050de",
+        "sha256": "d8a14d47a0d32ec8ab9b9e467de781eabb1f30815d0b200ce7b75dba2d18bbe1",
         "status": "reviewed",
-        "reviewer": "root",
-        "reviewDate": "2026-11-24",
+        "reviewer": "OpenCode",
+        "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Wave 8 C1-C8 refinement (2026-11-24): Full read of 48 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and completeness.",
+        "notes": "Full read of 59 lines. Added section 3 with four review prompts covering a work-related question, 90-minute priority block, unaided practice and skill overlap. The prompts cannot prove retention by themselves; the review still depends on unaided recall, changed cases and honest logging.",
         "findings": []
       }
     },
@@ -30147,7 +30148,7 @@
     },
     {
       "path": "80-lanes-abroad-full-stack/REVISION.md",
-      "sha256": "c45d49449d693f802faad13af71a3f6f52517d928b8395fad82b208a29e741ce",
+      "sha256": "80d5e686505fabfd6c15e882f6ca6d3e803bddfe596df562f9a9e35e872446d0",
       "genre": "revision",
       "status": "reviewed",
       "structure": {
@@ -30184,6 +30185,7 @@
           "Offer conversation",
           "Company product context",
           "Weekly review",
+          "Working habits",
           "Domain data semantics",
           "Full-Stack Resume Route",
           "Senior readiness",
@@ -30195,18 +30197,18 @@
           "References & Learn More"
         ],
         "code_fences": 0,
-        "revision_questions": 51,
+        "revision_questions": 53,
         "has_summary": true,
         "has_first_principles": false
       },
       "review": {
         "path": "80-lanes-abroad-full-stack/REVISION.md",
-        "sha256": "c45d49449d693f802faad13af71a3f6f52517d928b8395fad82b208a29e741ce",
+        "sha256": "80d5e686505fabfd6c15e882f6ca6d3e803bddfe596df562f9a9e35e872446d0",
         "status": "reviewed",
-        "reviewer": "root",
-        "reviewDate": "2026-11-24",
+        "reviewer": "OpenCode",
+        "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Wave 8 C1-C8 refinement (2026-11-24): Full read of 378 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and completeness.",
+        "notes": "Full read of 390 lines. Added two retrieval pairs on acting on a recall gap and choosing a work-related rabbit hole over unrelated trivia. Written recall questions test conceptual readiness and cannot replace a live timed interview; the remaining limit is unchanged.",
         "findings": []
       }
     },
@@ -31134,7 +31136,7 @@
     },
     {
       "path": "ROADMAP.md",
-      "sha256": "6c570c5cb14f622d6f43a9dd99a2aa5a447f1f09b2127a0d06d7945a940015ad",
+      "sha256": "56a517b5b26d63e3b7d88960b1aa7064ebd38f4e582ffa589f87f8b455787ecb",
       "genre": "operational-or-project",
       "status": "reviewed",
       "structure": {
@@ -31151,6 +31153,7 @@
           "Two Speeds: Full vs Fast",
           "Checkpoints — Do Not Skip",
           "Sample Weekly Rhythm",
+          "Working Method: Four Habits That Compound",
           "Where Everything Lives (final structure)",
           "Navigation"
         ],
@@ -31161,12 +31164,12 @@
       },
       "review": {
         "path": "ROADMAP.md",
-        "sha256": "6c570c5cb14f622d6f43a9dd99a2aa5a447f1f09b2127a0d06d7945a940015ad",
+        "sha256": "56a517b5b26d63e3b7d88960b1aa7064ebd38f4e582ffa589f87f8b455787ecb",
         "status": "reviewed",
-        "reviewer": "root",
-        "reviewDate": "2026-11-24",
+        "reviewer": "OpenCode",
+        "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Phase 24A: lanes, projects, active docs, and root guides C1-C8 refinement (2026-11-24): Full read of 275 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and completeness.",
+        "notes": "Full read of 297 lines. Added the working-method section with four habits: one work-related question, a 90-minute priority block, practice without a safety net and adjacent overlaps. The habits describe a study process and cannot guarantee an interview offer; the section keeps depth tied to the confirmed format and revisit rule.",
         "findings": []
       }
     },

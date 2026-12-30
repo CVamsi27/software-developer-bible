@@ -268,6 +268,18 @@ Source: [Weekly study record](80.33-weekly-study-tracker.md)
 
 **A:** Record the observed gap and select a focused repair plus recheck. Completed reading establishes activity, not mastery. Adjust the available budget and remove redundant tasks rather than treating the checkbox total or confidence score as evidence that the mechanism is understood.
 
+## Working habits
+
+Source: [Weekly study tracker](80.33-weekly-study-tracker.md)
+
+**Q:** You finished the planned chapters but cannot explain one failure path without notes. What should next week change?
+
+**A:** Treat the recall gap as the priority, not the page count. Write what you remember from a blank page, trace the missed mechanism to its canonical source, and give it the next 90-minute focused block. A neutral review of the failed assumption is more useful than a confidence score.
+
+**Q:** Why is an unrelated coding puzzle a weaker use of curiosity than a question from the system you work on?
+
+**A:** A work-related rabbit hole builds knowledge you can apply in design, debugging, and interviews now. An unrelated puzzle only helps if the confirmed loop tests it. Follow the question that connects to the role or to an adjacent skill you already use.
+
 ## Domain data semantics
 
 Source: [Healthtech and geospatial primer](80.34-germany-target-domain-primer.md)

@@ -13880,20 +13880,20 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 8 80-lanes-abroad-full-stack)."
   },
   "80-lanes-abroad-full-stack/80.33-weekly-study-tracker.md": {
-   "sha256": "a53544751e67bb4e6f14fc924d87a07cbe0f3649a4e5bd63839bd1e6753050de",
-   "lines": 48,
+   "sha256": "d8a14d47a0d32ec8ab9b9e467de781eabb1f30815d0b200ce7b75dba2d18bbe1",
+   "lines": 59,
    "genre": "lane",
    "status": "read",
-   "reviewed": "2026-11-24",
+   "reviewed": "2026-12-30",
    "evidence": {
-    "current": "Checked against 80.13 study milestones and 80.10 pipeline tracker; no version-sensitive technical claim.",
-    "readable": "Full read of 48 lines (183 prose words). Rewrote weekly study tracker template with measurable topic checkboxes, mock scores, and weekly retrospective prompts.",
-    "concise": "183 words across 48 lines. Trimmed filler and kept direct explanations, tables, and actionable checklists.",
-    "focused": "Canonical study-progress log; separate from 80.10 application tracking so study and outreach metrics are not duplicated.",
-    "fast": "Measured 10.4 KB raw / 3.6 KB gzip.",
-    "best": "Remaining limit is logging study hours does not prove retention; verify progress with timed mocks and REVISION.md recall."
+    "current": "No version-sensitive claim; checked the four habit prompts and their link to ROADMAP.md#working-method-four-habits-that-compound with scripts/check_links.py.",
+    "readable": "Full read of 59 lines. Added section 3 with four review prompts covering a work-related question, 90-minute priority block, unaided practice and skill overlap.",
+    "concise": "302 words. The four bullets add distinct weekly questions and link to the roadmap instead of restating the template or adjustment table.",
+    "focused": "Canonical weekly study-review template; application counts stay separate in 80.10 and the habit definitions stay in ROADMAP.md.",
+    "fast": "Baseline 10.4 KB raw / 3.6 KB gzip from page-weight.json; the new section adds no assets or scripts.",
+    "best": "The prompts cannot prove retention by themselves; the review still depends on unaided recall, changed cases and honest logging."
    },
-   "notes": "C1-C8 genuine file-by-file refinement (Wave 8 80-lanes-abroad-full-stack)."
+   "notes": "Added four working-habit review questions and a link to the roadmap method (2026-12-30)."
   },
   "80-lanes-abroad-full-stack/80.34-germany-target-domain-primer.md": {
    "sha256": "3a835a7b95175109620a455622a792ddd34292d18569bc858112285fcc9d818e",
@@ -13960,20 +13960,20 @@
    "notes": "C1-C8 genuine file-by-file refinement (Wave 8 80-lanes-abroad-full-stack)."
   },
   "80-lanes-abroad-full-stack/REVISION.md": {
-   "sha256": "c45d49449d693f802faad13af71a3f6f52517d928b8395fad82b208a29e741ce",
-   "lines": 378,
+   "sha256": "80d5e686505fabfd6c15e882f6ca6d3e803bddfe596df562f9a9e35e872446d0",
+   "lines": 390,
    "genre": "revision",
    "status": "read",
-   "reviewed": "2026-11-24",
+   "reviewed": "2026-12-30",
    "evidence": {
-    "current": "Checked against rewritten 80-lanes-abroad-full-stack/ chapters and 2026 EU hiring/visa thresholds; all source links verified.",
-    "readable": "Full read of 378 lines (2937 prose words). Full read verified all authored Q&A pairs remain accurate, well-structured, and aligned with the rewritten 80.01-80.36 guides.",
-    "concise": "2937 words across 378 lines. Trimmed filler and kept direct explanations, tables, and actionable checklists.",
-    "focused": "Canonical active-recall companion for Lane 80; kept separate from learning guides per repo convention.",
-    "fast": "Measured 33.4 KB raw / 11.1 KB gzip.",
-    "best": "Remaining limit is written recall questions test conceptual readiness and should be paired with live timed mock interviews."
+    "current": "No version-sensitive claim; checked the new working-habits questions against ROADMAP.md and 80.33-weekly-study-tracker.md with scripts/check_links.py.",
+    "readable": "Full read of 390 lines. Added two retrieval pairs on acting on a recall gap and choosing a work-related rabbit hole over unrelated trivia.",
+    "concise": "3074 words. The two new pairs test the working method while keeping existing authored revision questions and linking to their source.",
+    "focused": "Canonical active-recall companion for Lane 80; the new pairs point at the roadmap and tracker instead of duplicating their guidance.",
+    "fast": "Baseline 33.4 KB raw / 11.1 KB gzip from page-weight.json; the new questions add no assets or scripts.",
+    "best": "Written recall questions test conceptual readiness and cannot replace a live timed interview; the remaining limit is unchanged."
    },
-   "notes": "C1-C8 genuine file-by-file refinement (Wave 8 80-lanes-abroad-full-stack)."
+   "notes": "Added two active-recall questions on the working method (2026-12-30)."
   },
   "81-lanes-indian-sde-faang/81.01-complete-guide.md": {
    "sha256": "8f4f83e03638631fdc9c96fac0742c3ee43ddfafb308ad419f7f1b802aad4d1d",
@@ -14422,20 +14422,20 @@
    }
   },
   "ROADMAP.md": {
-   "sha256": "6c570c5cb14f622d6f43a9dd99a2aa5a447f1f09b2127a0d06d7945a940015ad",
-   "lines": 275,
+   "sha256": "56a517b5b26d63e3b7d88960b1aa7064ebd38f4e582ffa589f87f8b455787ecb",
+   "lines": 297,
    "genre": "meta",
    "status": "read",
-   "reviewed": "2026-11-24",
+   "reviewed": "2026-12-30",
    "evidence": {
-    "current": "No version-specific claim; Phase 1 stack links resolve to existing indexes and the 8 checkpoints match the phase sections.",
-    "readable": "Full read of 275 lines (646 prose words) the path is ordered by phase, each phase has a concrete checkpoint, and the weekly plan follows.",
-    "concise": "646 words across 275 lines. tables carry the study order and the prose explains only scheduling choices.",
-    "focused": "Canonical study path; it points at the stack indexes and readiness rubric instead of restating chapter content.",
-    "fast": "Measured 35.7 KB raw / 10.7 KB gzip. (the shared Jekyll shell is included.)",
-    "best": "A plan cannot guarantee an offer; the text says depth must follow the confirmed format and a weak checkpoint needs revisiting."
+    "current": "No version-sensitive claim; checked the new working-method links against examples/refund-replay/README.md, the system design chapter, 80.13 and 80.33 with scripts/check_links.py.",
+    "readable": "Full read of 297 lines. Added the working-method section with four habits: one work-related question, a 90-minute priority block, practice without a safety net and adjacent overlaps.",
+    "concise": "1033 words. The new section gives one short concrete action and one roadmap link per habit without repeating the phase tables or weekly schedule.",
+    "focused": "Canonical study path; it points at lane chapters, revision companions and trackers rather than retelling their content.",
+    "fast": "Baseline 35.7 KB raw / 10.7 KB gzip from page-weight.json; the new prose adds no assets or scripts.",
+    "best": "The habits describe a study process and cannot guarantee an interview offer; the section keeps depth tied to the confirmed format and revisit rule."
    },
-   "notes": "C1-C8 genuine file-by-file refinement (Phase 24A: lanes, projects, active docs, and root guides)."
+   "notes": "Added the four-habit working method from the career-principles review (2026-12-30)."
   },
   "contributing.md": {
    "sha256": "c908c8eea940c15527ef44b52fc3108ef16bd0c13e810c75e6f4d34b6daed0c0",

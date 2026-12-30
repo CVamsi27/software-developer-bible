@@ -234,6 +234,28 @@ Trackers: [80.33-weekly-study-tracker](80-lanes-abroad-full-stack/80.33-weekly-s
 
 ---
 
+## Working Method: Four Habits That Compound
+
+Use these four habits whether you follow a guided phase, a focused week, or a lane playbook. They turn study time into evidence you can explain and defend.
+
+### 1. Follow one work-related question under the hood
+
+When a behavior, failure, or interview answer does not make sense, write down the exact question and trace it. Pick questions next to the job you want: how a request reaches production, why a queue retry duplicated a side effect, or why a database policy failed to block a row. Follow that thread through the canonical chapter, a runnable example, or the source; set aside unrelated trivia until the confirmed interview loop needs it. Start by tracing one failure end to end in [Refund Replay](examples/refund-replay/README.md) or turning a vague design answer into a testable question with the [system design method](30-architecture/30.2-system-design/01-theory/30.2.1.15-how-to-approach.md).
+
+### 2. Keep the 90-minute priority block through the dip
+
+Consistency beats intensity. Reserve 90 minutes of focused work for one difficult, important priority each day and keep that block on the calendar after the novelty fades. Say who you are before you start: "I am a professional; professionals do the work even when they do not feel like it." If a real interview or take-home arrives, replace a lower-priority block instead of stacking hours. Use the [study plan](80-lanes-abroad-full-stack/80.13-study-plan.md) and [weekly review](80-lanes-abroad-full-stack/80.33-weekly-study-tracker.md) to change the budget honestly.
+
+### 3. Practice without a safety net
+
+Feeling fluent after rereading notes is a weak signal. Close the chapter and write everything you remember on a blank page, explain the mechanism aloud without notes, or implement the exercise and its tests before opening the reference. Check what you missed and ask neutrally which assumption failed instead of calling yourself stupid. Make each attempt slightly harder than the real interview. Use the [revision companion](80-lanes-abroad-full-stack/REVISION.md), [mock interview script](80-lanes-abroad-full-stack/80.30-mock-interview-script.md), and [checkpoints](#checkpoints--do-not-skip) as the feedback loop.
+
+### 4. Build where your obsessions overlap
+
+Skills compound when they intersect. Map the areas that pull you in, such as typed product interfaces, PostgreSQL reliability, and payment or healthcare workflows, then ask which neighboring area each new rabbit hole touches. Let that overlap choose the next project, proof, or chapter. Someone who can connect the interface, the transaction, and the failure path is harder to replace than someone who studied each in isolation. That overlap is an unfair advantage: a combination that is easy to explain, hard to copy, and useful to the role. Record the intersections you notice in the [weekly study tracker](80-lanes-abroad-full-stack/80.33-weekly-study-tracker.md) and choose one adjacent question for the next week.
+
+---
+
 ## Where Everything Lives (final structure)
 
 ```text

@@ -801,6 +801,20 @@ CASES = [
         },
     },
     {
+        "name": "gate 4 resolves spaces in angle destinations and checks their heading",
+        "gate": "check_links.py", "args": [],
+        "plant": {"p.md": "[Read](<Topics and Notes.md#missing>)\n",
+                  "Topics and Notes.md": "# Details\n"},
+        "clean": {"p.md": '[Read](<Topics and Notes.md#details> "A title")\n',
+                  "Topics and Notes.md": "# Details\n"},
+    },
+    {
+        "name": "gate 4 preserves encoded question marks in filenames",
+        "gate": "check_links.py", "args": [],
+        "plant": {"p.md": "[Read](why%3F.md)\n", "why": "decoy\n"},
+        "clean": {"p.md": "[Read](why%3F.md?mode=read#details)\n", "why?.md": "# Details\n"},
+    },
+    {
         "name": "gate 4 links fires on broken internal links",
         "gate": "check_links.py",
         "args": [],

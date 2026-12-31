@@ -31108,7 +31108,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "7811a57dc0214769c153d305c32bcb12c42a17f9f2555a225a3e00e3005b7879",
+      "sha256": "c123c2e1cfc75843d75dc3cd4587d328a00f5c55d0d8523cbe9328a10453f6f5",
       "genre": "operational-or-project",
       "status": "reviewed",
       "structure": {
@@ -31127,18 +31127,18 @@
       },
       "review": {
         "path": "README.md",
-        "sha256": "7811a57dc0214769c153d305c32bcb12c42a17f9f2555a225a3e00e3005b7879",
+        "sha256": "c123c2e1cfc75843d75dc3cd4587d328a00f5c55d0d8523cbe9328a10453f6f5",
         "status": "reviewed",
-        "reviewer": "OpenCode",
-        "reviewDate": "2026-12-29",
+        "reviewer": "Codex",
+        "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Full read of 115 lines. The opening exercise now invites the reader from Refund Replay to RetryLab, and the badge matches the 996-file corpus. The opening gives a visible failure before the study paths; it does not claim that running the starter proves mastery.",
+        "notes": "Full read of 117 lines. A new reader sees the 36 sessions before trying the independent refund demo. Checked against the six-week project link and project setup against the session calendar. The introduction limits the booking work to fictional data.",
         "findings": []
       }
     },
     {
       "path": "ROADMAP.md",
-      "sha256": "56a517b5b26d63e3b7d88960b1aa7064ebd38f4e582ffa589f87f8b455787ecb",
+      "sha256": "9a8ba0a97ff144b0aadfcab2f0901c6b15c69d39dca1d25e8104cefa0fc771aa",
       "genre": "operational-or-project",
       "status": "reviewed",
       "structure": {
@@ -31166,12 +31166,12 @@
       },
       "review": {
         "path": "ROADMAP.md",
-        "sha256": "56a517b5b26d63e3b7d88960b1aa7064ebd38f4e582ffa589f87f8b455787ecb",
+        "sha256": "9a8ba0a97ff144b0aadfcab2f0901c6b15c69d39dca1d25e8104cefa0fc771aa",
         "status": "reviewed",
-        "reviewer": "OpenCode",
+        "reviewer": "Codex",
         "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Full read of 297 lines. Added the working-method section with four habits: one work-related question, a 90-minute priority block, practice without a safety net and adjacent overlaps. The habits describe a study process and cannot guarantee an interview offer; the section keeps depth tied to the confirmed format and revisit rule.",
+        "notes": "Full read of 299 lines. The opening gives a project learner a separate path before the lane and phase tables. Checked against the project route and npm run next against the SlotLedger CLI. Scope boundary is explicit. A learner uses a failed check to pick material without doubling the weekly workload.",
         "findings": []
       }
     },
@@ -31988,7 +31988,7 @@
     },
     {
       "path": "docs/scripts-map.md",
-      "sha256": "a662e3f75b746b82b2b519ea23661a05bd8d3d720fcb3f8ab28bae0f49e326d5",
+      "sha256": "c2665d82efa83cecf930add680f15201917d4f703a97941a07c489eb0d6c7b52",
       "genre": "operational-or-project",
       "status": "reviewed",
       "structure": {
@@ -32010,12 +32010,12 @@
       },
       "review": {
         "path": "docs/scripts-map.md",
-        "sha256": "a662e3f75b746b82b2b519ea23661a05bd8d3d720fcb3f8ab28bae0f49e326d5",
+        "sha256": "c2665d82efa83cecf930add680f15201917d4f703a97941a07c489eb0d6c7b52",
         "status": "reviewed",
-        "reviewer": "root",
-        "reviewDate": "2026-11-24",
+        "reviewer": "Codex",
+        "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Phase 24A: lanes, projects, active docs, and root guides C1-C8 refinement (2026-11-24): Full read of 227 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and completeness.",
+        "notes": "Full read of 228 lines. The workflow table distinguishes session-data refresh from the corpus gates. Checked against the sync command with and without --write against both local checkouts. The comparison needs both checkouts and cannot establish deployed parity.",
         "findings": []
       }
     },
@@ -32980,18 +32980,13 @@
     },
     {
       "path": "examples/slotledger/README.md",
-      "sha256": "8aa402a0cf18d6a48534e8286be8a447783dae9a2c3f949a277454ff7344a2b0",
+      "sha256": "b8f2b7e2840f4458f2856dd7ec019ae6d90acc37e732b5e1dd69c0170c18900e",
       "genre": "learning-or-reference",
       "status": "reviewed",
       "structure": {
         "headings": [
           "Run the first slice",
-          "Week 1 · Own the booking rules",
-          "Week 2 · Build mobile booking",
-          "Week 3 · Give the school a workspace",
-          "Week 4 · Keep the last slot safe",
-          "Week 5 · Add test checkout and payment review",
-          "Week 6 · Rehearse the pilot",
+          "Continue in the full project",
           "RetryLab · one refund, two receipts",
           "Prepare a project sample for interviews"
         ],
@@ -33002,12 +32997,12 @@
       },
       "review": {
         "path": "examples/slotledger/README.md",
-        "sha256": "8aa402a0cf18d6a48534e8286be8a447783dae9a2c3f949a277454ff7344a2b0",
+        "sha256": "b8f2b7e2840f4458f2856dd7ec019ae6d90acc37e732b5e1dd69c0170c18900e",
         "status": "reviewed",
-        "reviewer": "OpenCode",
-        "reviewDate": "2026-12-29",
+        "reviewer": "Codex",
+        "reviewDate": "2026-12-30",
         "fullContentRead": true,
-        "notes": "Full read of 102 lines. The new RetryLab section follows the six-week build path and gives the failing commands before the interview guidance. The deliberately failing learner suite is separated from npm test and typecheck; the 3-pass/8-fail baseline is verified and the starter does not implement the worker.",
+        "notes": "Full read of 53 lines. The first paragraph under Run the first slice routes builders to the full lab before listing the standalone commands. Checked against the six passing tests, demo outcomes, typecheck and two RetryLab starter checks on Node 24. The checkout boundary explains why the full session commands cannot run in this sample.",
         "findings": []
       }
     },

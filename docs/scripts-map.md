@@ -107,6 +107,7 @@ When a gate fails, identify the reported defect and use its matching repair. Met
 
 | Script | Job |
 | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sync_slotledger.py` | Compare the six-week plan with the sibling SlotLedger calendar and week guides. Run `python3 scripts/sync_slotledger.py --write` to refresh the session data, then rerun without the flag. The Bible owns the chapter and coding links. Use `--slotledger PATH` for another checkout. |
 | `backfill_metadata.py` | Backfills the metadata block the template gate requires (historical import) |
 | `measure_page_weight.py` | Maps every tracked Markdown file to its built page and records raw bytes, gzip bytes and asset counts in `docs/corpus-review/page-weight.json`; `--check` enforces the 64 KiB gzip transport budget while the review ledger's "fast" axis reads both measurements instead of guessing from source size (`--write`, `--check`) |
 | `check_study_live.py` | Post-deploy contract probe of the private study host — gating, canonicalization, the public surface, sign-in, denial, freshness; run by `study-live.yml`, pinned offline by `test_study_live.py` |

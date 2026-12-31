@@ -18,6 +18,8 @@ permalink: /README.html
 
 ---
 
+**Start the [six-week SlotLedger project](dedicated-roadmap.html).** Follow S1–S36 at your own pace. Build and test a booking system with fictional data, from the first TypeScript rule through a failed notification and its recovery. Open the project setup before running the first session.
+
 **Try [Refund Replay](examples/refund-replay/README.md).** A $25 refund went through twice. Kill a Node.js worker at four different points, inspect two SQLite ledgers and find the case where a retry key stops protecting the customer. The offline demo includes all 24 recorded runs. Continue with [RetryLab](examples/slotledger/lab/retrylab/README.md), a TypeScript worker exercise whose faulty starter passes 3 checks and fails 8.
 
 ## Choose work from the confirmed interview format

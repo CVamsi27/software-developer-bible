@@ -608,17 +608,17 @@ a.index-chip:hover { border-color: var(--theme-link); color: var(--theme-link); 
 }
 .roadmap-pill-primary:hover { background: var(--theme-link-hover); border-color: var(--theme-link-hover); color: var(--theme-action-text); }
 
-.roadmap-launch {
-  margin: 0 0 28px;
-  padding: clamp(18px, 2.4vw, 28px);
-  border: 1px solid var(--theme-border);
-  border-left: 4px solid var(--theme-link);
-  border-radius: 12px;
-  background: var(--card-bg);
+.roadmap-start { margin: 12px 0 18px; max-width: 78ch; line-height: 1.55; }
+.roadmap-start p { margin-bottom: 8px; }
+.roadmap-start summary { color: var(--theme-link); font-weight: 650; }
+.roadmap-start pre { padding: 12px; border-left: 3px solid var(--theme-link); white-space: pre-wrap; }
+.roadmap-task, .roadmap-check, .roadmap-start, .roadmap-task code, .roadmap-start code {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
-.roadmap-launch h2 { margin: 4px 0 10px; font-size: clamp(1.2rem, 2.2vw, 1.55rem); line-height: 1.25; letter-spacing: -.02em; }
-.roadmap-launch > p, .roadmap-launch-steps { max-width: 82ch; }
-.roadmap-launch > p { margin: 0 0 10px; }
+.roadmap-task .roadmap-details { margin-block: 12px; }
+.roadmap-daily-steps > li > code { display: block; width: fit-content; margin: 6px 0; padding: 4px 8px; white-space: normal; }
+.roadmap-task-copy + .roadmap-task-copy { margin-top: 6px; }
 .roadmap-launch-steps { margin: 12px 0; padding-left: 20px; }
 .roadmap-launch-steps li { margin: 6px 0; }
 .roadmap-launch .roadmap-outcome { margin: 12px 0 0; font-size: .93rem; }
@@ -967,6 +967,24 @@ a.index-chip:hover { border-color: var(--theme-link); color: var(--theme-link); 
 .roadmap-panel ol, .roadmap-directory ul, #role-match ol { padding-left: 22px; margin-left: 0; }
 .roadmap-panel ol li, .roadmap-directory li { margin: 6px 0; }
 
+.review-practice:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: center;
+  gap: 18px 32px;
+  max-width: 82ch;
+  margin: 18px 0;
+  border-block: 1px solid var(--theme-border);
+  padding: 16px 0;
+}
+.review-practice label, .review-scores { font-size: .93em; font-weight: 600; }
+.review-practice label { display: block; }
+.review-practice label + label { margin-top: 10px; }
+.review-practice input { display: block; width: 100%; margin: 2px 0; accent-color: var(--theme-link); }
+.review-practice [data-count] { float: right; font-variant-numeric: tabular-nums; }
+.review-scores { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.review-scores strong { display: block; font-size: 1.4em; color: var(--theme-link); }
+.review-practice [data-result="decision"] { margin: 12px 0 0; }
 .roadmap-guide-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

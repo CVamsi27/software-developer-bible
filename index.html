@@ -26,8 +26,8 @@ title: Software Developer Bible
   <section id="panel-dedicated" data-roadmap-panel="dedicated" data-roadmap-start="{{ site.data.six_week_roadmap.startDate }}" aria-labelledby="plan-title">
     <div class="track-overview">
       <div class="track-intro">
-        <h2 id="plan-title">From React to system design</h2>
-        <p>Build SlotLedger for music schools. Start with a booking that expires as payment arrives. Test the fix, ask staff to try the workflow and use the results in interviews.</p>
+        <h2 id="plan-title">Build SlotLedger in 36 sessions</h2>
+        <p>Start with a payment at the exact booking deadline. Build the mobile flow and API, race two buyers for one slot and recover a notification after a crash. Use fictional data throughout.</p>
         <div class="home-progress" data-home-progress hidden>
           <div class="home-progress-head">
             <span>Six-week progress</span>
@@ -39,15 +39,15 @@ title: Software Developer Bible
         </div>
         <div class="hero-actions">
           <a class="hero-primary" href="dedicated-roadmap.html" data-home-primary-cta>Open the study plan</a>
-          <a class="hero-secondary" href="dedicated-roadmap.html#capstone-project">View capstone</a>
+          <a class="hero-secondary" href="dedicated-roadmap.html#lab-setup">Project setup</a>
         </div>
       </div>
       <ol class="week-list" aria-label="Six-week syllabus">
-        {% for week in site.data.six_week_roadmap.weeks %}
-        <li data-home-week="{{ week.number }}">
-          <span class="week-range">Week {{ week.number }}<span class="week-now-badge" data-home-week-now hidden>Now</span></span>
+        {% for week in site.data.roadmap_sessions %}
+        <li data-home-week="{{ forloop.index }}">
+          <span class="week-range">Week {{ forloop.index }}<span class="week-now-badge" data-home-week-now hidden>Now</span></span>
           <div class="week-item-body">
-            <a class="week-topic" href="dedicated-roadmap.html#week-{{ week.number }}">{{ week.title | escape }}</a>
+            <a class="week-topic" href="dedicated-roadmap.html#week-{{ forloop.index }}">{{ week.topic | escape }}</a>
             <span class="week-progress-pill" data-home-week-pill hidden></span>
           </div>
         </li>
@@ -56,7 +56,8 @@ title: Software Developer Bible
     </div>
     <nav class="track-tools" aria-label="Study plan resources">
       <a href="{{ site.data.six_week_roadmap.product.path }}">SlotLedger interactive demo</a>
-      <a href="dedicated-roadmap.html#launch-loop">Testing with a school</a>
+      <a href="dedicated-roadmap.html#review-lab">AI code review exercise</a>
+      <a href="dedicated-roadmap.html#launch-loop">Optional school pilot</a>
       <a href="dedicated-roadmap.html#daily-loop">Daily study routine</a>
       <a href="dedicated-roadmap.html#mock-interview-protocol">Mock interview guide</a>
       <a href="dedicated-roadmap.html#resources-directory">Resource directory</a>

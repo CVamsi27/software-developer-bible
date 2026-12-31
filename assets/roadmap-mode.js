@@ -31,6 +31,16 @@
     }
   }
 
+  function watchProgress(storage, refresh) {
+    if (!storage) return;
+    window.addEventListener('storage', function (event) {
+      if (event.storageArea === storage && (event.key === PROGRESS_KEY || event.key === null)) refresh();
+    });
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) refresh();
+    });
+  }
+
   function hydrateHomeProgress(root, storage) {
     var panel = root.querySelector('#panel-dedicated');
     if (!panel) return;
@@ -93,16 +103,17 @@
     var progressFillEl = panel.querySelector('[data-home-progress-fill]');
     var ctaEl = panel.querySelector('[data-home-primary-cta]');
 
-    if (totalDone > 0 && totalSessions > 0) {
-      if (progressBox) progressBox.hidden = false;
+    if (totalSessions > 0) {
+      if (progressBox) progressBox.hidden = totalDone === 0;
       if (progressCountEl) progressCountEl.textContent = totalDone + ' of ' + totalSessions + ' sessions';
       if (progressBarEl) progressBarEl.setAttribute('aria-valuenow', String(Math.round((100 * totalDone) / totalSessions)));
       if (progressFillEl) progressFillEl.style.width = (100 * totalDone / totalSessions) + '%';
       if (ctaEl) {
-        var targetWeek = (currentWeek && weekCounts[currentWeek] < sessionSuffixes.length)
-          ? currentWeek
-          : firstIncompleteWeek;
-        if (targetWeek) {
+        var targetWeek = firstIncompleteWeek;
+        if (!totalDone) {
+          ctaEl.textContent = 'Open the study plan';
+          ctaEl.href = 'dedicated-roadmap.html';
+        } else if (targetWeek) {
           ctaEl.textContent = 'Continue Week ' + targetWeek;
           ctaEl.href = 'dedicated-roadmap.html#week-' + targetWeek;
         } else {
@@ -166,6 +177,7 @@
 
     applyMode(initialMode());
     hydrateHomeProgress(root, storage);
+    watchProgress(storage, function () { hydrateHomeProgress(root, storage); });
     tablist.hidden = false;
     root.dataset.mounted = 'true';
   }
@@ -210,18 +222,42 @@
     var settings = root.querySelector('[data-progress-settings]');
     if (settings) settings.hidden = false;
 
-    function readState() {
-      return readSavedProgress(storage, function () {
-        if (warning) warning.hidden = false;
+    var memory = {};
+    function storageFailed() {
+      storage = null;
+      if (warning) warning.hidden = false;
+    }
+
+    function restoreChecks() {
+      if (!storage) return storageFailed();
+      var saved = readSavedProgress(storage, storageFailed);
+      if (!storage) return;
+      memory = saved;
+      boxes.forEach(function (box) {
+        box.checked = Boolean(saved[box.dataset.trackId || box.dataset.sessionId]);
       });
     }
 
     function writeState(state) {
+      memory = state;
+      if (!storage) return;
       try {
         storage.setItem(PROGRESS_KEY, JSON.stringify(state));
       } catch (_) {
-        if (warning) warning.hidden = false;
+        storageFailed();
       }
+    }
+
+    function saveBox(box) {
+      var id = box.dataset.trackId || box.dataset.sessionId;
+      var checked = box.checked;
+      // Another tab may have saved before its storage event reached this one.
+      restoreChecks();
+      box.checked = checked;
+      if (checked) memory[id] = true;
+      else delete memory[id];
+      writeState(memory);
+      render();
     }
 
     function practiceCount(scope) {
@@ -242,11 +278,8 @@
       var kickerEl = spotlight.querySelector('[data-spotlight-kicker]');
       var titleEl = spotlight.querySelector('[data-spotlight-title]');
       var openEl = spotlight.querySelector('[data-spotlight-open]');
-      var todayTime = week.querySelector('.roadmap-session time[aria-current="date"]');
-      var todaySession = todayTime ? todayTime.closest('.roadmap-session') : null;
-      var todayPending = todaySession && todaySession.querySelector('[data-session-id]:not(:checked)');
       var firstPendingBox = week.querySelector('[data-session-id]:not(:checked)');
-      var nextSession = todayPending ? todaySession : (firstPendingBox ? firstPendingBox.closest('.roadmap-session') : null);
+      var nextSession = firstPendingBox && firstPendingBox.closest('.roadmap-session');
 
       spotlight.hidden = false;
       if (nextSession) {
@@ -254,7 +287,7 @@
         var dateLabel = nextSession.querySelector('summary time');
         var prefix = isToday ? 'Today' : (dateLabel ? 'Up next · ' + dateLabel.textContent.trim() : 'Up next');
         if (kickerEl) kickerEl.textContent = prefix;
-        if (titleEl) titleEl.textContent = sessionTitleText(nextSession);
+        if (titleEl) titleEl.textContent = (nextSession.dataset.sessionNumber ? 'S' + nextSession.dataset.sessionNumber + ' · ' : '') + sessionTitleText(nextSession);
         if (openEl && nextSession.id) {
           openEl.href = '#' + nextSession.id;
           openEl.textContent = isToday ? 'Open today’s session' : 'Open next session';
@@ -328,6 +361,8 @@
         if (nextSession && nextSession.id) {
           jumpNextBtn.hidden = false;
           jumpNextBtn.dataset.targetId = nextSession.id;
+          var sessionNumber = nextSession.dataset.sessionNumber;
+          jumpNextBtn.textContent = sessionNumber ? (doneAll ? 'Continue to S' : 'Start S') + sessionNumber : 'Continue next session';
         } else {
           jumpNextBtn.hidden = true;
           delete jumpNextBtn.dataset.targetId;
@@ -342,17 +377,16 @@
       });
     }
 
-    var saved = readState();
+    restoreChecks();
+    weeks.forEach(resume);
+    render();
+    var goToSession = mountWeekNavigation(root, weeks);
+    watchProgress(storage, function () {
+      restoreChecks();
+      render();
+    });
     boxes.forEach(function (box) {
-      var id = box.dataset.trackId || box.dataset.sessionId;
-      box.checked = Boolean(saved[id]);
-      box.addEventListener('change', function () {
-        var next = readState();
-        if (box.checked) next[id] = true;
-        else delete next[id];
-        writeState(next);
-        render();
-      });
+      box.addEventListener('change', function () { saveBox(box); });
     });
 
     root.querySelectorAll('[data-complete-next]').forEach(function (btn) {
@@ -360,23 +394,13 @@
         var sessionEl = btn.closest('.roadmap-session');
         var box = sessionEl && sessionEl.querySelector('[data-session-id]');
         if (!box) return;
-        var id = box.dataset.sessionId;
-        if (!box.checked) {
-          box.checked = true;
-          var next = readState();
-          next[id] = true;
-          writeState(next);
-        }
+        box.checked = true;
+        saveBox(box);
         sessionEl.open = false;
         var week = sessionEl.closest('[data-week]');
-        var nextBox = week && week.querySelector('[data-session-id]:not(:checked)');
-        var nextSession = nextBox && nextBox.closest('.roadmap-session');
-        render();
-        if (nextSession) {
-          nextSession.open = true;
-          var summary = nextSession.querySelector('summary');
-          if (nextSession.scrollIntoView) nextSession.scrollIntoView({ block: 'nearest' });
-          if (summary && typeof summary.focus === 'function') summary.focus({ preventScroll: true });
+        var nextBox = root.querySelector('[data-session-id]:not(:checked)');
+        if (nextBox) {
+          goToSession(nextBox.closest('.roadmap-session'));
         } else if (week) {
           var nextLink = week.querySelector('[data-spotlight-open]');
           if (nextLink && typeof nextLink.focus === 'function') nextLink.focus();
@@ -404,10 +428,9 @@
         writeState({});
         weeks.forEach(resume);
         render();
+        goToSession(root.querySelector('.roadmap-session'));
       });
     }
-    weeks.forEach(resume);
-    render();
   }
 
   // Reuse the chapter URLs and exercise names from the checklist. Without
@@ -439,15 +462,15 @@
     }
   }
 
-  function mountWeekNavigation() {
-    var root = document.querySelector('[data-dedicated-roadmap]');
-    var weeks = root && root.querySelectorAll('[data-week]');
-    if (!weeks || !weeks.length) return;
+  function mountWeekNavigation(root, weeks) {
+    if (!weeks.length) return function () {};
     linkSessions(root);
-    var today = currentIstDate();
-    var current = markToday(root);
-    var initial = current || (today < root.dataset.roadmapStart ? weeks[0] : weeks[weeks.length - 1]);
-    var selected = initial;
+    markToday(root);
+    function firstIncompleteWeek() {
+      var pending = root.querySelector('[data-session-id]:not(:checked)');
+      return pending ? pending.closest('[data-week]') : weeks[weeks.length - 1];
+    }
+    var selected = firstIncompleteWeek();
     var showAll = false;
     var viewToggle = root.querySelector('[data-view-toggle]');
     var jumpNextBtn = root.querySelector('[data-jump-next]');
@@ -469,7 +492,7 @@
       if (target && root.contains(target)) {
         selected = target.closest('[data-week]') || selected;
       } else if (!window.location.hash) {
-        selected = initial;
+        selected = firstIncompleteWeek();
       }
       syncVisibility();
       if (!target || !root.contains(target)) return;
@@ -496,10 +519,20 @@
       });
     }
 
+    function goToSession(target) {
+      if (!target || !target.id) return;
+      // Keep reload on this session without adding 36 steps to Back history.
+      try {
+        window.history.replaceState(window.history.state, '', '#' + target.id);
+      } catch (_) {
+        window.location.hash = target.id;
+      }
+      navigateTo(target);
+    }
+
     if (jumpNextBtn) {
       jumpNextBtn.addEventListener('click', function () {
-        var target = document.getElementById(jumpNextBtn.dataset.targetId || '');
-        if (target) navigateTo(target);
+        goToSession(document.getElementById(jumpNextBtn.dataset.targetId || ''));
       });
     }
 
@@ -511,6 +544,7 @@
       var link = event.target.closest('a[href]');
       if (link && link.hash && link.href === window.location.href) navigate();
     });
+    return goToSession;
   }
 
   function openDetailsForHash() {
@@ -600,6 +634,37 @@
     });
   }
 
+  function mountReviewPractice() {
+    var panel = document.querySelector('[data-review-practice]');
+    if (!panel) return;
+    function count(name) {
+      var input = panel.querySelector('[data-metric="' + name + '"]');
+      panel.querySelector('[data-count="' + name + '"]').textContent =
+        input.value + (name === 'noise' ? '' : ' / ' + input.max);
+      return input.valueAsNumber;
+    }
+    function result(name, value) {
+      panel.querySelector('[data-result="' + name + '"]').textContent = value;
+    }
+    function percent(value) { return Math.round(value * 100) + '%'; }
+    function render() {
+      var blockers = count('blockers');
+      var hits = blockers + count('other');
+      var flags = hits + count('noise');
+      result('precision', flags ? percent(hits / flags) : '—');
+      result('recall', percent(hits / 15));
+      result('f1', percent(2 * hits / (flags + 15)));
+      var decision = 'Quality floor met. Check permission, control, time and cost. Keep human approval.';
+      if (blockers < 7) decision = 'Stop. Missed blockers carry release risk. Review each one manually.';
+      else if (hits / flags < 0.8) decision = 'Stop. Precision is below 80%. Check the false alarms.';
+      else if (hits / 15 < 0.8) decision = 'Stop. Recall is below 80%. Inspect the missed cases.';
+      result('decision', decision);
+    }
+    panel.addEventListener('input', render);
+    render();
+    panel.hidden = false;
+  }
+
   function mountMockInterviewTriggers() {
     var explicit = Array.prototype.slice.call(document.querySelectorAll('[data-mock-topic]'));
     explicit.forEach(function (btn) {
@@ -633,9 +698,8 @@
   document.addEventListener('DOMContentLoaded', function () {
     mountHomeSwitcher();
     mountDedicatedChecklist();
-    if (document.querySelector('[data-dedicated-roadmap]')) {
-      mountWeekNavigation();
-    } else {
+    mountReviewPractice();
+    if (!document.querySelector('[data-dedicated-roadmap]')) {
       openDetailsForHash();
       window.addEventListener('hashchange', openDetailsForHash);
     }

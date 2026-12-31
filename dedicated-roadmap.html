@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Six-week full-stack roadmap
+title: Six weeks to build SlotLedger
 ---
 
 {% assign roadmap = site.data.six_week_roadmap %}
@@ -14,17 +14,33 @@ title: Six-week full-stack roadmap
   <header class="roadmap-intro" id="this-week-title">
     <div>
       <h1>{{ page.title }}</h1>
-      <p class="roadmap-subtitle">{{ start | date: "%-d %b %Y" }} – {{ roadmap_end | date: "%-d %b %Y" }} · 36 guided sessions · Sundays off</p>
+      <p class="roadmap-subtitle">{{ start | date: "%-d %b %Y" }} – {{ roadmap_end | date: "%-d %b %Y" }} · Sample calendar · Sundays off</p>
     </div>
     <div class="roadmap-tools">
       <a href="{{ roadmap.product.path }}" {{ resource_attrs }}>SlotLedger demo</a>
-      <a href="examples/slotledger/README.html#run-the-first-slice" {{ resource_attrs }}>Starter guide</a>
+      <a href="#review-lab">AI review lab</a>
       <a href="#daily-loop">How to use this plan</a>
-      <a href="#launch-loop">Try it with a school</a>
+      <a href="#launch-loop">Optional school pilot</a>
       <a href="#actual-interview-questions">Interview prep</a>
     </div>
   </header>
 
+  <div class="roadmap-start">
+    <p><strong>Start at S1 on any date.</strong> Build a trial booking app for two fictional music schools. Each week has five builds and one review. Follow S1–S36 in order, even if you miss a day.</p>
+    <details id="lab-setup">
+      <summary>First session · Set up the full project</summary>
+      <p>The full project requires repository access. Without it, use the <a href="examples/slotledger/README.html" {{ resource_attrs }}>public starter</a> and the <a href="#review-lab">browser review exercise</a>. For the full project, use Node 24.12+ and PostgreSQL 16. The lab starts an isolated database. No cloud account, real payments or school contacts are needed.</p>
+      <pre><code>git clone https://github.com/CVamsi27/slotledger.git
+cd slotledger
+npm ci
+npm run browser:install
+npm run doctor
+npm run next</code></pre>
+      <p>Already have the full repo? Run <code>npm run next</code> there. It reads your notes. The browser saves its own checkmarks separately. The Bible’s <a href="examples/slotledger/README.html" {{ resource_attrs }}>small starter</a> only demonstrates the rules. The project commands run in SlotLedger.</p>
+      <p>Doctor checks the environment. Your first product check should fail at the missing transition. After your attempt, run <code>npm run reference -- s1</code> to compare with the working example in isolation.</p>
+      <p>To preview the final incident, run <code>npm run reference -- incident</code>. Two parents try to book one place. A payment arrives twice, then a worker loses a reply. Predict how many receipts the family gets. At S36, <code>npm run incident</code> tests your own project.</p>
+    </details>
+  </div>
   <div class="roadmap-overview-bar" data-overall-bar>
     <div class="roadmap-overview-meta">
       <div class="roadmap-overview-labels">
@@ -40,22 +56,6 @@ title: Six-week full-stack roadmap
       <button type="button" class="roadmap-pill-btn" data-view-toggle aria-pressed="false" hidden>Show all 6 weeks</button>
     </div>
   </div>
-
-  {% if roadmap.launch %}
-  <section class="roadmap-launch" id="launch-loop" aria-labelledby="launch-loop-title">
-    <p class="dedicated-card-kicker">{{ roadmap.launch.kicker | escape }}</p>
-    <h2 id="launch-loop-title">{{ roadmap.launch.title | escape }}</h2>
-    <p>{{ roadmap.launch.summary | escape }}</p>
-    <ol class="roadmap-launch-steps">
-      {% for step in roadmap.launch.steps %}
-      <li><strong>{{ step.label | escape }}</strong> {{ step.detail | escape }}</li>
-      {% endfor %}
-    </ol>
-    <p class="roadmap-outcome"><strong>By {{ roadmap_end | date: "%-d %B" }}</strong> {{ roadmap.launch.done | escape }}</p>
-    <p class="roadmap-outcome"><strong>What counts</strong> {{ roadmap.launch.truth | escape }}</p>
-    <a class="roadmap-action" href="#day-{{ roadmap.startDate }}">Start Day 1 · {{ start | date: "%a %-d %b" }}</a>
-  </section>
-  {% endif %}
 
   <nav id="six-week-overview" class="roadmap-nav" aria-label="Choose a week">
     {% for week in roadmap.weeks %}
@@ -86,7 +86,7 @@ title: Six-week full-stack roadmap
       <header class="roadmap-week-header">
         <div>
           <p class="dedicated-card-kicker">Week {{ week.number }} · {{ first | date: "%-d %b" }} – {{ last | date: "%-d %b %Y" }}</p>
-          <h2 id="topic-{{ week.number }}">{{ week.title | escape }}</h2>
+          <h2 id="topic-{{ week.number }}">{{ plan.topic | escape }}</h2>
         </div>
         <div class="roadmap-tools">
           <a data-today-link hidden>Jump to today</a>
@@ -114,87 +114,73 @@ title: Six-week full-stack roadmap
           {% if weekday == "0" %}
           <div class="roadmap-rest" id="day-{{ date | date: '%Y-%m-%d' }}">{{ stamp }}<span>Day off</span></div>
           {% else %}
-          {% comment %}The standalone lab has its rest day second. Map by session order so Sunday stays free here.{% endcomment %}
-          {% assign lab_day = week.number | minus: 1 | times: 7 | plus: roadmap.product.labDays[workday] %}
-          {% if workday == plan.sessions.size %}
-          {% assign title = "Review and rehearse" %}
-          {% assign task = plan.review %}
-          {% assign key = "review" %}
-          {% else %}
           {% assign session = plan.sessions[workday] %}
-          {% assign title = session.title %}
-          {% assign task = session.task %}
           {% assign workday = workday | plus: 1 %}
           {% assign key = workday %}
-          {% endif %}
-          <details class="roadmap-session" id="day-{{ date | date: '%Y-%m-%d' }}"{% if forloop.first %} open{% endif %}>
+          {% if session.kind == "review" %}{% assign key = "review" %}{% endif %}
+          <details class="roadmap-session" id="day-{{ session.date }}" data-session-number="{{ session.number }}"{% if forloop.first %} open{% endif %}>
             <summary>
               {{ stamp }}
-              <span class="roadmap-step-tag">{% if key == "review" %}Review{% else %}Day {{ workday }}{% endif %}</span>
-              <span class="roadmap-session-title">{{ title | escape }}</span>
+              <span class="roadmap-step-tag">S{{ session.number }}{% if key == "review" %} · Review{% endif %}</span>
+              <span class="roadmap-session-title">{{ session.title | escape }}</span>
               <span class="roadmap-done" hidden>Done</span>
             </summary>
             <div class="roadmap-task">
               <ol class="roadmap-daily-steps">
-                {% if key == "review" %}
                 <li>
-                  <span class="roadmap-step-label">Explain without notes</span>
-                  <p class="roadmap-task-copy">{{ task | escape }}</p>
+                  <span class="roadmap-step-label">Predict · 10 min</span>
+                  {% if workday == 1 %}<p class="roadmap-task-copy"><strong>Sketch first.</strong> {{ plan.design | escape }}</p>{% endif %}
+                  <p class="roadmap-task-copy">{{ session.lab.risk | escape }}</p>
+                  {% if session.number == 1 %}<p><a href="#lab-setup">Set up SlotLedger first</a>. Run <code>npm run demo</code> after your prediction.</p>{% endif %}
+                  <code>npm run note -- s{{ session.number }}</code>
                 </li>
                 <li>
-                  <span class="roadmap-step-label">Drill &amp; mock</span>
-                  <p class="roadmap-task-copy">In the full SlotLedger repo, run <code>npm run through -- {{ lab_day }}</code> and explain one result without notes.</p>
-                  <div class="roadmap-step-links">
-                    <a class="roadmap-step-link" href="#{{ week.drill }}">Interview questions</a>
-                    <a class="roadmap-step-link" href="#mock-week-{{ week.number }}">Senior mock · 10 min</a>
-                  </div>
-                </li>
-                {% else %}
-                <li>
-                  <span class="roadmap-step-label">Read</span>
-                  <div class="roadmap-step-links">
-                    <a class="roadmap-step-link" data-chapter="{{ session.chapter }}" href="#read-week-{{ week.number }}">Reading list</a>
-                  </div>
-                </li>
-                <li>
-                  <span class="roadmap-step-label">Build &amp; verify</span>
-                  <p class="roadmap-task-copy">{{ task | escape }}</p>
-                  <p class="roadmap-task-copy">Full SlotLedger repo · <code>npm run day -- {{ lab_day }}</code> then <code>npm run check -- {{ lab_day }}</code></p>
-                  {% if week.number == 1 and workday == 1 %}
-                  <p class="roadmap-task-copy">Use the lab number here even if the CLI prints an older date. Run <code>npm run baseline</code> and <code>npm run demo</code> first. The first exercise expects you to add <code>transition(state, action, now)</code> in <code>src/booking.ts</code>. Save the first failing assertion, then make it pass.</p>
-                  {% endif %}
-                  <div class="roadmap-step-links">
-                    {% if week.number == 1 and workday == 1 %}
-                    <a class="roadmap-step-link" href="examples/slotledger/README.html#run-the-first-slice" {{ resource_attrs }}>Run the starter</a>
-                    <a class="roadmap-step-link" href="#launch-week-1">First invitation and call questions</a>
-                    {% endif %}
-                    {% if week.number == 5 and workday == 3 %}<a class="roadmap-step-link" href="examples/slotledger/README.html#retrylab--one-refund-two-receipts" {{ resource_attrs }}>Try the duplicate refund in RetryLab</a>{% endif %}
-                    <a class="roadmap-step-link" href="#slotledger-week-{{ week.number }}">Week {{ week.number }} lab steps</a>
-                  </div>
-                </li>
-                <li>
-                  <span class="roadmap-step-label">Practise</span>
-                  <div class="roadmap-step-links">
-                    {% if session.problem %}
-                    <a class="roadmap-step-link" data-problem="{{ session.problem }}" href="#{{ session.problem }}">Coding problem</a>
-                    {% else %}
-                    <a class="roadmap-step-link" href="#{{ week.drill }}">Interview rubric</a>
-                    {% endif %}
-                  </div>
-                </li>
-                {% endif %}
-                {% if weekday != "6" %}
-                <li>
-                  <span class="roadmap-step-label">Apply today</span>
-                  {% if week.number == 1 and key == 1 %}
-                  <p class="roadmap-task-copy">Choose a role that fits your experience. Match one requirement to a decision you made at work and send a tailored application.</p>
-                  <a href="#role-match">How to choose a senior role</a>
+                  <span class="roadmap-step-label">{% if key == "review" %}Rehearse without notes{% else %}Build{% endif %} · 50 min</span>
+                  <p class="roadmap-task-copy"><strong>{{ session.lab.focus | escape }}</strong></p>
+                  {% for step in session.steps %}<p class="roadmap-task-copy">{{ step | escape }}</p>{% endfor %}
+                  {% if session.number == 14 or session.number == 15 %}<a class="roadmap-step-link" href="#login-lab">Work through the 60-second limit</a>{% endif %}
+                  {% if session.chapter %}
+                  <a class="roadmap-step-link" data-chapter="{{ session.chapter }}" href="#read-week-{{ week.number }}">Chapter for this session</a>
                   {% else %}
-                  <a href="#role-match-week-{{ week.number }}">Choose a work sample for this week’s applications</a>
+                  <code>npm run recall -- {{ week.number }}</code>
                   {% endif %}
                 </li>
-                {% endif %}
+                <li>
+                  <span class="roadmap-step-label">Verify · 20 min</span>
+                  {% if session.number == 36 %}
+                  <code>npm run release</code>
+                  <p>This runs the environment checks, all scheduled tests, the incident drill and all five senior suites on your own implementation.</p>
+                  {% else %}
+                  <code>npm run {% if key == "review" %}through{% else %}check{% endif %} -- s{{ session.number }}</code>
+                  {% endif %}
+                  {% for check in session.checks %}<p class="roadmap-task-copy"><strong>Pass when</strong> {{ check.pass | escape }}</p>{% endfor %}
+                  <p class="roadmap-task-copy"><strong>Change one input.</strong> {{ session.lab.change | escape }}</p>
+                </li>
+                <li>
+                  <span class="roadmap-step-label">Defend · 10 min</span>
+                  <p class="roadmap-task-copy">{{ session.lab.defend | escape }}</p>
+                  <p class="roadmap-task-copy"><strong>Save in your note.</strong> {{ session.lab.evidence | escape }}</p>
+                </li>
               </ol>
+              <details class="roadmap-details">
+                <summary>Stuck? Compare after your attempt</summary>
+                <p>Read Week {{ week.number }} of <code>lab/contracts.md</code> and <code>{{ plan.reading | escape }}</code>.</p>
+                {% for check in session.checks %}<p>Isolate this check with <code>{{ check.command | escape }}</code>.</p>{% endfor %}
+                <p>Run <code>npm run reference -- s{{ session.number }}</code> and inspect <code>{{ session.lab.reference | default: plan.reference | escape }}</code>.</p>
+                <p>{{ session.lab.inspect | escape }} Close the example and retry your own check.</p>
+                <a href="#slotledger-week-{{ week.number }}">Walk through the decision</a>
+              </details>
+              <details class="roadmap-details">
+                <summary>Optional interview practice</summary>
+                {% if key == "review" %}<p><strong>Algorithm drill.</strong> {{ plan.algorithm | escape }} Solve from memory and justify runtime and space.</p>{% endif %}
+                <div class="roadmap-step-links">
+                  {% if session.problem %}<a class="roadmap-step-link" data-problem="{{ session.problem }}" href="#{{ session.problem }}">Coding problem</a>{% endif %}
+                  <a href="#{{ week.drill }}">Interview questions</a>
+                  <a href="#mock-week-{{ week.number }}">Senior mock · 10 min</a>
+                  {% if session.number == 27 %}<a href="examples/slotledger/README.html#retrylab--one-refund-two-receipts" {{ resource_attrs }}>RetryLab refund exercise</a>{% endif %}
+                </div>
+              </details>
+              {% if session.lab.optional %}<p class="roadmap-task-copy">{{ session.lab.optional | escape }} <a href="#review-lab">Try the scorecard</a></p>{% endif %}
               <div class="roadmap-session-actions">
                 <label class="roadmap-complete-label"><input type="checkbox" data-session-id="session-{{ week.number }}-{{ key }}"> Mark session complete</label>
                 <button type="button" class="roadmap-next-btn" data-complete-next hidden>Complete &amp; next →</button>
@@ -206,17 +192,16 @@ title: Six-week full-stack roadmap
         </div>
 
         <aside class="roadmap-check" aria-label="Week {{ week.number }} goals">
-          <p class="dedicated-card-kicker">SlotLedger lab</p>
-          <h3 id="goal-{{ week.number }}">{{ week.lab.title | escape }}</h3>
-          <p>{{ week.lab.scenario | escape }}</p>
-          <a class="roadmap-action" href="#slotledger-week-{{ week.number }}">Open lab steps <span aria-hidden="true">↓</span></a>
-          {% if week.launch %}
-          <p class="dedicated-card-kicker">Pilot goal</p>
-          <p>{{ week.launch.goal | escape }}</p>
-          <a class="roadmap-action" href="#launch-week-{{ week.number }}">Open pilot checklist <span aria-hidden="true">↓</span></a>
-          {% endif %}
+          <p class="dedicated-card-kicker">Week {{ week.number }} decision</p>
+          <h3 id="goal-{{ week.number }}">{{ plan.scenario | escape }}</h3>
+          <p>{{ plan.decision | escape }}</p>
+          {% if week.number == 3 %}<p><a href="#login-lab">Trace a rolling minute</a></p>{% elsif week.number == 6 %}<p><a href="#review-lab">Evaluate a code review</a></p>{% endif %}
+          <h3>Keep as evidence</h3>
+          <p>{{ plan.artifact | escape }}</p>
           <h3 id="pass-{{ week.number }}">Ready to move on?</h3>
-          <p>{{ week.check | escape }}</p>
+          <p>{{ plan.gate | escape }}</p>
+          <p>Run <code>npm run {% if week.number == 6 %}release{% else %}through -- s{{ week.number | times: 6 }}{% endif %}</code>. If a check fails, return to that session and rerun the smallest failing case.</p>
+          <a class="roadmap-action" href="#slotledger-week-{{ week.number }}">See the worked example ↓</a>
           <a class="roadmap-case-link" href="#mock-week-{{ week.number }}">
             <span class="roadmap-step-label">Senior interview · 10 min</span>
             {{ interview.focus | escape }} <span aria-hidden="true">→</span>
@@ -226,7 +211,7 @@ title: Six-week full-stack roadmap
             <div class="roadmap-tools">
               <a href="#read-week-{{ week.number }}">Chapters</a>
               <a href="#{{ week.drill }}">Interview Q&amp;A</a>
-              <a href="#launch-week-{{ week.number }}">Real users</a>
+              <a href="#launch-week-{{ week.number }}">Optional pilot</a>
               <a href="#role-match-week-{{ week.number }}">Job evidence</a>
             </div>
           </div>
@@ -249,7 +234,7 @@ title: Six-week full-stack roadmap
           <p>{{ week.study | escape }}</p>
           {% case week.number %}
           {% when 1 %}
-            <p class="roadmap-panel-note">Skip V8 internals (<code>10.1.1.07</code>) and move straight from Closures into <code>this</code>, prototypes, async, and TS narrowing.</p>
+            <p class="roadmap-panel-note">Use the linked chapter in each session first. Return to the JavaScript material below when you need it.</p>
             <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="ch-closures"> <a href="10-frontend/10.1-javascript/01-execution-and-scope/10.1.1.06-closures.html" {{ resource_attrs }}>Closures</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-this"> <a href="10-frontend/10.1-javascript/02-objects-prototypes-this/10.1.2.01-this.html" {{ resource_attrs }}><code>this</code> Binding</a></label></li>
@@ -260,12 +245,16 @@ title: Six-week full-stack roadmap
         <li><label><input type="checkbox" data-track-id="ch-abort"> <a href="10-frontend/10.1-javascript/03-async-concurrency/10.1.3.05-abort-and-cancellation.html" {{ resource_attrs }}>AbortController</a> &amp; <a href="10-frontend/10.1-javascript/03-async-concurrency/10.1.3.06-bounded-concurrency.html" {{ resource_attrs }}>Bounded Concurrency</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-debounce"> <a href="10-frontend/10.1-javascript/04-memory-and-data/10.1.4.04-debounce.html" {{ resource_attrs }}>Debounce</a> &amp; <a href="10-frontend/10.1-javascript/04-memory-and-data/10.1.4.05-throttle.html" {{ resource_attrs }}>Throttle</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-ts-narrow"> <a href="10-frontend/10.2-typescript/01-foundations/10.2.1.03-type-narrowing.html" {{ resource_attrs }}>TS Type Narrowing &amp; Discriminated Unions</a></label></li>
+        <li><label><input type="checkbox" data-track-id="ch-tests"> <a href="50-quality/50.1-testing/03-test-levels/50.1.3.01-unit-testing.html" {{ resource_attrs }}>Unit tests for a decision boundary</a></label></li>
+        <li><label><input type="checkbox" data-track-id="ch-values"> <a href="10-frontend/10.1-javascript/04-memory-and-data/10.1.4.01-pass-by-value.html" {{ resource_attrs }}>Values, references and shared state</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-ts-generics"> <a href="10-frontend/10.2-typescript/02-generics-and-inference/10.2.2.01-generics.html" {{ resource_attrs }}>TS Generics &amp; Constraints</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-ts-utils"> <a href="10-frontend/10.2-typescript/03-type-transformations/10.2.3.01-utility-types.html" {{ resource_attrs }}>TS Utility Types (Pick, Omit, Partial, Record)</a></label></li>
       </ul>
           {% when 2 %}
             <p class="roadmap-panel-note">Focus on rendering mental models, effect cleanup, server state, and live machine-coding fluency.</p>
             <ul class="dedicated-checklist">
+        <li><label><input type="checkbox" data-track-id="ch-keyboard"> <a href="50-quality/50.2-accessibility/50.2.03-keyboard-navigation.html" {{ resource_attrs }}>Keyboard navigation</a></label></li>
+        <li><label><input type="checkbox" data-track-id="ch-labels"> <a href="50-quality/50.2-accessibility/50.2.05-forms-and-labels.html" {{ resource_attrs }}>Forms and labels</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-reconcile"> <a href="10-frontend/10.3-react/01-react-internals/10.3.1.03-reconciliation.html" {{ resource_attrs }}>Reconciliation &amp; Keys</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-rendering"> <a href="10-frontend/10.3-react/01-react-internals/10.3.1.04-rendering.html" {{ resource_attrs }}>Rendering Triggers &amp; Batching</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-usestate"> <a href="10-frontend/10.3-react/02-core-hooks/10.3.2.01-usestate.html" {{ resource_attrs }}><code>useState</code> &amp; Functional Updates</a></label></li>
@@ -309,6 +298,7 @@ title: Six-week full-stack roadmap
         <li><label><input type="checkbox" data-track-id="ch-joins"> <a href="20-backend/20.4-database/02-querying-and-optimization/20.4.2.02-joins.html" {{ resource_attrs }}>SQL Joins &amp; N+1 Removal</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-explain"> <a href="20-backend/20.4-database/02-querying-and-optimization/20.4.2.03-execution-plans.html" {{ resource_attrs }}>Reading <code>EXPLAIN ANALYZE</code></a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-tx"> <a href="20-backend/20.4-database/03-transactions-and-replication/20.4.3.01-transactions.html" {{ resource_attrs }}>Transactions</a> &amp; <a href="20-backend/20.4-database/03-transactions-and-replication/20.4.3.02-deadlocks.html" {{ resource_attrs }}>Deadlocks</a></label></li>
+        <li><label><input type="checkbox" data-track-id="ch-intent"> <a href="30-architecture/30.3-infra-patterns/02-failure-and-recovery/30.3.2.03-idempotency-keys.html" {{ resource_attrs }}>Idempotency keys</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-locking"> <a href="20-backend/20.4-database/03-transactions-and-replication/20.4.3.03-optimistic-pessimistic-locking.html" {{ resource_attrs }}>Optimistic vs Pessimistic Locking</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-prisma"> <a href="20-backend/20.4-database/04-orm-and-access/20.4.4.01-prisma.html" {{ resource_attrs }}>Prisma Patterns &amp; Query Control</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-redis"> <a href="20-backend/20.8-caching/20.8.02-redis-fundamentals.html" {{ resource_attrs }}>Redis Fundamentals</a> &amp; <a href="20-backend/20.8-caching/20.8.01-caching-deep-dive.html" {{ resource_attrs }}>Stampede Defense</a></label></li>
@@ -330,6 +320,12 @@ title: Six-week full-stack roadmap
           {% when 6 %}
             <p class="roadmap-panel-note">Turn technical knowledge into clear spoken answers, clean take-homes, and defensible stories.</p>
             <ul class="dedicated-checklist">
+        <li><label><input type="checkbox" data-track-id="ch-health"> <a href="40-platform/40.4-observability/02-errors-and-health/40.4.2.02-health-checks.html" {{ resource_attrs }}>Health checks</a></label></li>
+        <li><label><input type="checkbox" data-track-id="ch-deploy"> <a href="30-architecture/30.3-infra-patterns/05-shipping-and-evolution/30.3.5.01-zero-downtime-deployments.html" {{ resource_attrs }}>Deployments and rollback</a></label></li>
+        <li><label><input type="checkbox" data-track-id="ch-incident"> <a href="50-quality/50.4-production-engineering/50.4.01-incident-response.html" {{ resource_attrs }}>Incident response</a></label></li>
+        <li><label><input type="checkbox" data-track-id="ch-pipeline"> <a href="40-platform/40.3-ci-cd/02-build-and-deploy/40.3.2.02-pipeline-patterns.html" {{ resource_attrs }}>Repeatable builds and release checks</a></label></li>
+        <li><label><input type="checkbox" data-track-id="ch-logging"> <a href="40-platform/40.4-observability/01-pillars/40.4.1.01-logging.html" {{ resource_attrs }}>Structured logging</a></label></li>
+        <li><label><input type="checkbox" data-track-id="ch-load"> <a href="50-quality/50.1-testing/05-advanced/50.1.5.01-performance-load-testing.html" {{ resource_attrs }}>Measuring load</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-star"> <a href="00-strategy/00.03-star-method.html" {{ resource_attrs }}>STAR Behavioral Structure</a> &amp; <a href="80-lanes-abroad-full-stack/80.12-story-bank.html" {{ resource_attrs }}>Story Bank</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-sd-behav"> <a href="70-interview-toolkit/70.1-behavioral/70.1.04-system-design-behavioral.html" {{ resource_attrs }}>System-Design Behavioral Probes</a></label></li>
         <li><label><input type="checkbox" data-track-id="ch-screen"> <a href="80-lanes-abroad-full-stack/80.02-tech-screen-patterns.html" {{ resource_attrs }}>Tech Screen Patterns</a></label></li>
@@ -343,19 +339,12 @@ title: Six-week full-stack roadmap
         </details>
 
         <details class="roadmap-panel" id="slotledger-week-{{ week.number }}">
-          <summary>SlotLedger lab <span data-practice-count></span></summary>
-          <p class="roadmap-panel-note">{{ week.build | escape }}</p>
-          <p><a href="examples/slotledger/README.html#{{ plan.guide }}" {{ resource_attrs }}>Week {{ week.number }} setup and validation guide</a></p>
-          <ol>
-            {% for step in week.lab.steps %}
-            <li>{{ step | escape }}</li>
-            {% endfor %}
-          </ol>
-          <p class="roadmap-outcome"><strong>Evidence</strong> {{ week.lab.evidence | escape }}</p>
-          <p class="roadmap-outcome"><strong>Try a variation</strong> {{ week.lab.changedCase | escape }}</p>
+          <summary>How the decision works <span data-practice-count></span></summary>
+          <p>{{ plan.trace | escape }}</p>
+          <p>Compare your reasoning with <code>{{ plan.reading | escape }}</code> in SlotLedger. Use <code>npm run recall -- {{ week.number }} reveal</code> after the review.</p>
           {% case week.number %}
           {% when 1 %}
-            <p class="roadmap-panel-note">Run <a href="examples/slotledger/README.html#run-the-first-slice" {{ resource_attrs }}>the starter tests and demo</a> before changing a rule.</p>
+            <p class="roadmap-panel-note">Use the <a href="#lab-setup">full project setup</a> before running S1.</p>
           {% when 2 %}
           <details class="roadmap-details">
             <summary>Sign-in, explorer, checkout and staff bookings</summary>
@@ -367,14 +356,14 @@ title: Six-week full-stack roadmap
       </ul>
           </details>
           {% when 3 %}
-          <p>Start with the <a href="#database-schema">sample database schema</a>. Add publication status before exposing slots on the guest route. Keep customer ownership checks in the authenticated path.</p>
+          <p>Start with the <a href="#database-schema">sample database schema</a>. The lab uses authenticated slots. Guest publication is an optional extension.</p>
           <details class="roadmap-details">
             <summary>Session handling and tenant isolation</summary>
             <p class="dedicated-card-kicker">Extra practice · Auth, Cookies, RBAC &amp; Tenant Isolation</p>
             <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="cap-m2-1"> Implement <code>register</code>, <code>login</code>, <code>refresh</code> (with family revocation on replay), and <code>logout</code>.</label></li>
-        <li><label><input type="checkbox" data-track-id="cap-m2-2"> Enforce RBAC (<code>ADMIN</code> vs <code>CUSTOMER</code>) and wrap DB calls in a <code>withTenantTx(tenantId, fn)</code> helper that sets the tenant for the transaction.</label></li>
-        <li><label><input type="checkbox" data-track-id="cap-m2-3"> Write an integration test proving Tenant A gets 0 rows / 404 when querying Tenant B's booking UUID.</label></li>
+        <li><label><input type="checkbox" data-track-id="cap-m2-2"> Enforce RBAC (<code>staff</code> vs <code>customer</code>) and wrap DB calls in a <code>withTenantTx(tenantId, fn)</code> helper that sets the tenant for the transaction.</label></li>
+        <li><label><input type="checkbox" data-track-id="cap-m2-3"> Write an integration test proving Tenant A gets 0 rows / 404 when querying Tenant B's booking ID.</label></li>
       </ul>
           </details>
           {% when 4 %}
@@ -393,8 +382,8 @@ title: Six-week full-stack roadmap
             <p class="dedicated-card-kicker">Extra practice · Concurrency-Safe Booking, Cursor Pagination &amp; Redis</p>
             <ul class="dedicated-checklist">
         <li><label><input type="checkbox" data-track-id="cap-m3-1"> Build <code>POST /api/bookings</code> with <code>SELECT ... FOR UPDATE</code>, stale-hold expiry, idempotency key lookup, and a conflict response for a full slot. Preserve the original booking on a valid idempotent retry.</label></li>
-        <li><label><input type="checkbox" data-track-id="cap-m3-2"> Build <code>GET /api/bookings?cursor=...&amp;status=...&amp;q=...</code> using opaque Base64 cursor on <code>(created_at, id)</code> with zero N+1 queries.</label></li>
-        <li><label><input type="checkbox" data-track-id="cap-m3-3"> Add Redis cache-aside on <code>GET /api/slots/available</code> + Redis atomic sliding-window rate limiter returning <code>429</code> + <code>Retry-After</code>.</label></li>
+        <li><label><input type="checkbox" data-track-id="cap-m3-2"> Build <code>GET /api/bookings?cursor=...&amp;status=...&amp;q=...</code> using opaque Base64 cursor on <code>(start_at, id)</code> with zero N+1 queries.</label></li>
+        <li><label><input type="checkbox" data-track-id="cap-m3-3"> Add Redis cache-aside on <code>GET /api/slots</code> + Redis atomic sliding-window rate limiter returning <code>429</code> + <code>Retry-After</code>.</label></li>
       </ul>
           </details>
           {% when 5 %}
@@ -402,9 +391,9 @@ title: Six-week full-stack roadmap
             <summary>Crash-Safe Payment Confirmation &amp; Background Delivery</summary>
             <p class="dedicated-card-kicker">Extra practice · Idempotent Webhooks &amp; Outbox Worker</p>
             <ul class="dedicated-checklist">
-        <li><label><input type="checkbox" data-track-id="cap-m4-1"> Build <code>POST /api/webhooks/payments</code> verifying raw-body HMAC-SHA256 via <code>crypto.timingSafeEqual</code> + 5m timestamp window.</label></li>
-        <li><label><input type="checkbox" data-track-id="cap-m4-2"> Inside one DB transaction: insert <code>provider_event_id</code>, transition an eligible <code>HELD</code> booking to <code>CONFIRMED</code>, and insert <code>booking.confirmed</code> into <code>outbox_events</code>. Record ineligible results for reconciliation.</label></li>
-        <li><label><input type="checkbox" data-track-id="cap-m4-3"> Build <code>apps/worker</code> polling <code>outbox_events</code> with <code>FOR UPDATE SKIP LOCKED</code>, lease expiry recovery, exponential backoff (max 3 attempts), and <code>DEAD</code> status marking.</label></li>
+        <li><label><input type="checkbox" data-track-id="cap-m4-1"> Build <code>POST /api/payments</code> verifying raw-body HMAC-SHA256 via <code>crypto.timingSafeEqual</code> + 5m timestamp window.</label></li>
+        <li><label><input type="checkbox" data-track-id="cap-m4-2"> Inside one DB transaction: insert <code>event_id</code>, transition an eligible <code>held</code> booking to <code>confirmed</code>, and insert <code>booking.confirmed</code> into <code>outbox</code>. Record ineligible results for reconciliation.</label></li>
+        <li><label><input type="checkbox" data-track-id="cap-m4-3"> Build <code>apps/worker</code> polling <code>outbox</code> with <code>FOR UPDATE SKIP LOCKED</code>, lease expiry recovery, exponential backoff (max 3 attempts), and <code>DEAD</code> status marking.</label></li>
       </ul>
           </details>
           {% when 6 %}
@@ -424,7 +413,7 @@ title: Six-week full-stack roadmap
         {% if week.launch %}
         {% assign launch_week = week.number %}
         <details class="roadmap-panel" id="launch-week-{{ launch_week }}">
-          <summary>Pilot checklist and evidence <span data-practice-count></span></summary>
+          <summary>Optional school pilot <span data-practice-count></span></summary>
           {% if launch_week == 1 %}
           <p><strong>First invitation</strong></p>
           <blockquote>Hi, I saw that your school offers paid trial lessons. I’m building a booking tool and want to understand how you handle a time slot when payment arrives late. Would you have 20 minutes this week to walk me through a recent booking? No student or payment details needed.</blockquote>
@@ -522,7 +511,7 @@ title: Six-week full-stack roadmap
               <div class="dedicated-qa-list">
     <details class="dedicated-qa">
       <summary>Q1. Why does offset pagination (<code>OFFSET 50000 LIMIT 20</code>) break at scale, and how does cursor pagination fix it?</summary>
-      <p>PostgreSQL must scan and discard 50,000 rows (O(N) slowdown), and concurrent inserts shift offsets so users see duplicate or skipped rows. Cursor (keyset) pagination uses <code>WHERE (created_at, id) &lt; ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 20</code> over a composite index for constant-time seeks and stable pages. See <a href="20-backend/20.3-rest-apis/03-payloads-errors-integration/20.3.3.01-pagination.html" {{ resource_attrs }}>Pagination</a>.</p>
+      <p>PostgreSQL must scan and discard 50,000 rows (O(N) slowdown), and concurrent inserts shift offsets so users see duplicate or skipped rows. Cursor (keyset) pagination uses <code>WHERE (start_at, id) &lt; ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 20</code> over a composite index for constant-time seeks and stable pages. See <a href="20-backend/20.3-rest-apis/03-payloads-errors-integration/20.3.3.01-pagination.html" {{ resource_attrs }}>Pagination</a>.</p>
     </details>
     <details class="dedicated-qa">
       <summary>Q2. Compare Session Cookies vs JWTs—when does a stateless JWT fail, and what is the production hybrid?</summary>
@@ -547,7 +536,7 @@ title: Six-week full-stack roadmap
       <li><label><input type="checkbox" data-track-id="be-h1"> <strong>[Hard] Rotating Refresh Token Reuse Detection:</strong> Store token families in Postgres; if a previously rotated refresh token is replayed, revoke the entire family immediately and force re-login.</label></li>
       <li><label><input type="checkbox" data-track-id="be-h2"> <strong>[Hard] Idempotent Double-Entry Ledger Transfer:</strong> Build <code>POST /transfers</code> with <code>Idempotency-Key</code>, deterministic account lock ordering (preventing AB/BA deadlocks), and invariant check proving balance never drops below 0 under 20 parallel debit bursts.</label></li>
       <li><label><input type="checkbox" data-track-id="be-h3"> <strong>[Hard] Singleflight Cache Stampede Defense:</strong> When a hot Redis key expires under 500 concurrent requests, coalesce in-flight DB reads (singleflight / distributed mutex + stale-while-revalidate) so Postgres executes only 1 query.</label></li>
-      <li><label><input type="checkbox" data-track-id="be-h4"> <strong>[Hard] Lease-Fenced Outbox Worker:</strong> Poll <code>outbox_events</code> with <code>FOR UPDATE SKIP LOCKED</code>, stamp <code>locked_until</code> + monotonic <code>attempt</code> token, recover crashed workers after lease expiry, and prevent duplicate side effects if a slow worker wakes up late.</label></li>
+      <li><label><input type="checkbox" data-track-id="be-h4"> <strong>[Hard] Lease-Fenced Outbox Worker:</strong> Poll <code>outbox</code> with <code>FOR UPDATE SKIP LOCKED</code>, stamp <code>locked_until</code> + monotonic <code>attempt</code> token, recover crashed workers after lease expiry, and prevent duplicate side effects if a slow worker wakes up late.</label></li>
     </ul>
   </div>
           {% when 4 %}
@@ -871,6 +860,7 @@ Rules:
           <p class="roadmap-outcome"><strong>Look for</strong> {{ week.hiring.requirement | escape }}</p>
           <p class="roadmap-outcome"><strong>Evidence to share</strong> {{ week.hiring.artifact | escape }}</p>
           <p class="roadmap-outcome"><strong>Application action</strong> {{ week.hiring.action | escape }}</p>
+          <p><strong>Explain one skill publicly.</strong> For LinkedIn, walk through the decision, the exact test and what it leaves open. On X, choose a different edge case and show a reader how to reproduce it. Keep examples synthetic. Share only verified, public artifacts and label demo results.</p>
           <a href="#role-match">Check a role before applying</a>
         </details>
 
@@ -921,10 +911,12 @@ Rules:
   <div class="roadmap-guide-grid">
   <details id="daily-loop" class="roadmap-directory">
     <summary>How to use this plan</summary>
-    <p>Open the first unfinished session or choose a date. Build Wednesday through Saturday and Monday, review on Tuesday and take Sunday off. Dates use India time.</p>
-    <p>On weekdays, start with a tailored application. Try the exercise unaided, then run the check and explain the result. On Tuesdays, rehearse your answer and count applications, replies and interviews.</p>
-    <p>Use the calendar here for dates. The full SlotLedger lab numbers its rest day second in each week, so the commands skip those numbers. If you use only the Bible starter, follow the weekly setup guide instead. Both paths cover the same booking workflow.</p>
-    <p>Use the weekly check to decide when to move on. If it fails, repeat the smallest failing example. Save deeper topics like V8 optimization and distributed consensus for a role that needs them.</p>
+    <p>Build Wednesday through Saturday and Monday, review on Tuesday and rest on Sunday if you follow the sample dates in India time. A late start changes no prerequisites. Resume the earliest unfinished session.</p>
+    <p>Use one 90-minute block as a starting estimate. If a task takes longer, save the smallest failing case and continue it next time. Use two or three separate 30-minute algorithm sessions each week if useful for your interview. Outreach and pilot exercises are optional.</p>
+    <p>For a ten-hour study week, try 270 minutes building and debugging, 120 designing, 90 solving algorithms, 60 on security and reliability, and 60 checking AI suggestions. These are parts of the same week. Two 30-minute coding blocks are separate. Spend the other 30 minutes on the weekly algorithm drill during review. Replace optional practice as needed.</p>
+    <p>Before using an assistant, draw the component boundary, state owner and failure path. Ask for a counterexample, write a failing test yourself and keep a short record of what you accepted or rejected. With no model access, challenge the worked solution. The <a href="#review-lab">S35 comparison</a> fits inside the last week.</p>
+    <p>Fill all six sections in the note under <code>.lab/notes/</code>. Browser checkboxes are manual and local to this browser. <code>npm run next</code> reads local notes separately. Neither records a passing test automatically.</p>
+    <p>At review, demonstrate a passing check, predict and test a variation, explain a rejected alternative and describe how to recover. Repeat any missing part before moving on.</p>
     <p><strong>Use four habits every week:</strong></p>
     <ul>
       <li><strong>Follow one work-related question under the hood.</strong> When a mechanism or failure does not make sense, trace it through the chapter, starter or source instead of chasing unrelated trivia.</li>
@@ -942,12 +934,62 @@ Rules:
       <a href="#six-week-overview">Choose a week</a>
     </div>
   </details>
+  <details id="login-lab" class="roadmap-directory">
+    <summary>S14–S15 · One place left in the login window</summary>
+    <p>A school shares a network. One malformed login reaches the server at 0 ms and seven more arrive at 1,000 ms. At 60,000 ms two requests arrive together. Which ones reach the parser?</p>
+    <ol>
+      <li>Keep the last minute of admission times for each trusted peer. Drop entries at or before <code>now − 60,000</code>. Record an admission before yielding. The first request takes the one free place. The next gets <code>429</code> with <code>Retry-After: 1</code>. Rejecting it adds no timestamp to that full bucket.</li>
+      <li>Use a separate five-attempt budget per normalized email before password verification. Six concurrent attempts for the same address from different peers should produce five checks. A second parent still has an independent account budget.</li>
+      <li>Separate refresh from login. Track valid rotations by account across token changes. A limited rotation leaves the current token usable. Logout stays available. Compare a retry after 60 seconds with replay of an already used token.</li>
+    </ol>
+    <p>Run <code>npm run check -- s14</code> and <code>npm run check -- s15</code> in the full lab. For a paper exercise, split the burst across two API instances with independent counters. Draw how to share the decision, choose a response during store failure and explain the impact on a school behind one address.</p>
+    <p><a href="30-architecture/30.2-system-design/01-theory/30.2.1.08-rate-limiting.html" {{ resource_attrs }}>Compare limiter algorithms</a> · <a href="30-architecture/30.2-system-design/02-case-studies/30.2.2.13-rate-limiter.html" {{ resource_attrs }}>Design for multiple instances</a> · <a href="#week-3">Back to Week 3</a></p>
+  </details>
+  <details id="review-lab" class="roadmap-directory">
+    <summary>S35 · Can you trust the cheaper code reviewer?</summary>
+    <p>Three sample changes have 15 known defects. Seven could block a release. A reviewer reports 14 real problems and misses a repeated payment event that emails a family twice. A second reviewer catches all 15 and adds a false alarm. Decide which one you would trial before seeing the bill.</p>
+    <div class="review-practice" data-review-practice hidden>
+      <div>
+        <label>Blockers caught <span data-count="blockers"></span><input type="range" data-metric="blockers" min="0" max="7" value="6"></label>
+        <label>Other findings caught <span data-count="other"></span><input type="range" data-metric="other" min="0" max="8" value="8"></label>
+        <label>False alarms <span data-count="noise"></span><input type="range" data-metric="noise" min="0" max="20" value="0"></label>
+      </div>
+      <div role="status" aria-atomic="true">
+        <div class="review-scores">
+          <span>Precision<strong data-result="precision"></strong></span>
+          <span>Recall<strong data-result="recall"></strong></span>
+          <span>F1<strong data-result="f1"></strong></span>
+        </div>
+        <p data-result="decision"></p>
+      </div>
+    </div>
+    <p><strong>Simulation only.</strong> Precision is the share of flags that were correct. Recall is the share of known defects found. F1 is their harmonic mean. No flags means undefined precision. With 14 correct reports and no false alarms, precision is 100% and recall is about 93%. A missed blocker still stops the trial.</p>
+    <p><strong>Try a clean control.</strong> A valid hold is open strictly before its deadline. A reviewer says to replace <code>now &lt; expiresAt</code> with <code>now &lt;= expiresAt</code>. Test at equality. The proposed fix would reopen an expired hold. Record one false alarm on the control, which independently disqualifies a reviewer in this exercise.</p>
+    <p><strong>Full lab · 45 minutes.</strong> Review the changes yourself. Use <code>npm run evaluate -- prompt 1</code> through <code>4</code> with two permitted reviewers in fresh contexts. Grade the outputs against the same rubric, then record time, cost, timeouts and the clean control. See <code>docs/review-evaluation.md</code> for the input format. For offline practice, run <code>npm run evaluate -- demo</code>.</p>
+    <p>For this trial, require every blocker, at least 80% precision and recall, a quiet control, no timeouts and at most ten seconds per case. Compare known costs only after data permission and all checks pass. If neither candidate qualifies, keep human review. Recheck with unseen work before recommending a broader rollout.</p>
+    <p><a href="20-backend/20.12-ai-engineering/20.12.02-prompts-context-evals.html" {{ resource_attrs }}>Evaluation design</a> · <a href="20-backend/20.12-ai-engineering/20.12.05-serving-models-hosted-vs-self-hosted.html" {{ resource_attrs }}>Routing and fallbacks</a> · <a href="#week-6">Back to Week 6</a></p>
+  </details>
   <details id="capstone-project" class="roadmap-directory">
     <summary>SlotLedger project and setup</summary>
-    <p>Build a paid trial-lesson booking app for independent music schools, then put it in front of one real school. A parent chooses a teacher and a time, then pays through the school’s checkout. Staff can see confirmed lessons and payments that need review.</p>
-    <p>Use the numbered commands in your full SlotLedger checkout, or start with the <a href="examples/slotledger/README.html" {{ resource_attrs }}>standalone TypeScript starter</a>. Add React in Week 2, a Node API and PostgreSQL in Week 3, and a worker in Week 5. Use two synthetic schools and simulated payments before connecting test checkout.</p>
-    <p>See the <a href="{{ roadmap.product.path }}" {{ resource_attrs }}>product brief and demo</a> for the pilot and release checks. Follow the <a href="#launch-loop">weekly plan</a> even if you are waiting for a school to reply.</p>
+    <p><a href="#lab-setup">Install the full project</a>. Start with a pure TypeScript rule, connect the React explorer to a tenant-scoped API, then test contention, signed payment events and worker recovery.</p>
+    <p>All exercises use synthetic data. The <a href="{{ roadmap.product.path }}" {{ resource_attrs }}>product demo and pilot proposal</a> explore a possible commercial workflow separately.</p>
   </details>
+  {% if roadmap.launch %}
+  <details class="roadmap-directory" id="launch-loop">
+    <summary>Optional · Try the workflow with a school</summary>
+    <p class="dedicated-card-kicker">{{ roadmap.launch.kicker | escape }}</p>
+    <h2 id="launch-loop-title">{{ roadmap.launch.title | escape }}</h2>
+    <p>{{ roadmap.launch.summary | escape }}</p>
+    <ol class="roadmap-launch-steps">
+      {% for step in roadmap.launch.steps %}
+      <li><strong>{{ step.label | escape }}</strong> {{ step.detail | escape }}</li>
+      {% endfor %}
+    </ol>
+    <p class="roadmap-outcome"><strong>By {{ roadmap_end | date: "%-d %B" }}</strong> {{ roadmap.launch.done | escape }}</p>
+    <p class="roadmap-outcome"><strong>What counts</strong> {{ roadmap.launch.truth | escape }}</p>
+    <a class="roadmap-action" href="#day-{{ roadmap.startDate }}">Open S1 · {{ start | date: "%a %-d %b" }}</a>
+  </details>
+  {% endif %}
   <details id="role-match" class="roadmap-directory">
     <summary>Applying for senior roles from day one</summary>
     <p>{{ roadmap.hiring.match | escape }}</p>
@@ -966,101 +1008,12 @@ Rules:
 
   <details id="database-schema" class="roadmap-directory">
     <summary>PostgreSQL schema for Weeks 3 and 4</summary>
-  <p>Use the tables as a reference after designing your own schema. Composite foreign keys tie the booking, slot and customer to the same tenant. Row-Level Security (RLS) restricts booking rows. The application still checks ownership for customer requests and applies tenant predicates to other tables. Run migrations as a separate role and test requests as an application role without <code>BYPASSRLS</code>.</p>
-  <div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code>-- 1. Tenants &amp; Users
-CREATE TABLE tenants (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  slug TEXT UNIQUE NOT NULL,
-  name TEXT NOT NULL,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-
-CREATE TABLE users (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  tenant_id UUID NOT NULL REFERENCES tenants(id),
-  email TEXT NOT NULL,
-  password_hash TEXT NOT NULL,
-  role TEXT NOT NULL CHECK (role IN ('ADMIN', 'STAFF', 'CUSTOMER')),
-  UNIQUE (tenant_id, email),
-  UNIQUE (tenant_id, id)
-);
-
--- 2. Rotating refresh token families
-CREATE TABLE refresh_tokens (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  family_id UUID NOT NULL,
-  token_hash TEXT UNIQUE NOT NULL,
-  revoked_at TIMESTAMPTZ,
-  expires_at TIMESTAMPTZ NOT NULL
-);
-
--- 3. Bookable Slots &amp; Bookings
-CREATE TABLE slots (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  tenant_id UUID NOT NULL REFERENCES tenants(id),
-  starts_at TIMESTAMPTZ NOT NULL,
-  ends_at TIMESTAMPTZ NOT NULL,
-  price_paise INT NOT NULL CHECK (price_paise &gt;= 0),
-  CHECK (ends_at &gt; starts_at),
-  UNIQUE (tenant_id, id)
-);
-CREATE INDEX slots_tenant_start_idx ON slots (tenant_id, starts_at);
-
-CREATE TABLE bookings (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  tenant_id UUID NOT NULL REFERENCES tenants(id),
-  slot_id UUID NOT NULL,
-  customer_id UUID NOT NULL,
-  quoted_price_paise INT NOT NULL CHECK (quoted_price_paise &gt;= 0),
-  status TEXT NOT NULL CHECK (status IN ('HELD', 'CONFIRMED', 'CANCELLED', 'EXPIRED')),
-  hold_expires_at TIMESTAMPTZ NOT NULL,
-  idempotency_key TEXT NOT NULL,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  FOREIGN KEY (tenant_id, slot_id) REFERENCES slots (tenant_id, id),
-  FOREIGN KEY (tenant_id, customer_id) REFERENCES users (tenant_id, id),
-  UNIQUE (tenant_id, customer_id, idempotency_key)
-);
-
--- At most one active hold or confirmation for each slot
-CREATE UNIQUE INDEX bookings_one_active_slot
-  ON bookings (tenant_id, slot_id)
-  WHERE status IN ('HELD', 'CONFIRMED');
-
--- Composite index for cursor pagination: WHERE (created_at, id) &lt; ($1, $2)
-CREATE INDEX bookings_tenant_cursor_idx
-  ON bookings (tenant_id, created_at DESC, id DESC);
-
--- 4. Webhook Deduplication &amp; Transactional Outbox
-CREATE TABLE payment_events (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  provider_event_id TEXT UNIQUE NOT NULL,
-  booking_id UUID NOT NULL REFERENCES bookings(id),
-  payload JSONB NOT NULL,
-  outcome TEXT NOT NULL CHECK (outcome IN ('CONFIRMED', 'RECONCILE')),
-  received_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-
-CREATE TABLE outbox_events (
-  id BIGSERIAL PRIMARY KEY,
-  tenant_id UUID NOT NULL REFERENCES tenants(id),
-  event_type TEXT NOT NULL,
-  payload JSONB NOT NULL,
-  status TEXT NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'SENT', 'DEAD')),
-  attempts INT NOT NULL DEFAULT 0,
-  next_run_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  locked_until TIMESTAMPTZ,
-  lease_version BIGINT NOT NULL DEFAULT 0
-);
-CREATE INDEX outbox_pending_idx ON outbox_events (next_run_at) WHERE status = 'PENDING';
-
--- 5. Booking RLS. Set the tenant on the same connection inside the transaction.
-ALTER TABLE bookings ENABLE ROW LEVEL SECURITY;
-ALTER TABLE bookings FORCE ROW LEVEL SECURITY;
-CREATE POLICY bookings_tenant_isolation ON bookings
-  USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid)
-  WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);
-</code></pre></div></div>
+    <p>The exact names and roles live in <code>lab/contracts.md</code>. Design your own tables first, then compare <code>reference/api/schema.sql</code> and the row policies in <code>reference/api/db.ts</code>. The fixtures use text IDs and lowercase statuses.</p>
+    <p>Within one school, the pair <code>(tenant_id, slot_id)</code> must reference a slot there. Apply the same rule to the customer. This prevents a cross-school write even when an import skips the API.</p>
+    <pre><code>CREATE UNIQUE INDEX one_active ON bookings(slot_id)
+  WHERE status IN ('held', 'confirmed');
+CREATE INDEX by_start ON bookings(tenant_id, start_at, id);</code></pre>
+    <p>The first index assumes globally unique slot IDs. Inside the slot lock, retire expired holds before inserting a replacement. The second index uses the same tie-breaker as the cursor. Check both plans with <code>npm run check -- s21</code>.</p>
     <p>References for the database design include <a href="https://www.postgresql.org/docs/16/ddl-constraints.html" {{ resource_attrs }}>PostgreSQL constraints</a>, <a href="https://www.postgresql.org/docs/16/using-explain.html" {{ resource_attrs }}>execution plans</a>, and <a href="https://www.postgresql.org/docs/16/sql-select.html#SQL-FOR-UPDATE-SHARE" {{ resource_attrs }}>locking rows for work queues</a>.</p>
   </details>
   <details id="actual-interview-questions" class="roadmap-directory">
@@ -1069,9 +1022,10 @@ CREATE POLICY bookings_tenant_isolation ON bookings
     <ol class="roadmap-rounds">
       {% for week in roadmap.weeks %}
       {% assign interview = site.data.roadmap_interviews[forloop.index0] %}
+      {% assign plan = site.data.roadmap_sessions[forloop.index0] %}
       <li>
         <span class="roadmap-step-label">Week {{ week.number }}</span>
-        <a href="#{{ week.drill }}">{% if week.number == 6 %}Leadership and communication{% else %}{{ week.title | escape }}{% endif %} drill</a>
+        <a href="#{{ week.drill }}">{% if week.number == 6 %}Leadership and communication{% else %}{{ plan.topic | escape }}{% endif %} drill</a>
         <a href="#mock-week-{{ week.number }}">Mock · {{ interview.focus | escape }}</a>
       </li>
       {% endfor %}
@@ -1085,7 +1039,7 @@ CREATE POLICY bookings_tenant_isolation ON bookings
 
   <details id="dsa-problem-set" class="roadmap-directory">
     <summary>Algorithm practice directory</summary>
-    <p>Solve 1–2 problems per weekday in TypeScript without AI autocomplete. Master the core problems first, then try a hard variant if time allows. The full problem lists are inside each week.</p>
+    <p>Optional · Pick two or three TypeScript problems per week. State the invariant, test one changed input and explain complexity. Increase practice for a confirmed coding round. The full problem lists are inside each week.</p>
     <ul>
       <li><a href="#dsa-pattern-1">Week 1 · Hash maps and two pointers</a> · <a href="#dsa-pattern-2">Sliding window</a></li>
       <li><a href="#dsa-pattern-3">Week 2 · Binary search</a> · <a href="#dsa-pattern-4">Intervals</a> · <a href="#dsa-pattern-5">Stacks</a></li>

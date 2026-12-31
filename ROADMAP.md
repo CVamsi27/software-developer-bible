@@ -1,11 +1,13 @@
 # The Senior Engineer Roadmap
 
+> **Learning by building?** Follow the [six-week SlotLedger project](dedicated-roadmap.html) from S1 to S36. Five builds and one cumulative review make up each week. Set up the full lab once, then resume with `npm run next`. Use the phases below as a reference when a test exposes a gap. The weekly schedules here are separate alternatives.
+>
 > Use this order to build senior full-stack interview skills, then adjust the depth to the job description and confirmed interview format. Each phase ends with a practical checkpoint; revisit a weak area before adding more material.
 >
 > Start with [lane selection](#phase-0--pick-your-lane-day-1-2-hours). Use the [full index](INDEX.md) for individual chapters and the [senior readiness rubric](80-lanes-abroad-full-stack/80.29-topic-brushup-roadmap.md) to assess explanations, implementation, failure analysis, and ownership.
 
 [![Checkpoints](https://img.shields.io/badge/checkpoints-8-green)](#checkpoints--do-not-skip)
-[![Last Updated](https://img.shields.io/badge/last%20updated-November%202026-purple)](#)
+[![Last Updated](https://img.shields.io/badge/last%20updated-December%202026-purple)](#)
 
 ---
 
@@ -294,4 +296,4 @@ software-developer-bible/
 
 [ INDEX.md](INDEX.md) · [README](README.md) · Lane indexes: [Abroad and EU](80-lanes-abroad-full-stack/INDEX.md) · [Indian SDE and FAANG (repository)](https://github.com/CVamsi27/software-developer-bible/blob/main/81-lanes-indian-sde-faang/INDEX.md)
 
-*Last updated: November 2026. Use the linked stack indexes for the current learning flow.*
+*Last updated: December 2026. Use the linked stack indexes for the current learning flow.*

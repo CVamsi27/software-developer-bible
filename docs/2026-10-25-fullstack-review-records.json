@@ -10121,12 +10121,12 @@
     },
     {
       "path": "ROADMAP.md",
-      "sha256": "9a8ba0a97ff144b0aadfcab2f0901c6b15c69d39dca1d25e8104cefa0fc771aa",
+      "sha256": "0740f79afa67ea1a820610d3797267ee476676fe016dda314aff50baaa0fa5e2",
       "status": "reviewed",
-      "reviewer": "Codex",
-      "reviewDate": "2026-12-30",
+      "reviewer": "OpenCode",
+      "reviewDate": "2026-12-31",
       "fullContentRead": true,
-      "notes": "Full read of 299 lines. The opening gives a project learner a separate path before the lane and phase tables. Checked against the project route and npm run next against the SlotLedger CLI. Scope boundary is explicit. A learner uses a failed check to pick material without doubling the weekly workload.",
+      "notes": "Full read of 299 lines. The opening gives a project learner a separate path before the lane and phase tables and names the isolated weekly senior mastery check. Checked against the project route, npm run next, and the weekly senior check in SlotLedger roadmap and review briefs. Scope boundary is explicit. A learner uses a failed check to pick material without doubling the weekly workload.",
       "findings": []
     },
     {

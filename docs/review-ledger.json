@@ -14419,13 +14419,13 @@
       }
     },
     "ROADMAP.md": {
-      "sha256": "9a8ba0a97ff144b0aadfcab2f0901c6b15c69d39dca1d25e8104cefa0fc771aa",
+      "sha256": "0740f79afa67ea1a820610d3797267ee476676fe016dda314aff50baaa0fa5e2",
       "lines": 299,
       "genre": "meta",
       "status": "read",
-      "reviewed": "2026-12-30",
+      "reviewed": "2026-12-31",
       "evidence": {
-        "current": "Checked against the project route and npm run next against the SlotLedger CLI.",
+        "current": "Checked against the project route, npm run next, and the weekly senior mastery check in SlotLedger roadmap and review briefs.",
         "readable": "Full read of 299 lines. The opening gives a project learner a separate path before the lane and phase tables.",
         "concise": "1033 words. One paragraph explains which timetable to follow and when to return to the phases.",
         "focused": "The long phase catalog remains separate from the six-week project.",

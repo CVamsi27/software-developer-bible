@@ -10713,12 +10713,12 @@
     },
     {
       "path": "examples/slotledger/README.md",
-      "sha256": "b8f2b7e2840f4458f2856dd7ec019ae6d90acc37e732b5e1dd69c0170c18900e",
+      "sha256": "395e3fac76d89b51357e5707ae629308fc7709e3fd4c7c9edc7b8442124ddf52",
       "status": "reviewed",
-      "reviewer": "Codex",
-      "reviewDate": "2026-12-30",
+      "reviewer": "OpenCode",
+      "reviewDate": "2026-12-31",
       "fullContentRead": true,
-      "notes": "Full read of 53 lines. The first paragraph under Run the first slice routes builders to the full lab before listing the standalone commands. Checked against the six passing tests, demo outcomes, typecheck and two RetryLab starter checks on Node 24. The checkout boundary explains why the full session commands cannot run in this sample.",
+      "notes": "Full read of 53 lines. The Continue in the full project section now tells learners each week has one isolated senior mastery check (npm run test:senior -- week-N) and points to the weekly senior checks section in the six-week roadmap. The starter remains a small domain demo; full session commands and senior checks run in SlotLedger.",
       "findings": []
     },
     {

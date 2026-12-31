@@ -31,7 +31,7 @@ Money is stored in integer paise. Time is passed as milliseconds so tests can ex
 
 ## Continue in the full project
 
-The [six-week roadmap](../../dedicated-roadmap.html) uses S1 through S36. Each week includes five builds and a cumulative review. Run `npm run next` in SlotLedger to resume. Compare the example only after making a prediction and trying your own code. School interviews, hosted checkout and pilot work are optional extensions.
+The [six-week roadmap](../../dedicated-roadmap.html) uses S1 through S36. Each week includes five builds, a cumulative review and one isolated senior mastery check (`npm run test:senior -- week-N`). See the weekly senior checks section in the [six-week roadmap](../../dedicated-roadmap.html) for what each suite proves. Run `npm run next` in SlotLedger to resume. Compare the example only after making a prediction and trying your own code. School interviews, hosted checkout and pilot work are optional extensions.
 
 ## RetryLab · one refund, two receipts
 

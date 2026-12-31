@@ -15884,18 +15884,18 @@
       "notes": "Initial creation of docs/ROADMAP.md for platform engineering roadmap."
     },
     "examples/slotledger/README.md": {
-      "sha256": "b8f2b7e2840f4458f2856dd7ec019ae6d90acc37e732b5e1dd69c0170c18900e",
+      "sha256": "395e3fac76d89b51357e5707ae629308fc7709e3fd4c7c9edc7b8442124ddf52",
       "lines": 53,
       "genre": "chapter",
       "status": "read",
-      "reviewed": "2026-12-30",
+      "reviewed": "2026-12-31",
       "evidence": {
-        "current": "Checked against the six passing tests, demo outcomes, typecheck and two RetryLab starter checks on Node 24.",
-        "readable": "Full read of 53 lines. The first paragraph under Run the first slice routes builders to the full lab before listing the standalone commands.",
-        "concise": "439 words. Replaced six overlapping build lists with a link and the S1 through S36 sequence.",
-        "focused": "The tiny domain example and optional refund exercise stay separate from the full project.",
+        "current": "Checked against the updated continue-in-full-project paragraph linking the six-week roadmap and weekly senior checks; no new commands or code paths were added, and the existing six passing tests, demo, typecheck and RetryLab starter checks remain the governing checks.",
+        "readable": "Full read of 53 lines. The first paragraph under Run the first slice routes builders to the full lab before listing the standalone commands, and the Continue section names the weekly senior check and points to the roadmap section.",
+        "concise": "464 words. One sentence adds the isolated senior check command and points readers to the roadmap's weekly senior checks section instead of repeating all six suite descriptions.",
+        "focused": "The tiny domain example and optional refund exercise stay separate from the full project; the new link points at the six-week roadmap as the canonical home for the weekly checks.",
         "fast": "no page-weight measurement. The change uses static text and existing links. No additional runtime dependency or media asset.",
-        "best": "The checkout boundary explains why the full session commands cannot run in this sample."
+        "best": "The checkout boundary explains why the full session commands cannot run in this sample, and the senior check sentence states it runs in SlotLedger."
       }
     },
     "examples/refund-replay/README.md": {

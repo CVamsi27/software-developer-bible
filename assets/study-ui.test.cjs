@@ -529,6 +529,30 @@ test('each roadmap week offers five workdays and a review with real reading and 
  }
 });
 
+test('the roadmap shows one isolated senior mastery check for each learning week',()=>{
+ const plan=require('../_data/roadmap_sessions.json');
+ const html=fs.readFileSync(path.join(root,'dedicated-roadmap.html'),'utf8');
+ assert.equal(plan.length,6);
+ assert.deepEqual(
+  plan.map(week=>week.senior.command),
+  [1,2,3,4,5,6].map(week=>'npm run test:senior -- week-'+week)
+ );
+ for(const [index,week] of plan.entries()){
+  const senior=week.senior;
+  assert.ok(senior,'week '+(index+1)+' has senior metadata');
+  for(const field of ['title','proves','command','suite'])assert.ok(senior[field].trim(),'week '+(index+1)+' senior.'+field);
+  assert.ok(senior.suite.startsWith('tests/senior/week-'+(index+1)+'/'),senior.suite);
+  assert.ok(senior.suite.endsWith('.test.ts'),senior.suite);
+ }
+ assert.ok(html.includes('id="weekly-senior-checks"'),'weekly senior overview is present');
+ assert.ok(html.includes('href="#weekly-senior-checks"'),'weekly senior overview is linked');
+ assert.ok(html.includes('plan.senior.title | escape') && html.includes('plan.senior.proves | escape') && html.includes('plan.senior.command | escape'),'weekly senior metadata renders');
+ assert.ok(html.includes('data-week-senior="{{ week.number }}"'),'each week has a senior check block');
+ assert.ok(html.toLowerCase().includes('each suite uses only that week’s routes and tables'),'isolation is explained');
+ assert.ok(html.includes('all six weekly senior suites'));
+ assert.ok(!html.includes('all five senior suites'));
+});
+
 const weekFixture=`<div data-dedicated-roadmap data-roadmap-start="2026-12-11">
  <p data-storage-warning hidden></p><span data-dedicated-count></span>
  <a data-week-link="1" href="#week-1"><span data-current-label hidden></span></a>

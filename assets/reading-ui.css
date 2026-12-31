@@ -612,7 +612,24 @@ a.index-chip:hover { border-color: var(--theme-link); color: var(--theme-link); 
 .roadmap-start p { margin-bottom: 8px; }
 .roadmap-start summary { color: var(--theme-link); font-weight: 650; }
 .roadmap-start pre { padding: 12px; border-left: 3px solid var(--theme-link); white-space: pre-wrap; }
-.roadmap-task, .roadmap-check, .roadmap-start, .roadmap-task code, .roadmap-start code {
+.roadmap-mastery-overview {
+  margin: 0 0 24px;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--theme-border);
+  border-radius: 12px;
+  background: var(--card-bg);
+}
+.roadmap-mastery-overview h2 { margin: 4px 0 8px; font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.25; letter-spacing: -.02em; }
+.roadmap-mastery-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
+.roadmap-mastery-list li { display: grid; gap: 6px; min-width: 0; padding: 12px 14px; border: 1px solid var(--theme-border); border-radius: 9px; background: var(--focus-tint); }
+.roadmap-mastery-list a { font-weight: 650; }
+.roadmap-mastery-list p { margin: 0; font-size: .9rem; color: var(--theme-text-muted); }
+.roadmap-mastery-overview code, .roadmap-mastery code { display: inline-block; max-width: 100%; padding: 3px 7px; border-radius: 5px; background: var(--focus-tint); font-size: .82rem; overflow-wrap: anywhere; white-space: normal; }
+.roadmap-mastery-list code { background: var(--card-bg); }
+.roadmap-mastery { border-top: 1px solid var(--theme-border); margin-top: 18px; padding-top: 14px; }
+.roadmap-mastery h3 { margin-top: 0; }
+.roadmap-mastery p { font-size: .93rem; }
+.roadmap-task, .roadmap-check, .roadmap-start, .roadmap-mastery, .roadmap-mastery-overview, .roadmap-task code, .roadmap-start code {
   min-width: 0;
   overflow-wrap: anywhere;
 }

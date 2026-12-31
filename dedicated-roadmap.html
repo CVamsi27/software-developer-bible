@@ -18,6 +18,7 @@ title: Six weeks to build SlotLedger
     </div>
     <div class="roadmap-tools">
       <a href="{{ roadmap.product.path }}" {{ resource_attrs }}>SlotLedger demo</a>
+      <a href="#weekly-senior-checks">Weekly senior checks</a>
       <a href="#review-lab">AI review lab</a>
       <a href="#daily-loop">How to use this plan</a>
       <a href="#launch-loop">Optional school pilot</a>
@@ -26,7 +27,7 @@ title: Six weeks to build SlotLedger
   </header>
 
   <div class="roadmap-start">
-    <p><strong>Start at S1 on any date.</strong> Build a trial booking app for two fictional music schools. Each week has five builds and one review. Follow S1–S36 in order, even if you miss a day.</p>
+    <p><strong>Start at S1 on any date.</strong> Build a trial booking app for two fictional music schools. Each week has five builds, one review and one isolated senior mastery check. Follow S1–S36 in order, even if you miss a day.</p>
     <details id="lab-setup">
       <summary>First session · Set up the full project</summary>
       <p>The full project requires repository access. Without it, use the <a href="examples/slotledger/README.html" {{ resource_attrs }}>public starter</a> and the <a href="#review-lab">browser review exercise</a>. For the full project, use Node 24.12+ and PostgreSQL 16. The lab starts an isolated database. No cloud account, real payments or school contacts are needed.</p>
@@ -41,6 +42,21 @@ npm run next</code></pre>
       <p>To preview the final incident, run <code>npm run reference -- incident</code>. Two parents try to book one place. A payment arrives twice, then a worker loses a reply. Predict how many receipts the family gets. At S36, <code>npm run incident</code> tests your own project.</p>
     </details>
   </div>
+  <section class="roadmap-mastery-overview" aria-labelledby="weekly-senior-checks">
+    <p class="dedicated-card-kicker">Senior level · one isolated check per week</p>
+    <h2 id="weekly-senior-checks">Weekly senior mastery checks</h2>
+    <p class="roadmap-panel-note">Run <code>npm run test:senior -- week-N</code> in SlotLedger after that week’s five builds and review. Each suite uses only that week’s routes and tables, so it stays a fair check of the week you just finished. At S36, <code>npm run test:senior</code> runs all six.</p>
+    <ol class="roadmap-mastery-list">
+      {% for week in roadmap.weeks %}
+      {% assign plan = site.data.roadmap_sessions[forloop.index0] %}
+      <li>
+        <a href="#week-{{ week.number }}">Week {{ week.number }} · {{ plan.senior.title | escape }}</a>
+        <p>{{ plan.senior.proves | escape }}</p>
+        <code>{{ plan.senior.command | escape }}</code>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
   <div class="roadmap-overview-bar" data-overall-bar>
     <div class="roadmap-overview-meta">
       <div class="roadmap-overview-labels">
@@ -149,7 +165,7 @@ npm run next</code></pre>
                   <span class="roadmap-step-label">Verify · 20 min</span>
                   {% if session.number == 36 %}
                   <code>npm run release</code>
-                  <p>This runs the environment checks, all scheduled tests, the incident drill and all five senior suites on your own implementation.</p>
+                  <p>This runs the environment checks, all scheduled tests, the incident drill and all six weekly senior suites on your own implementation.</p>
                   {% else %}
                   <code>npm run {% if key == "review" %}through{% else %}check{% endif %} -- s{{ session.number }}</code>
                   {% endif %}
@@ -201,6 +217,11 @@ npm run next</code></pre>
           <h3 id="pass-{{ week.number }}">Ready to move on?</h3>
           <p>{{ plan.gate | escape }}</p>
           <p>Run <code>npm run {% if week.number == 6 %}release{% else %}through -- s{{ week.number | times: 6 }}{% endif %}</code>. If a check fails, return to that session and rerun the smallest failing case.</p>
+          <div class="roadmap-mastery" data-week-senior="{{ week.number }}">
+            <h3>Week {{ week.number }} senior check</h3>
+            <p><strong>{{ plan.senior.title | escape }}</strong> — {{ plan.senior.proves | escape }}</p>
+            <code>{{ plan.senior.command | escape }}</code>
+          </div>
           <a class="roadmap-action" href="#slotledger-week-{{ week.number }}">See the worked example ↓</a>
           <a class="roadmap-case-link" href="#mock-week-{{ week.number }}">
             <span class="roadmap-step-label">Senior interview · 10 min</span>

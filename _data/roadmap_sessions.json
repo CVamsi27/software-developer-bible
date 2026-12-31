@@ -10,6 +10,12 @@
     "reading": "docs/concepts/01-domain-state-machines-and-time.md",
     "design": "Draw the state machine before coding. Who owns time, price and payment identity? Trace a duplicate across expiry and mark the stored field that makes the answer stable.",
     "algorithm": "Given receipt IDs [a,b,a,c,b], return the first ID seen twice. Explain a set, its memory growth and what changes for a never-ending stream.",
+    "senior": {
+      "title": "Domain property invariants",
+      "proves": "300 seeded action sequences keep transitions pure and terminal, with matching half-open pay/expire boundaries and RangeError on unsafe clocks or overflow.",
+      "command": "npm run test:senior -- week-1",
+      "suite": "tests/senior/week-1/domain-property-invariants.test.ts"
+    },
     "sessions": [
       {
         "date": "2026-12-30",
@@ -185,6 +191,12 @@
     "reading": "docs/concepts/02-frontend-async-concurrency-and-a11y.md",
     "design": "Draw input, timer, request and view as separate owners. Mark where a new query invalidates an old success or error. Predict what survives if cancellation fails.",
     "algorithm": "Merge [1,3), [2,4), [4,5) into busy periods. Keep touching intervals distinct. Sort first, maintain the last end and explain the time cost.",
+    "senior": {
+      "title": "Frontend races and phone safety",
+      "proves": "A stale error cannot erase a fresh search, clearing a query aborts the superseded request, and untrusted fields stay escaped at 320 px.",
+      "command": "npm run test:senior -- week-2",
+      "suite": "tests/senior/week-2/frontend-abort-and-resilience.test.ts"
+    },
     "sessions": [
       {
         "date": "2027-01-06",
@@ -359,6 +371,12 @@
     "reading": "docs/concepts/03-postgres-modeling-rls-and-auth.md",
     "design": "Sketch the trusted peer, account lookup, session and database. Mark where a request can be rejected before a password hash and where a second parent is denied.",
     "algorithm": "Given sorted request times [0,1000,1000,60000], count events in (now − 60000, now] after each arrival. Expect [1,2,3,3]. Defend a moving left pointer.",
+    "senior": {
+      "title": "Auth and tenant boundaries",
+      "proves": "SQL injection and forged cookies fail cleanly without leaks, hashes use distinct Argon2id salts, cookies set all flags, and availability stays tenant scoped.",
+      "command": "npm run test:senior -- week-3",
+      "suite": "tests/senior/week-3/security-owasp-hardening.test.ts"
+    },
     "sessions": [
       {
         "date": "2027-01-13",
@@ -541,6 +559,12 @@
     "reading": "docs/concepts/04-locking-mvcc-indexes-and-caching.md",
     "design": "Trace two writers and one retry. Choose the order for intent and slot locks. Draw a second design using a uniqueness conflict and explain its retry behavior.",
     "algorithm": "Merge two pages ordered by (time, ID) without sorting again. Test equal timestamps and an empty page. State how a heap changes the cost for k schools.",
+    "senior": {
+      "title": "Concurrency and cache isolation",
+      "proves": "Concurrent holds elect one winner per slot with zero idle-in-transaction connections, expired-hold retirement keeps history, keyset pages never skip rows, and cached availability stays tenant isolated.",
+      "command": "npm run test:senior -- week-4",
+      "suite": "tests/senior/week-4/postgres-concurrency-and-timeouts.test.ts"
+    },
     "sessions": [
       {
         "date": "2027-01-20",
@@ -715,6 +739,12 @@
     "reading": "docs/concepts/05-webhooks-outbox-and-distributed-reliability.md",
     "design": "Draw the payment, database commit, worker and receiver. Cut the line immediately after delivery. Which ID survives a lease change, and who suppresses duplicates?",
     "algorithm": "Find the first repeated event in a stream. Now require the repeat to be within the previous k deliveries. Test k = 0, a repeat at k and eviction of an old copy.",
+    "senior": {
+      "title": "Payments and outbox fencing",
+      "proves": "Malformed HMACs fail closed, non-captures never confirm, double charges preserve the first payment and create one review, three workers fence stale leases, and staff review stays scoped.",
+      "command": "npm run test:senior -- week-5",
+      "suite": "tests/senior/week-5/distributed-payments-and-outbox.test.ts"
+    },
     "sessions": [
       {
         "date": "2027-01-27",
@@ -891,6 +921,12 @@
     "reading": "docs/concepts/06-observability-migrations-and-scaling.md",
     "design": "Draw the signals that separate a healthy API from a stuck worker. Pick a stop condition, a rollback owner and one metric that proves recovery to a parent.",
     "algorithm": "Keep the three oldest pending jobs from an unordered stream using bounded memory. Handle ties by ID. Explain why a max-heap keeps the oldest three.",
+    "senior": {
+      "title": "Observability and recovery",
+      "proves": "A healthy API surfaces stalled work to staff only, logs join request, payment, and worker phases without secrets, restarts drain once, and a storage outage recovers replay-safely.",
+      "command": "npm run test:senior -- week-6",
+      "suite": "tests/senior/week-6/observability-and-recovery.test.ts"
+    },
     "sessions": [
       {
         "date": "2027-02-03",

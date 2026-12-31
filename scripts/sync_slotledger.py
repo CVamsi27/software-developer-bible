@@ -31,6 +31,20 @@ def render(repo):
         for key in ("reading", "reference"):
             if not (repo / week[key]).is_file():
                 raise ValueError(week[key])
+        senior = week.get("senior")
+        if not isinstance(senior, dict):
+            raise ValueError(f"Missing senior check for week {index + 1}")
+        for key in ("title", "proves", "command", "suite"):
+            if not isinstance(senior.get(key), str) or not senior[key].strip():
+                raise ValueError(f"Missing senior.{key} for week {index + 1}")
+        expected_command = f"npm run test:senior -- week-{index + 1}"
+        if senior["command"] != expected_command:
+            raise ValueError(
+                f"Unexpected senior command for week {index + 1}: {senior['command']}"
+            )
+        suite = senior["suite"]
+        if not suite.startswith(f"tests/senior/week-{index + 1}/") or not (repo / suite).is_file():
+            raise ValueError(f"Missing senior suite for week {index + 1}: {suite}")
     number = 0
     for offset, day in enumerate(sorted(days, key=lambda item: item["date"])):
         stamp = start + timedelta(days=offset)

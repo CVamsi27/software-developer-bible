@@ -1,6 +1,6 @@
 # The Senior Engineer Roadmap
 
-> **Learning by building?** Follow the [six-week SlotLedger project](dedicated-roadmap.html) from S1 to S36. Five builds and one cumulative review make up each week. Set up the full lab once, then resume with `npm run next`. Use the phases below as a reference when a test exposes a gap. The weekly schedules here are separate alternatives.
+> **Learning by building?** Follow the [six-week SlotLedger project](dedicated-roadmap.html) from S1 to S36. Five builds, one cumulative review and one isolated senior mastery check (`npm run test:senior -- week-N`) make up each week. Set up the full lab once, then resume with `npm run next`. Use the phases below as a reference when a test exposes a gap. The weekly schedules here are separate alternatives.
 >
 > Use this order to build senior full-stack interview skills, then adjust the depth to the job description and confirmed interview format. Each phase ends with a practical checkpoint; revisit a weak area before adding more material.
 >

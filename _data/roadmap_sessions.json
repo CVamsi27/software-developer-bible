@@ -1,219 +1,1093 @@
 [
   {
-    "topic": "Booking rules and outreach",
-    "guide": "week-1--own-the-booking-rules",
+    "topic": "Booking rules",
+    "scenario": "A parent pays at 10:04:59.999. The same receipt arrives after the 10:05 deadline. Can a confirmed lesson expire?",
+    "trace": "Draw two histories. A fresh capture at the deadline needs review. An identical receipt for an already confirmed hold preserves the confirmation. Check the identity and current state before applying the clock.",
+    "decision": "Compare an injected processing clock with provider event time. Backdating an event might displace another buyer. Record both timestamps for a dispute and name who resolves a late payment.",
+    "gate": "Rebuild the state table from memory. Move the deadline by one millisecond, preserve the first payment ID and explain why a cancellation cannot issue a refund.",
+    "artifact": "An annotated state table with two payment histories and the failing boundary assertion.",
+    "reference": "reference/booking.ts",
+    "reading": "docs/concepts/01-domain-state-machines-and-time.md",
+    "design": "Draw the state machine before coding. Who owns time, price and payment identity? Trace a duplicate across expiry and mark the stored field that makes the answer stable.",
+    "algorithm": "Given receipt IDs [a,b,a,c,b], return the first ID seen twice. Explain a set, its memory growth and what changes for a never-ending stream.",
+    "senior": {
+      "title": "Domain property invariants",
+      "proves": "300 seeded action sequences keep transitions pure and terminal, with matching half-open pay/expire boundaries and RangeError on unsafe clocks or overflow.",
+      "command": "npm run test:senior -- week-1",
+      "suite": "tests/senior/week-1/domain-property-invariants.test.ts"
+    },
     "sessions": [
       {
-        "title": "Test a booking deadline and invite one school",
-        "task": "Predict the result one millisecond before expiry, at expiry and on replay. Run the demo and draw the transitions. List five schools that sell paid trials in a private note. Invite one owner to a 20-minute call.",
-        "chapter": "ch-closures",
+        "date": "2026-12-30",
+        "kind": "build",
+        "title": "Model a hold and its first payment",
+        "steps": [
+          "Read the frozen examples in tests/support/domain.ts and the Week 1 matrix in lab/contracts.md. Predict what happens at expiry before running the demo.",
+          "Export transition in src/booking.ts. Use createHold and applyVerifiedPayment from src/payment.ts. Supply now and durationMs. Keep a second hold from replacing the first.",
+          "Check a two-minute hold as well as five minutes. Compare a new payment at expiry with a replay after confirmation."
+        ],
+        "lab": {
+          "focus": "src/booking.ts · transition",
+          "risk": "A second buyer tries to hold the same lesson. Which owner and deadline should survive? What changes if the first buyer pays exactly at expiry?",
+          "change": "Try to hold an already held lesson with a different booking ID. The original owner and deadline must survive.",
+          "defend": "Which decisions belong in the state machine and which require a transaction?",
+          "evidence": "Draw the state table. Save the first failed assertion and the smallest change that fixed it.",
+          "inspect": "Trace the hold and pay branches of transition. Which input supplies the clock?"
+        },
+        "number": 1,
+        "checks": [
+          {
+            "name": "Booking state transitions",
+            "command": "npm run test -- tests/unit/booking-state.test.ts",
+            "pass": "the first payment confirms the booking just before expiry. At the deadline, a first payment expires the hold. Replaying a confirmed payment keeps the confirmation. Both two-minute and five-minute durations work."
+          }
+        ],
+        "chapter": "ch-ts-narrow",
         "problem": "dsa-01"
       },
       {
-        "title": "Create a hold and contact two more schools",
-        "task": "Pass the clock into the hold function. Freeze the input and check that a second hold cannot replace the first. Write debounce from memory. Invite two more owners to talk.",
-        "chapter": "ch-debounce",
+        "date": "2026-12-31",
+        "kind": "build",
+        "title": "Validate the hold inputs",
+        "steps": [
+          "Start with a frozen available slot. Derive expiresAt from the input clock and duration. Return a new object.",
+          "Reject a blank ID, fractional price and overflow of the sum. Advance only now by 17 ms and compare every output field."
+        ],
+        "lab": {
+          "focus": "src/booking.ts · hold input",
+          "risk": "A hidden clock, unsafe integer sum or shared object reference makes two identical retries disagree.",
+          "change": "Freeze the input and advance the injected clock by 17 ms. Only the deadline should move.",
+          "defend": "How would clock skew between two API nodes change this design?",
+          "evidence": "Keep a before-and-after snapshot, the injected time and the computed deadline.",
+          "inspect": "Follow the call to createHold into src/payment.ts. Where does an unsafe sum fail?"
+        },
+        "number": 2,
+        "checks": [
+          {
+            "name": "Hold creation and immutability",
+            "command": "npm run test -- tests/unit/hold-creation.test.ts",
+            "pass": "an available slot becomes held with the exact expected deadline and the input object remains unchanged."
+          }
+        ],
+        "chapter": "ch-values",
         "problem": "dsa-02"
       },
       {
-        "title": "Check the boundary and prepare for a call",
-        "task": "Compare the result at the deadline with the result just before it. Predict callback order for a promise and a timer. Ask how staff handled their last three trials and a payment mismatch, or rehearse the questions if a call is pending.",
-        "chapter": "ch-event-loop",
+        "date": "2027-01-01",
+        "kind": "build",
+        "title": "Agree on the last valid millisecond",
+        "steps": [
+          "Draw pay and expire at deadline minus one, exactly on it and one millisecond later. Use the same cutoff in both branches.",
+          "Change the booking ID, amount and currency separately. Verify each mismatch preserves the held record and explain who investigates it."
+        ],
+        "lab": {
+          "focus": "src/booking.ts · confirmation and expiry",
+          "risk": "A background expiry task can be late. The booking decision still needs one precise cutoff.",
+          "change": "Run expiry just before the cutoff, exactly at it and once more. Then submit the same payment after a successful confirmation.",
+          "defend": "Which timestamp would you audit when a parent disputes a late capture?",
+          "evidence": "Include a UTC timeline and the state after each action, including replay.",
+          "inspect": "Compare expire with applyVerifiedPayment in src/payment.ts at the exact deadline."
+        },
+        "number": 3,
+        "checks": [
+          {
+            "name": "Payment just before and at expiry",
+            "command": "npm run test -- tests/unit/booking-expiry.test.ts",
+            "pass": "10:04:59.999 confirms, 10:05:00.000 cannot confirm, and the resulting state matches the documented transition table."
+          }
+        ],
+        "chapter": "ch-ts-narrow",
         "problem": "dsa-05"
       },
       {
-        "title": "Vary the hold and finish the shortlist",
-        "task": "Change the hold from five minutes to two and retest both sides of expiry. Invite the two remaining schools. If someone replied, agree on one trial type to test with fictional data.",
-        "chapter": "ch-ts-narrow",
+        "date": "2027-01-02",
+        "kind": "build",
+        "title": "Change the duration safely",
+        "steps": [
+          "Run a one-minute and a five-minute hold against the same clock. Compare both at 59,999 and 60,000 ms.",
+          "Reject zero, negative, fractional and non-finite durations. Explain why a policy change must leave existing deadlines intact."
+        ],
+        "lab": {
+          "focus": "src/booking.ts · duration policy",
+          "risk": "Mixing minutes, seconds and milliseconds can silently extend a hold or erase it.",
+          "change": "Compare 60,000 and 300,000 ms using the same payment instant. Also try zero and a fractional duration.",
+          "defend": "Should an updated school policy affect a hold that already exists?",
+          "evidence": "Show two deadlines, the one changed eligibility result and the input validation rule.",
+          "inspect": "Find where transition computes the deadline once. Which actions can ever change it?"
+        },
+        "number": 4,
+        "checks": [
+          {
+            "name": "Hold duration and deadline",
+            "command": "npm run test -- tests/unit/hold-duration.test.ts",
+            "pass": "both durations produce exact deadlines and moving payment one millisecond earlier changes only the predicted eligible case."
+          }
+        ],
+        "chapter": "ch-tests",
         "problem": "dsa-06"
       },
       {
-        "title": "Cancel a hold and replay a payment",
-        "task": "Start with a failing cancellation test. Check that a late payment goes to review and a repeat receipt preserves an earlier confirmation. Summarize a school constraint or write down the assumption you still need to test.",
-        "chapter": "ch-promises",
+        "date": "2027-01-04",
+        "kind": "build",
+        "title": "Make cancellation and replay safe",
+        "steps": [
+          "Enumerate five statuses against four actions. Add cancellation of a held booking without mutating the original.",
+          "Replay a payment after cancellation and attempt to cancel a confirmation. Verify both terminal records survive. Reject unsafe clocks even for a no-op."
+        ],
+        "lab": {
+          "focus": "src/booking.ts · cancellation and replay",
+          "risk": "Cancelling a confirmed trial has financial consequences. Keep the confirmed record intact for staff refund review.",
+          "change": "Cancel twice, deliver a payment to the cancelled booking, then try cancelling a confirmed one.",
+          "defend": "How would you add refunds without turning a cancellation into an accidental refund?",
+          "evidence": "Save the state/action matrix, invalid input results and one rejected alternative.",
+          "inspect": "Identify which states can reach the cancel branch. Trace a later payment."
+        },
+        "number": 5,
+        "checks": [
+          {
+            "name": "Booking transition matrix",
+            "command": "npm run test -- tests/unit/booking-state-matrix.test.ts",
+            "pass": "all defined pairs match the table, invalid dates fail cleanly, and repeated or unsupported actions never mutate stored state."
+          }
+        ],
+        "chapter": "ch-ts-narrow",
         "problem": "dsa-07"
+      },
+      {
+        "date": "2027-01-05",
+        "kind": "review",
+        "title": "Review the booking rules",
+        "steps": [
+          "Close the code and reconstruct the transitions for a two-minute hold. Mark which outcomes also need staff review.",
+          "Rerun the boundary cases. Distinguish a state change from a payment decision and identify the race that a pure function cannot settle."
+        ],
+        "lab": {
+          "focus": "src/booking.ts · payment boundary",
+          "risk": "A callback can arrive before the deadline and be processed after it. Choose a clock and explain the consequence to a parent.",
+          "change": "Shorten five minutes to two. Predict results at 119,999 and 120,000 ms, then replay a confirmed receipt.",
+          "defend": "Why must a replay check take precedence over the clock?",
+          "evidence": "Record the three boundary times, final state and receipt ID, plus the changed-duration result.",
+          "inspect": "Contrast the State returned by transition with the review outcome in src/payment.ts."
+        },
+        "number": 6,
+        "checks": [
+          {
+            "name": "Expiry boundary and replay",
+            "command": "npm run test -- tests/unit/booking-state.test.ts",
+            "pass": "payment before expiry confirms, payment at expiry does not confirm, repeated actions leave state unchanged, and a shorter hold changes only the deadline."
+          }
+        ]
       }
-    ],
-    "review": "Draw the two expiry outcomes without notes. Explain the difference between an expired hold and a payment that needs review. Count invitations, replies and booked calls separately. Set a date for the next conversation or follow-up."
+    ]
   },
   {
     "topic": "Mobile booking",
-    "guide": "week-2--build-mobile-booking",
+    "scenario": "Monday is slow. A parent switches to Tuesday and selects Dev. Monday fails last. Which selection survives?",
+    "trace": "Tag each search when input changes. Cancel the pending timer and request. Accept either a result or an error only for the current tag. Change the query again during the debounce window to find a guard installed too late.",
+    "decision": "A shorter delay feels faster but sends more requests. Measure requests per typing burst and time to useful results. Keep error recovery reachable when a mouse is unavailable.",
+    "gate": "Reverse the response order, including an error. Retry and select by keyboard, then correct an email and submit at 320 px. Explain what the automated accessibility scan misses.",
+    "artifact": "Two request timelines and a phone-width keyboard walkthrough with a labeled validation failure.",
+    "reference": "reference/web/main.tsx",
+    "reading": "docs/concepts/02-frontend-async-concurrency-and-a11y.md",
+    "design": "Draw input, timer, request and view as separate owners. Mark where a new query invalidates an old success or error. Predict what survives if cancellation fails.",
+    "algorithm": "Merge [1,3), [2,4), [4,5) into busy periods. Keep touching intervals distinct. Sort first, maintain the last end and explain the time cost.",
+    "senior": {
+      "title": "Frontend races and phone safety",
+      "proves": "A stale error cannot erase a fresh search, clearing a query aborts the superseded request, and untrusted fields stay escaped at 320 px.",
+      "command": "npm run test:senior -- week-2",
+      "suite": "tests/senior/week-2/frontend-abort-and-resilience.test.ts"
+    },
     "sessions": [
       {
-        "title": "Build a slot picker",
-        "task": "Render fictional slots with a teacher, price and time zone. Select a time, switch dates and verify that checkout cannot use the old selection.",
+        "date": "2027-01-06",
+        "kind": "build",
+        "title": "Render one search state at a time",
+        "steps": [
+          "Create apps/web/index.html and a React entry. Fetch /api/slots immediately. Use npm run dev for fixtures.",
+          "Render loading, empty, error or results exclusively. Show the teacher, local time, time zone and price in rupees. Remove old selections on new input."
+        ],
+        "lab": {
+          "focus": "apps/web/index.html · slot explorer",
+          "risk": "A blank response, pending request and failed request need different recovery paths. A family needs the teacher, local time and full price before selection.",
+          "change": "Return an empty list after a populated date. The old lesson must disappear.",
+          "defend": "Who owns the selected slot when a parent changes the date?",
+          "evidence": "Capture all four states with one synthetic lesson, price and time zone.",
+          "inspect": "Match each SearchState in Explorer to what a parent sees while a request is pending."
+        },
+        "number": 7,
+        "checks": [
+          {
+            "name": "Slot explorer fixture states",
+            "command": "npm run test -- tests/unit/slot-explorer.test.ts",
+            "pass": "each fixture renders only its intended state and successful results expose accessible slot controls."
+          }
+        ],
         "chapter": "ch-usestate",
         "problem": "dsa-11"
       },
       {
-        "title": "Handle slow and failed searches",
-        "task": "Debounce the search, cancel stale requests and force loading, empty, success and error states. Share a clearly labeled demo link with a willing tester and ask them to pick a time on their phone.",
-        "chapter": "ch-rendering",
+        "date": "2027-01-07",
+        "kind": "build",
+        "title": "Debounce search and cancel old work",
+        "steps": [
+          "Show loading as soon as input changes. Restart a 300 ms timer and abort any active request. Clean up both on unmount.",
+          "Use the test clock to compare 299 ms with 300 ms. Check the final query and the previous signal."
+        ],
+        "lab": {
+          "focus": "apps/web · search effects",
+          "risk": "A timer and an in-flight request have separate lifetimes. Clean up both when the input changes.",
+          "change": "Type three terms inside 300 ms. Change the query again while the first response is pending.",
+          "defend": "What work can still finish after an abort and how do you handle unmount?",
+          "evidence": "Show the request count, final term, timer boundary and aborted request.",
+          "inspect": "Trace cancel.current through the timer and the in-flight request in search."
+        },
+        "number": 8,
+        "checks": [
+          {
+            "name": "Debounce and request cancellation",
+            "command": "npm run test -- tests/unit/debounced-slot-search.test.ts",
+            "pass": "only the final query fires after the debounce window and the prior request receives an abort signal."
+          }
+        ],
+        "chapter": "ch-useeffect",
         "problem": "dsa-16"
       },
       {
-        "title": "Reproduce a stale result",
-        "task": "Resolve a Monday search after a Tuesday search with cancellation disabled. Write a failing test, guard the latest result and rerun with a late error.",
-        "chapter": "ch-useeffect",
+        "date": "2027-01-08",
+        "kind": "build",
+        "title": "Ignore stale results and errors",
+        "steps": [
+          "Give each input a new request number before waiting for the timer. Guard success and failure with that number.",
+          "Fail Monday during the debounce window. Then resolve Tuesday before Monday even when cancellation is ignored. Reverse which request fails. Check the visible teacher and alert count."
+        ],
+        "lab": {
+          "focus": "apps/web · response ownership",
+          "risk": "A stale error can replace fresh results just as easily as a stale success can clear a current error.",
+          "change": "Resolve Tuesday first and Monday last. Reverse success and failure on the second run.",
+          "defend": "Why is cancellation alone insufficient and where should request identity live?",
+          "evidence": "Save both response timelines with the final visible day and message.",
+          "inspect": "Find the two request.current checks in load. Predict what fails if only success checks ownership."
+        },
+        "number": 9,
+        "checks": [
+          {
+            "name": "Out-of-order search responses",
+            "command": "npm run test -- tests/unit/slot-search-race.test.ts",
+            "pass": "only Tuesday results and Tuesday error state remain visible when Monday settles last, even if abort is unsupported."
+          }
+        ],
+        "chapter": "ch-useref",
         "problem": "dsa-17"
       },
       {
-        "title": "Fix the first obstacle on a phone",
-        "task": "Try selecting and retrying with only a keyboard. Reproduce a problem from the phone session or your own walkthrough. Fix it and save a regression test.",
-        "chapter": "ch-useref",
+        "date": "2027-01-09",
+        "kind": "build",
+        "title": "Book with the keyboard",
+        "steps": [
+          "Use named buttons for lessons. Keep focus separate from selection. Use arrows for focus and Enter to choose.",
+          "Trigger an error, reach Retry by Tab and check the announcement. Verify one pressed button and inspect the accessibility report."
+        ],
+        "lab": {
+          "focus": "apps/web · keyboard flow",
+          "risk": "A moving focus target can make a booking impossible without a pointer. Preserve focus and announce state changes.",
+          "change": "Navigate with arrows and Enter. Retry an error using only Tab and Enter, then check the screen reader announcement.",
+          "defend": "What does the automated accessibility scan leave untested?",
+          "evidence": "Save the focus order, selected lesson and scan result. Label manual checks separately.",
+          "inspect": "Trace onKeyDown, focus and aria-pressed. Why can focus move without changing selection?"
+        },
+        "number": 10,
+        "checks": [
+          {
+            "name": "Keyboard and accessibility checks",
+            "command": "npm run test:e2e -- tests/e2e/slot-explorer-accessibility.spec.ts",
+            "pass": "arrow keys move focus, Enter selects one slot, retry is keyboard reachable, and no serious accessibility violations remain."
+          }
+        ],
+        "chapter": "ch-keyboard",
         "problem": "dsa-21"
       },
       {
-        "title": "Record a booking rehearsal",
-        "task": "Check validation, price, focus order and the final selection on a narrow screen. Time a consenting tester or yourself. Recreate the issue in a short clip with fictional details.",
-        "chapter": "ch-rhf",
+        "date": "2027-01-11",
+        "kind": "build",
+        "title": "Validate the mobile form",
+        "steps": [
+          "At 320 px, select a slot and submit a malformed email. Link its message to the input and keep the selection.",
+          "Correct the email. Submit the selected slot to the fixture and show its teacher in a summary. Check width in error and success states."
+        ],
+        "lab": {
+          "focus": "apps/web · parent details",
+          "risk": "Clipped validation can conceal a bad submission. Preserve the selection on recoverable errors and avoid logging contact details.",
+          "change": "At 320 px try a malformed email, correct it and submit once. Repeat with a long teacher name.",
+          "defend": "Which validations must the API repeat even when the form enforces them?",
+          "evidence": "Record the invalid state and successful summary with synthetic data at phone width.",
+          "inspect": "Follow Form from aria-describedby through submit. Which value survives a lost reply?"
+        },
+        "number": 11,
+        "checks": [
+          {
+            "name": "Mobile booking and form validation",
+            "command": "npm run test:e2e -- tests/e2e/mobile-booking-form.spec.ts",
+            "pass": "invalid fields show associated errors, valid submission shows the selected fixture slot, and 320px has no horizontal overflow."
+          }
+        ],
+        "chapter": "ch-labels",
         "problem": "dsa-23"
+      },
+      {
+        "date": "2027-01-12",
+        "kind": "review",
+        "title": "Review recovery after a failed search",
+        "steps": [
+          "Trace the failed request through retry, loading and success. Verify that the error disappears immediately.",
+          "Repeat with an empty response after a populated result. Identify which state must clear and show one accessibility limit."
+        ],
+        "lab": {
+          "focus": "apps/web · retry",
+          "risk": "A retry that reuses stale query state can show a lesson from the wrong day.",
+          "change": "Fail the first request, delay the retry and then resolve it. Repeat with zero slots.",
+          "defend": "Which errors are safe to retry automatically and how would you bound retries?",
+          "evidence": "Record request order, visible states and how the parent can recover.",
+          "inspect": "Trace Retry through search and load. When does the stale alert disappear?"
+        },
+        "number": 12,
+        "checks": [
+          {
+            "name": "Retry and empty-result behavior",
+            "command": "npm run test -- tests/unit/slot-explorer-retry.test.ts",
+            "pass": "failure shows retry, retry replaces the error with loading then success, and an empty success never renders stale slots."
+          }
+        ]
       }
-    ],
-    "review": "Explain which request owns the results, selection and error. Show the fix and the test. Identify who tried the prototype and keep simulated holds out of booking counts."
+    ]
   },
   {
-    "topic": "School workspace",
-    "guide": "week-3--give-the-school-a-workspace",
+    "topic": "School and parent access",
+    "scenario": "A single database connection serves Cedar, then Birch, then a request without school context. Which records can each one see?",
+    "trace": "Resolve the session on the server. Start a transaction on one connection and set the school locally before protected queries. A school policy rejects another school. A customer predicate still has to exclude the second parent in the same school.",
+    "decision": "Compare one schema with row policies against separate databases. Test a direct import that skips the API. If a private row crosses a boundary, stop reads and restore the last restrictive policy before reopening.",
+    "gate": "Demonstrate a revoked session, a denied same-school read, zero protected rows without context and a failed cross-school insert that rolls the batch back. Show why only one attempt becomes available when the oldest of eight requests expires.",
+    "artifact": "An access matrix, one connection across schools and a clock trace showing 429, retry and successful rotation.",
+    "reference": "reference/api/db.ts",
+    "reading": "docs/concepts/03-postgres-modeling-rls-and-auth.md",
+    "design": "Sketch the trusted peer, account lookup, session and database. Mark where a request can be rejected before a password hash and where a second parent is denied.",
+    "algorithm": "Given sorted request times [0,1000,1000,60000], count events in (now − 60000, now] after each arrival. Expect [1,2,3,3]. Defend a moving left pointer.",
+    "senior": {
+      "title": "Auth and tenant boundaries",
+      "proves": "SQL injection and forged cookies fail cleanly without leaks, hashes use distinct Argon2id salts, cookies set all flags, and availability stays tenant scoped.",
+      "command": "npm run test:senior -- week-3",
+      "suite": "tests/senior/week-3/security-owasp-hardening.test.ts"
+    },
     "sessions": [
       {
-        "title": "Migrate and seed two schools",
-        "task": "Run a migration against fresh PostgreSQL. Seed two fictional schools with overlapping lesson times. Save setup time and row counts.",
+        "date": "2027-01-13",
+        "kind": "build",
+        "title": "Create a repeatable schema",
+        "steps": [
+          "Export migrate and seed in apps/api/lab.ts. Use the owner pool for setup and text IDs for fixtures. Seed two schools, four users and three slots.",
+          "Add composite school references and a partial unique index for held or confirmed rows. Run setup twice and record rejection codes for invalid writes."
+        ],
+        "lab": {
+          "focus": "apps/api/lab.ts · migrate and seed",
+          "risk": "A failed migration must leave a recoverable schema. Foreign keys need to prevent a booking from crossing school boundaries.",
+          "change": "Apply the migration and seed twice. Insert an unknown slot, then try a second active booking for the same slot.",
+          "defend": "How would you add a required column while an older service still writes rows?",
+          "evidence": "Save schema versions, seed counts and the database rejection codes.",
+          "reference": "reference/api/schema.sql",
+          "inspect": "Compare the composite references on bookings with the one_active partial index."
+        },
+        "number": 13,
+        "checks": [
+          {
+            "name": "Migration, seed, and database constraints",
+            "command": "npm run test:integration -- tests/integration/schema-migration.test.ts",
+            "pass": "an empty database migrates and seeds twice deterministically, and invalid foreign keys or overlapping active constraints are rejected."
+          }
+        ],
         "chapter": "ch-norm",
         "problem": "dsa-26"
       },
       {
-        "title": "Sign in as staff",
-        "task": "Add a staff session. Test an allowed request, an invalid date and a missing session. Keep the first sign-in exercise on synthetic records.",
+        "date": "2027-01-14",
+        "kind": "build",
+        "title": "Limit sign-ins and revoke a session",
+        "steps": [
+          "Export createApp with the injected ports. Hash fixture passwords with unique salts. Return the same 401 for unknown users and bad passwords.",
+          "Issue protected cookies and resolve the current user on the server. Log out and reuse the old cookie. Record flags only.",
+          "Add a sliding minute per app. Allow eight login requests per trusted peer and five per normalized email across peers. Check the peer before parsing and the account before hashing the password. See the Week 3 contract."
+        ],
+        "lab": {
+          "focus": "apps/api · sessions",
+          "risk": "A browser session must expire on the server. Keep credential failures generic and remove raw secrets from logs.",
+          "change": "Admit one request at 0 ms and seven at 1,000 ms from one peer. Send two at 60,000 ms. Which one reaches validation?",
+          "defend": "How do you balance password hashing cost, login throttling and session lifetime?",
+          "evidence": "Keep a redacted logout trace and the status and Retry-After values one millisecond before and at expiry.",
+          "reference": "reference/api/auth.ts",
+          "inspect": "Trace reference/api/limits.ts and login. Explain the order of admission, hashing, session issuance and logout."
+        },
+        "number": 14,
+        "checks": [
+          {
+            "name": "Login, session cookie, and logout",
+            "command": "npm run test:integration -- tests/integration/auth-session.test.ts",
+            "pass": "valid login creates a Secure HttpOnly SameSite cookie in production mode, bad credentials return the same 401 response, and logout invalidates the session. The sixth concurrent account attempt and ninth peer attempt return 429. Only expired entries clear."
+          }
+        ],
         "chapter": "ch-sessions",
         "problem": "dsa-27"
       },
       {
-        "title": "Revoke access during a session",
-        "task": "Rotate a session and retry its old credential. Remove a staff membership and verify the next request fails. List the fields a guest should see.",
-        "chapter": "ch-status",
+        "date": "2027-01-15",
+        "kind": "build",
+        "title": "Rotate credentials and reject bad input",
+        "steps": [
+          "Store a digest per refresh token. Lock the family during rotation, mark the old token used and issue one successor.",
+          "Replay the old token and deny the successor. Reject malformed booking JSON and missing slot IDs before a write. Valid holds come in Week 4.",
+          "Race two requests using the same refresh token. Check the winning session again after both finish, then check a separate login by the same customer.",
+          "Use a separate refresh budget. Count every request by peer and limit valid rotations by server-side user ID across successor tokens. Allow logout even under load."
+        ],
+        "lab": {
+          "focus": "apps/api · refresh and validation",
+          "risk": "Two tabs send the same refresh token. If one request succeeds, is its new session still usable after the other request finishes?",
+          "change": "Rotate five times, retry a blocked refresh after 60 seconds and verify the same token still works. Separately replay a used token.",
+          "defend": "What is the user cost of treating an innocent retry as token reuse?",
+          "evidence": "Sketch the token family and explain revocation, expiry and recovery without storing raw tokens.",
+          "reference": "reference/api/auth.ts",
+          "inspect": "Trace rotate for two requests with the same token. Which lock also covers logout?"
+        },
+        "number": 15,
+        "checks": [
+          {
+            "name": "Refresh rotation and bad input",
+            "command": "npm run test:integration -- tests/integration/refresh-rotation.test.ts",
+            "pass": "simultaneous attempts yield one 200 and one 401. Replay revokes the entire affected family, a separate login survives and malformed input creates no booking. A limited refresh gives 429 without consuming the token. Logout still works after the peer budget is exhausted."
+          }
+        ],
+        "chapter": "ch-auth-base",
         "problem": "dsa-28"
       },
       {
-        "title": "Test access across schools",
-        "task": "Run the slots query with a restricted database role. Test a request for another school, then reuse a connection without tenant context. Check both responses for leaks.",
-        "chapter": "ch-rbac",
+        "date": "2027-01-16",
+        "kind": "build",
+        "title": "Isolate schools on a reused connection",
+        "steps": [
+          "Grant a restricted role access to protected tables. Enable and force row policies. Bind the session school inside the same transaction as the slots read.",
+          "Use a one-connection pool. Alternate staff accounts and query outside the transaction after commit and rollback. Compare backend IDs."
+        ],
+        "lab": {
+          "focus": "apps/api · restricted pool",
+          "risk": "Tenant context surviving commit can expose another school to the next request on the same connection.",
+          "change": "Force a one-connection pool, alternate schools and read without context after commit and rollback.",
+          "defend": "Which database privileges could silently bypass row policies?",
+          "evidence": "Capture role flags, backend ID and returned slot IDs for each transaction.",
+          "inspect": "Trace scope within transaction. What does the next request on that connection inherit?"
+        },
+        "number": 16,
+        "checks": [
+          {
+            "name": "Tenant scope and pooled connections",
+            "command": "npm run test:integration -- tests/integration/tenant-isolation.test.ts",
+            "pass": "tenant A receives only A slots, tenant B receives zero A rows, and a pooled transaction without tenant context reads zero protected bookings."
+          }
+        ],
+        "chapter": "ch-rls",
         "problem": "dsa-30"
       },
       {
-        "title": "Let staff publish one trial",
-        "task": "Test customer ownership and the guest link with fictional records. Once isolation passes, invite staff to publish one approved trial in a private workspace. Otherwise rehearse with a second tester or by yourself.",
-        "chapter": "ch-migrations",
+        "date": "2027-01-18",
+        "kind": "build",
+        "title": "Protect each parent’s bookings",
+        "steps": [
+          "Implement GET /api/bookings. Apply the customer predicate inside the school boundary. Allow staff to see their school.",
+          "Render /bookings from that response. Compare two parents, staff and foreign staff. Verify that hidden rows never reach the wrong browser."
+        ],
+        "lab": {
+          "focus": "apps/api and apps/web · ownership",
+          "risk": "Membership alone does not grant access to another parent’s booking. Keep public trial details separate from private records.",
+          "change": "Use two parents and one staff session in the same school, then switch schools and repeat the protected read.",
+          "defend": "Where are role, tenant and ownership checked if the browser supplies a misleading identifier?",
+          "evidence": "Save an actor-by-resource access matrix and a browser-to-database trace.",
+          "reference": "reference/api/bookings.ts",
+          "inspect": "Locate the customer predicate in bookings and follow the response to Ledger in reference/web/main.tsx."
+        },
+        "number": 17,
+        "checks": [
+          {
+            "name": "Customer and staff booking access",
+            "command": "npm run test:integration -- tests/integration/customer-ownership.test.ts",
+            "pass": "same-tenant customer A cannot read customer B bookings, staff can read only their tenant, and the connected explorer never renders another owner’s booking."
+          }
+        ],
+        "chapter": "ch-rbac",
         "problem": "dsa-31"
+      },
+      {
+        "date": "2027-01-19",
+        "kind": "review",
+        "title": "Review isolation and rollback",
+        "steps": [
+          "Insert a valid booking and then a cross-school reference in one transaction. Roll it back and inspect both rows.",
+          "Try a missing customer, then a valid booking. Rerun setup to verify the valid row survives and the invalid batch stays absent."
+        ],
+        "lab": {
+          "focus": "apps/api · constraints",
+          "risk": "Application validation can be skipped by imports. Database constraints must also protect required fields and tenant-bound references.",
+          "change": "Insert a valid row then a cross-school row in one transaction. Check the first row after rollback.",
+          "defend": "When is a composite foreign key worth the extra index and write cost?",
+          "evidence": "Record the failed statement, transaction boundary and counts before and after rollback.",
+          "reference": "reference/api/schema.sql",
+          "inspect": "Separate the foreign keys that validate a school from the transaction that rolls back the entire batch."
+        },
+        "number": 18,
+        "checks": [
+          {
+            "name": "Seed transaction and tenant references",
+            "command": "npm run test:integration -- tests/integration/schema-constraints.test.ts",
+            "pass": "valid synthetic rows commit, malformed or cross-tenant references roll back, and a fresh rerun leaves the expected row counts."
+          }
+        ]
       }
-    ],
-    "review": "Trace the staff and guest requests. Explain where each gets the school identity. Show a denied request, one field kept private and any help needed to publish a trial."
+    ]
   },
   {
-    "topic": "One slot, two requests",
-    "guide": "week-4--keep-the-last-slot-safe",
+    "topic": "Concurrent holds",
+    "scenario": "Two phones see one available slot. One client loses its response and retries while the cache still says available.",
+    "trace": "Serialize identical intents, then lock the slot. Retire only expired holds, insert one winner and persist the replay result before commit. The next writer observes the committed winner. A unique index also rejects an overlapping direct insert.",
+    "decision": "Compare waiting for the row with trying an insert and handling a conflict. Measure waits separately from query execution. Bypass a broken cache and keep the database constraint during rollback.",
+    "gate": "Get one 201 and nineteen 409 responses for distinct keys. Replay a winning key, race at expiry, then explain an index plan for 100,000 seeded rows.",
+    "artifact": "A lock timeline, response histogram, active-row count and two plans for the same query.",
+    "reference": "reference/api/bookings.ts",
+    "reading": "docs/concepts/04-locking-mvcc-indexes-and-caching.md",
+    "design": "Trace two writers and one retry. Choose the order for intent and slot locks. Draw a second design using a uniqueness conflict and explain its retry behavior.",
+    "algorithm": "Merge two pages ordered by (time, ID) without sorting again. Test equal timestamps and an empty page. State how a heap changes the cost for k schools.",
+    "senior": {
+      "title": "Concurrency and cache isolation",
+      "proves": "Concurrent holds elect one winner per slot with zero idle-in-transaction connections, expired-hold retirement keeps history, keyset pages never skip rows, and cached availability stays tenant isolated.",
+      "command": "npm run test:senior -- week-4",
+      "suite": "tests/senior/week-4/postgres-concurrency-and-timeouts.test.ts"
+    },
     "sessions": [
       {
-        "title": "Make a hold atomic",
-        "task": "Lock the slot, retire an expired hold and insert the new one in a transaction. Force a rollback before commit. Verify the original state survives.",
-        "chapter": "ch-tx",
+        "date": "2027-01-20",
+        "kind": "build",
+        "title": "Serialize two competing writers",
+        "steps": [
+          "In POST /api/bookings, lock the selected slot inside the scoped transaction. Take the quote from the database and create a five-minute hold.",
+          "Run two independent writers blocked on the same slot. Commit one winner and return 409 to the loser. Confirm a different slot still works."
+        ],
+        "lab": {
+          "focus": "apps/api · transactional holds",
+          "risk": "Two requests can both read available. A lock order and a database invariant must survive concurrent writers.",
+          "change": "Release two independent connections together against one slot, then compare with two different slots.",
+          "defend": "What is the precise point at which another request can no longer win?",
+          "evidence": "Keep status codes, final active-row count and a transaction sequence diagram.",
+          "inspect": "Read hold in lock order. Which statement waits when two writers reach a single slot?"
+        },
+        "number": 19,
+        "checks": [
+          {
+            "name": "Two concurrent requests for one slot",
+            "command": "npm run test:integration -- tests/integration/booking-race.test.ts",
+            "pass": "two independent connections racing for one slot yield one 201, one 409 and exactly one active hold."
+          }
+        ],
+        "chapter": "ch-locking",
         "problem": "dsa-32"
       },
       {
-        "title": "Distinguish retries from new writes",
-        "task": "Repeat a booking with the same key and payload. Change the slot and reuse that key. Verify the saved result and the mismatch rejection.",
-        "chapter": "ch-locking",
+        "date": "2027-01-21",
+        "kind": "build",
+        "title": "Replay a lost booking response",
+        "steps": [
+          "Scope the idempotency key by school and actor. Bind it to the requested slot and save the result atomically with the hold.",
+          "Send simultaneous retries, change the slot under the same key, then switch actors. Compare response IDs and committed rows."
+        ],
+        "lab": {
+          "focus": "apps/api · retry keys",
+          "risk": "A client can lose the response after commit. Scope keys by school and actor and bind them to the normalized intent.",
+          "change": "Retry the original key and body, then change the slot. Use the same key as another actor.",
+          "defend": "How long must a key remain valid and what happens to retries after retention ends?",
+          "evidence": "Record the original and replayed IDs, conflict result and persisted counts.",
+          "inspect": "Find where hold serializes requests before looking for a stored result. What if that result does not exist yet?"
+        },
+        "number": 20,
+        "checks": [
+          {
+            "name": "Idempotency replay and conflict",
+            "command": "npm run test:integration -- tests/integration/booking-idempotency.test.ts",
+            "pass": "same key and payload replay returns the original response without a new row, while same key with a different slot returns 409."
+          }
+        ],
+        "chapter": "ch-intent",
         "problem": "dsa-33"
       },
       {
-        "title": "Measure the index",
-        "task": "Page through bookings with equal timestamps using an ID tie-breaker. Save query plans, timings and buffer counts before and after indexing the same seeded dataset.",
+        "date": "2027-01-22",
+        "kind": "build",
+        "title": "Page through equal start times",
+        "steps": [
+          "Order by start_at and id. Encode both values and sort mode in a cursor. Reject a changed sort. Add the tenant, start_at, id index.",
+          "Inspect .lab/plans.json after the 100,000-row test. Compare actual rows and buffers with index scans disabled and enabled. Explain the limit of a warm run."
+        ],
+        "lab": {
+          "focus": "apps/api · cursor and query plan",
+          "risk": "Equal start times can skip rows. The cursor and index must agree on a stable order within the tenant.",
+          "change": "Force ties across page boundaries and change the requested sort while reusing the cursor.",
+          "defend": "What happens when new lessons arrive between pages, and when would you need a snapshot?",
+          "evidence": "Keep both EXPLAIN plans, seed size, environment and page IDs. Separate warm and cold observations.",
+          "inspect": "Compare the tuple in the WHERE clause with ORDER BY and the last row used to create nextCursor."
+        },
+        "number": 21,
+        "checks": [
+          {
+            "name": "Cursor integrity and index usage",
+            "command": "npm run test:integration -- tests/integration/booking-pagination.test.ts",
+            "pass": "adjacent pages have no duplicates or omissions, a changed sort key invalidates the cursor, and the saved plan uses the composite index on the documented 100k-row local dataset."
+          }
+        ],
         "chapter": "ch-indexes",
         "problem": "dsa-35"
       },
       {
-        "title": "Check stale availability",
-        "task": "Cache a free slot, book it and try a second hold from the stale page. Disable the cache. Verify that PostgreSQL still rejects the second hold.",
-        "chapter": "ch-explain",
+        "date": "2027-01-23",
+        "kind": "build",
+        "title": "Keep a stale cache out of writes",
+        "steps": [
+          "Cache the customer slot list by school using ports.cache. Invalidate after commit. Bypass a failed cache on reads and writes.",
+          "Restore an old free-slot result after another buyer wins. Make a competing hold and confirm the database still rejects it."
+        ],
+        "lab": {
+          "focus": "apps/api · availability cache",
+          "risk": "An availability hint may be stale. A cache outage must leave the transactional booking decision correct.",
+          "change": "Warm the cache, commit a competing hold, restore the stale value and repeat with a failing cache.",
+          "defend": "How would you limit a cache stampede without making Redis a booking dependency?",
+          "evidence": "Save cache keys without user data, invalidations, database outcome and outage behavior.",
+          "inspect": "Compare slots with hold. Follow the post-commit invalidation in reference/api/lab.ts."
+        },
+        "number": 22,
+        "checks": [
+          {
+            "name": "Stale cache and cache failure",
+            "command": "npm run test:integration -- tests/integration/availability-cache.test.ts",
+            "pass": "a stale cached open slot still returns 409 after another hold wins, and a cache outage does not prevent a correct database-backed decision."
+          }
+        ],
+        "chapter": "ch-redis",
         "problem": "dsa-34"
       },
       {
-        "title": "Race two devices in staging",
-        "task": "Use two independent connections or phones to race for a fictional slot. Record both responses and count active holds. Repeat after expiry. Ask a tester what they would do after losing the slot.",
-        "chapter": "ch-redis",
+        "date": "2027-01-25",
+        "kind": "build",
+        "title": "Replace an expired hold once",
+        "steps": [
+          "Inside the slot lock, retire only held rows whose deadline has passed. Keep history and invalidate the cached view after commit.",
+          "Race replacements at 299,999 and 300,000 ms. Inspect both booking IDs and the final active count."
+        ],
+        "lab": {
+          "focus": "apps/api · reclaim expired holds",
+          "risk": "Expiry and replacement must agree on the same slot lock. Cleanup must never retire an already confirmed booking.",
+          "change": "Advance the clock exactly to expiry and race two replacements. Repeat before the deadline.",
+          "defend": "What happens if payment and replacement both arrive while the expiry task is delayed?",
+          "evidence": "Keep the old and new booking IDs, active count, cache state and exact clock value.",
+          "inspect": "Find the expiry update between the slot lock and the insert. Which rows can it retire?"
+        },
+        "number": 23,
+        "checks": [
+          {
+            "name": "Hold expiry under contention",
+            "command": "npm run test:integration -- tests/integration/expired-hold-race.test.ts",
+            "pass": "after the winning hold expires, exactly one new active hold wins the repeated race and no expired row blocks availability."
+          }
+        ],
+        "chapter": "ch-mvcc",
         "problem": "dsa-52"
+      },
+      {
+        "date": "2027-01-26",
+        "kind": "review",
+        "title": "Review contention under load",
+        "steps": [
+          "Race twenty distinct keys for one slot. Capture responses and verify no connection stays idle in a transaction.",
+          "Draw the lock sequence for the winner and loser. Contrast a retry of the same key with a new booking after expiry."
+        ],
+        "lab": {
+          "focus": "apps/api · contention review",
+          "risk": "A correct row count can hide an overloaded pool, long lock waits or a stuck expired row.",
+          "change": "Race twenty keys. Repeat after expiry and compare lock waits with the response counts.",
+          "defend": "How would you separate queue time, lock wait and database execution time?",
+          "evidence": "Keep a response histogram, pool size, active count and one sign of saturation.",
+          "inspect": "Trace a losing writer from the slot lock to its HTTP response. Where is the connection released?"
+        },
+        "number": 24,
+        "checks": [
+          {
+            "name": "High-contention slot booking",
+            "command": "npm run test:integration -- tests/integration/booking-race-stress.test.ts",
+            "pass": "20 parallel distinct-key calls produce one 201, nineteen 409 responses and one active hold after all connections finish."
+          }
+        ]
       }
-    ],
-    "review": "Draw the two transactions in order. Identify the operation that waits, show the final row count and explain how the losing client recovers. Describe the test workload and compare both query plans."
+    ]
   },
   {
     "topic": "Payment recovery",
-    "guide": "week-5--add-test-checkout-and-payment-review",
+    "scenario": "A provider repeats a capture. A worker delivers the confirmation and crashes before recording success. How many messages reach the family?",
+    "trace": "Commit the event, eligible booking and pending notification together. Claim briefly, deliver outside the transaction, then acknowledge using the current lease. An expired worker loses write access. Only receiver deduplication can collapse the two attempts into one visible effect.",
+    "decision": "Separate the booking retry key, provider event ID, payment ID and lease ID. If the receiver cannot deduplicate, pause uncertain deliveries and reconcile its records before retrying.",
+    "gate": "Force an outbox insert failure and retry. Show one confirmation, two delivery attempts and one simulated receipt. Route late money to staff without moving the new owner.",
+    "artifact": "A redacted event sequence showing the rollback, both leases and the staff review reason.",
+    "reference": "reference/api/payments.ts",
+    "reading": "docs/concepts/05-webhooks-outbox-and-distributed-reliability.md",
+    "design": "Draw the payment, database commit, worker and receiver. Cut the line immediately after delivery. Which ID survives a lease change, and who suppresses duplicates?",
+    "algorithm": "Find the first repeated event in a stream. Now require the repeat to be within the previous k deliveries. Test k = 0, a repeat at k and eviction of an old copy.",
+    "senior": {
+      "title": "Payments and outbox fencing",
+      "proves": "Malformed HMACs fail closed, non-captures never confirm, double charges preserve the first payment and create one review, three workers fence stale leases, and staff review stays scoped.",
+      "command": "npm run test:senior -- week-5",
+      "suite": "tests/senior/week-5/distributed-payments-and-outbox.test.ts"
+    },
     "sessions": [
       {
-        "title": "Replay a simulated payment",
-        "task": "Store confirmation and notification work together. Deliver a verified synthetic capture twice. Assert one confirmation and one outbox row. Invite staff to a test checkout.",
-        "chapter": "ch-queues",
+        "date": "2027-01-27",
+        "kind": "build",
+        "title": "Verify a capture and queue a notice",
+        "steps": [
+          "Verify the signature on the original request bytes before parsing. Check event identity, amount, currency and booking eligibility separately.",
+          "Commit the event, confirmation and pending outbox row in one transaction. Replay the event and change the amount on a separate booking."
+        ],
+        "lab": {
+          "focus": "apps/api · synthetic payment events",
+          "risk": "Authenticity, event identity and booking eligibility are separate checks. A partial commit can lose a notification.",
+          "change": "Sign a synthetic capture, deliver it twice and repeat with an invalid signature and a wrong amount.",
+          "defend": "Which database transaction makes the booking and its notification recover together?",
+          "evidence": "Record HTTP outcomes and counts for bookings, events and outbox rows. Omit signatures.",
+          "inspect": "In payment, identify the order of raw byte verification, booking lock, event insert and confirmation."
+        },
+        "number": 25,
+        "checks": [
+          {
+            "name": "Payment signatures and duplicate events",
+            "command": "npm run test:integration -- tests/integration/payment-webhook.test.ts",
+            "pass": "an invalid signature returns 401, while one valid event sent twice leaves one confirmed booking, one payment event and one outbox row."
+          }
+        ],
+        "chapter": "ch-sd-pay",
         "problem": "dsa-36"
       },
       {
-        "title": "Claim a notification once",
-        "task": "Start two workers against one pending event. Verify a single owner and let the lease expire. Check which worker can acknowledge after a new claim.",
-        "chapter": "ch-sd-notif",
+        "date": "2027-01-28",
+        "kind": "build",
+        "title": "Share pending work between workers",
+        "steps": [
+          "Claim pending rows with FOR UPDATE SKIP LOCKED. Save an expiring lease ID and commit before calling the receiver.",
+          "Split two events between two workers. A third must see no live claims. Acknowledge the current lease and check sent rows stay closed."
+        ],
+        "lab": {
+          "focus": "apps/api · worker claims",
+          "risk": "Two workers must not own the same live attempt. Slow delivery should not keep a database lock open.",
+          "change": "Split a backlog across two workers, then request another batch before any lease expires.",
+          "defend": "What determines lease duration, batch size and fairness for older work?",
+          "evidence": "Show the worker-to-event mapping and final sent state for every event.",
+          "inspect": "Follow claim through the locked batch and the returned lease. Which rows can a second worker take?"
+        },
+        "number": 26,
+        "checks": [
+          {
+            "name": "Exclusive worker claims",
+            "command": "npm run test:integration -- tests/integration/outbox-claims.test.ts",
+            "pass": "two workers never claim the same live attempt, each pending row is claimed once, and completed rows retain one outbox event ID."
+          }
+        ],
+        "chapter": "ch-queues",
         "problem": "dsa-37"
       },
       {
-        "title": "Crash after delivery",
-        "task": "Stop the worker after the receiver saves a receipt but before acknowledgement. Retry with the same event ID and count receiver effects. Compare this with the duplicate refund in RetryLab.",
+        "date": "2027-01-29",
+        "kind": "build",
+        "title": "Recover a lost acknowledgement",
+        "steps": [
+          "Let the receiver accept the event and drop the reply. Advance to one millisecond before lease expiry and then to the deadline.",
+          "Reject the old worker’s acknowledgement after its lease expires. Try again after a new worker claims the event. Reuse the same event ID at the receiver. Count attempts and effects separately."
+        ],
+        "lab": {
+          "focus": "apps/api · crash recovery",
+          "risk": "A crash between delivery and acknowledgement creates an unavoidable retry. Fence stale owners and deduplicate at the receiver.",
+          "change": "Accept the delivery, lose the acknowledgement, advance beyond the lease and retry through a second worker.",
+          "defend": "Why can a successful network call still produce two delivery attempts?",
+          "evidence": "Save both lease owners, the shared event ID, attempt count and unique receipt count.",
+          "inspect": "Compare the lease predicate in acknowledge with the event ID passed to deliver in runWorker."
+        },
+        "number": 27,
+        "checks": [
+          {
+            "name": "Lease recovery and receiver deduplication",
+            "command": "npm run test:integration -- tests/integration/outbox-recovery.test.ts",
+            "pass": "the retry uses the original outbox event ID, only the new lease owner may acknowledge, and the receiver’s final recorded receipt count is one."
+          }
+        ],
         "chapter": "ch-ratelimit",
         "problem": "dsa-38"
       },
       {
-        "title": "Reconcile late payments",
-        "task": "Simulate a late capture, a mismatched amount and an older event after success. Show the review queue and verify the new slot owner is unaffected.",
-        "chapter": "ch-sd-pay",
+        "date": "2027-01-30",
+        "kind": "build",
+        "title": "Reconcile late and repeated payments",
+        "steps": [
+          "Expire the original hold and let another parent take the slot. Deliver the first booking’s signed capture twice.",
+          "Record one hold-expired exception for the old booking. Compare both rows before and after. Never enqueue confirmation for the late payment.",
+          "Start again with a confirmed booking. After its former deadline send a fresh event for the original payment. Then send a different payment twice."
+        ],
+        "lab": {
+          "focus": "apps/api · reconciliation",
+          "risk": "A signed capture arrives after the deadline. How do you tell a late first payment from a new event about a receipt you already accepted?",
+          "change": "Expire the hold, deliver a valid event twice and inspect the staff reason and current booking state.",
+          "defend": "Who owns the refund decision and how would you audit its resolution?",
+          "evidence": "Record the unchanged booking, one review record and the staff escalation path.",
+          "inspect": "Follow payment into src/payment.ts. Distinguish an expired hold, a replayed receipt and a second charge."
+        },
+        "number": 28,
+        "checks": [
+          {
+            "name": "Late-payment reconciliation",
+            "command": "npm run test:integration -- tests/integration/late-payment-reconciliation.test.ts",
+            "pass": "a late first payment produces one hold-expired review. A new event for the original receipt produces none. A different charge produces one additional-payment review and no second notification."
+          }
+        ],
+        "chapter": "ch-sd-booking",
         "problem": "dsa-55"
       },
       {
-        "title": "Rehearse checkout and a refund",
-        "task": "Use hosted test mode. Refresh before the verified event arrives and check that another booking’s status stays private. Reconcile a test refund. Keep provider references private and publish a redacted trace with the regression test.",
-        "chapter": "ch-testing",
+        "date": "2027-02-01",
+        "kind": "build",
+        "title": "Build the staff payment queue",
+        "steps": [
+          "Serve GET /api/staff/payments and render /staff/payments. Include confirmed IDs and review reasons for that school.",
+          "Use the synthetic capture fixture. Compare Cedar staff, Birch staff and a customer. Verify the API denies unauthorized access before rendering."
+        ],
+        "lab": {
+          "focus": "apps/web · staff payment review",
+          "risk": "A checkout redirect is untrusted. Staff must see only their school’s exceptions, even after a session switch.",
+          "change": "Refresh after a simulated checkout, inspect a late event as staff, then switch to a second school.",
+          "defend": "What additional proof is required before enabling a hosted provider or accepting money?",
+          "evidence": "Keep the synthetic flow and staff access results separate from any hosted test-mode receipt.",
+          "reference": "reference/web/main.tsx",
+          "inspect": "Trace the staff branch of Ledger to the school-scoped query in reference/api/payments.ts."
+        },
+        "number": 29,
+        "checks": [
+          {
+            "name": "Staff review and tenant access",
+            "command": "npm run test:e2e -- tests/e2e/staff-payment-review.spec.ts",
+            "pass": "authorized staff see the synthetic event and reconciliation reason, another tenant sees none, and no real charge or secret is used."
+          }
+        ],
+        "chapter": "ch-sd-notif",
         "problem": "dsa-56"
+      },
+      {
+        "date": "2027-02-02",
+        "kind": "review",
+        "title": "Review payment rollback",
+        "steps": [
+          "Change one byte without resigning. Then force an outbox constraint failure with an authentic capture.",
+          "Compare booking, payment and outbox counts after rollback. Release two identical retries together and verify one complete commit."
+        ],
+        "lab": {
+          "focus": "apps/api · payment rollback",
+          "risk": "A valid event ID alone cannot prove the body. A failed write must leave the original event safe to retry.",
+          "change": "Alter the signed bytes and then force an outbox insert failure. Retry after removing the fault.",
+          "defend": "How does event deduplication differ from booking-key idempotency?",
+          "evidence": "Save counts before failure, after rollback and after successful redelivery.",
+          "inspect": "Follow the outbox insert back to transaction in reference/api/db.ts. Which writes disappear on failure?"
+        },
+        "number": 30,
+        "checks": [
+          {
+            "name": "Event replay and transaction rollback",
+            "command": "npm run test:integration -- tests/integration/payment-replay.test.ts",
+            "pass": "duplicate delivery changes no counts, altered payload with the old signature returns 401, and rollback leaves neither confirmation nor outbox row."
+          }
+        ]
       }
-    ],
-    "review": "Draw the checkout and delivery path. Explain which duplicates the database prevents and which require receiver support. Show the crash trace and identify any unresolved outcome."
+    ]
   },
   {
-    "topic": "Case study and interviews",
-    "guide": "week-6--rehearse-the-pilot",
+    "topic": "Release and recovery",
+    "scenario": "The API is healthy. A family has waited 90 seconds for a confirmation. Should you restart the website?",
+    "trace": "Follow request ID to booking ID, then event ID to delivery. Compare backlog age with API health. Check receiver receipts before restarting a single worker. Observe the backlog fall and repeat the drain to look for duplicates.",
+    "decision": "Define when to pause new writes or roll back the worker. Preserve committed bookings and pending work. Explain a threshold using a user expectation, the observed rate of new messages and measured drain capacity.",
+    "gate": "Rehearse from an empty database. Run the full release and senior checks. Explain a missed alert, an alternative design, your rollback trigger and the limits of the local evidence.",
+    "artifact": "A release note with a reproducible demo, redacted trace, recovery steps and a ten-minute defense. Keep optional review scores separate from release evidence.",
+    "reference": "reference/docs/release.md",
+    "reading": "docs/concepts/06-observability-migrations-and-scaling.md",
+    "design": "Draw the signals that separate a healthy API from a stuck worker. Pick a stop condition, a rollback owner and one metric that proves recovery to a parent.",
+    "algorithm": "Keep the three oldest pending jobs from an unordered stream using bounded memory. Handle ties by ID. Explain why a max-heap keeps the oldest three.",
+    "senior": {
+      "title": "Observability and recovery",
+      "proves": "A healthy API surfaces stalled work to staff only, logs join request, payment, and worker phases without secrets, restarts drain once, and a storage outage recovers replay-safely.",
+      "command": "npm run test:senior -- week-6",
+      "suite": "tests/senior/week-6/observability-and-recovery.test.ts"
+    },
     "sessions": [
       {
-        "title": "Test an outage before release",
-        "task": "Disable a dependency during a synthetic booking. Check which operations still work, how the user recovers and whether staff can identify the affected booking.",
-        "chapter": "ch-takehome"
+        "date": "2027-02-03",
+        "kind": "build",
+        "title": "Survive a storage outage",
+        "steps": [
+          "Reject malformed and foreign writes. Use the disposable outage fixture to disconnect the app role while the cache is down.",
+          "Return 503 without a partial hold. Restore storage, retry the same intent and replay a capture. Drain delivery and count effects."
+        ],
+        "lab": {
+          "focus": "apps/api · outage handling",
+          "risk": "A dependency failure must lead to a defined retry or safe refusal. Replaying after recovery must preserve tenant boundaries.",
+          "change": "Combine a database outage, a stale cache and delayed delivery. Retry the same command when storage returns.",
+          "defend": "Which dependencies should fail closed and which can degrade while preserving booking correctness?",
+          "evidence": "Create a failure matrix with client response, durable state, alert and recovery step.",
+          "reference": "reference/api/db.ts",
+          "inspect": "Trace the error listener, rollback and connection release. Find where reference/api/lab.ts returns 503."
+        },
+        "number": 31,
+        "checks": [
+          {
+            "name": "Failure-path regression",
+            "command": "npm run test:integration -- tests/integration/adversarial-release.test.ts",
+            "pass": "all failure paths return or retain the documented safe state, no cross-tenant data leaks occur, and recovery leaves no duplicate active holds or outbox events."
+          }
+        ],
+        "chapter": "ch-health"
       },
       {
+        "date": "2027-02-04",
+        "kind": "build",
         "title": "Rehearse a clean install",
-        "task": "Start from an empty checkout and database. Run setup, migration, seed and a smoke test. Correct undocumented steps. Invite the school to review the prototype if available.",
-        "chapter": "ch-sd-behav"
+        "steps": [
+          "Document runtime versions and setup. Connect /login and the explorer to the real local API and use a fresh browser and empty database.",
+          "Sign in, select Mira and hold one lesson. Check the customer, slot and held row. Repeat from a fresh checkout to find undocumented dependencies."
+        ],
+        "lab": {
+          "focus": "README and apps/web · clean setup",
+          "risk": "Cached dependencies and local secrets can hide a broken onboarding path. Rehearse with a fresh database.",
+          "change": "Use an empty checkout and documented prerequisites only. Book a seeded lesson with a fresh browser context.",
+          "defend": "What would a new teammate need to recover from a partially applied migration?",
+          "evidence": "Save exact commands, runtime versions and a redacted login-to-booking result.",
+          "reference": "reference/web/main.tsx",
+          "inspect": "Trace Login, Explorer and Form in a new browser. Where is the first persistent booking created?"
+        },
+        "number": 32,
+        "checks": [
+          {
+            "name": "Clean-checkout booking smoke test",
+            "command": "npm run test:e2e -- tests/e2e/clean-checkout-smoke.spec.ts",
+            "pass": "a new synthetic environment reaches login, available slots and one booking using only documented setup commands and example secrets."
+          }
+        ],
+        "chapter": "ch-pipeline"
       },
       {
-        "title": "Trace a missing notification",
-        "task": "Follow a synthetic request from the API to the outbox and worker. Compare API health with the age of the oldest pending notification. Record a short demo with fictional data.",
-        "chapter": "ch-star"
+        "date": "2027-02-05",
+        "kind": "build",
+        "title": "Detect a stalled notification",
+        "steps": [
+          "Log only correlation IDs for hold, payment and delivery. Expose API health separately from staff-only worker health.",
+          "Move the test clock forward 90 seconds. Inspect pending count and oldest age before and after a drain. Check logs for credentials. Confirm the other school sees zero pending messages."
+        ],
+        "lab": {
+          "focus": "apps/api · operational signals",
+          "risk": "A request ID alone cannot connect asynchronous work. Correlate event and attempt identities without logging parent data.",
+          "change": "Hold the worker for 90 seconds while the API stays healthy. Join request, payment and delivery records.",
+          "defend": "How would you select an alert threshold and avoid high-cardinality metric labels?",
+          "evidence": "Keep a redacted trace, backlog age and health readings before and after delivery.",
+          "reference": "reference/api/payments.ts",
+          "inspect": "Compare the staff backlog query with the liveness route in reference/api/lab.ts. Which clock sets the age?"
+        },
+        "number": 33,
+        "checks": [
+          {
+            "name": "Trace correlation and outbox monitoring",
+            "command": "npm run test:integration -- tests/integration/observability.test.ts",
+            "pass": "one request trace joins API, payment and outbox logs by ID, API health can remain 200 while stalled-worker detection reports the backlog."
+          }
+        ],
+        "chapter": "ch-logging"
       },
       {
-        "title": "Recover the backlog and review the pilot",
-        "task": "Stop the worker, confirm a synthetic booking, then restart and verify delivery. Write the recovery steps. Ask what would make the school continue or stop. If no pilot ran, record zero and the next outreach date.",
-        "chapter": "ch-screen"
+        "date": "2027-02-06",
+        "kind": "build",
+        "title": "Restart a stopped worker",
+        "steps": [
+          "Leave a confirmed event pending. Check delivery attempts before resuming, run the worker and inspect the receipt.",
+          "Run the drain again. Assert that sent work stays closed. Write down the stop condition and the operator responsible for a disputed delivery."
+        ],
+        "lab": {
+          "focus": "apps/api · recovery runbook",
+          "risk": "Restarting a worker can create a retry storm or duplicate an external effect. Drain in controlled batches.",
+          "change": "Pause delivery, confirm a lesson and resume. Run a second drain to prove the receiver count stays one.",
+          "defend": "What stop condition would trigger a rollback during backlog recovery?",
+          "evidence": "Write a runbook with symptoms, mitigation, verification, rollback and owner.",
+          "reference": "reference/api/payments.ts",
+          "inspect": "Trace runWorker until no claim remains. What does a second restart find?"
+        },
+        "number": 34,
+        "checks": [
+          {
+            "name": "Worker restart and backlog recovery",
+            "command": "npm run test:integration -- tests/integration/worker-backlog-recovery.test.ts",
+            "pass": "the stopped worker leaves a pending outbox row, restart drains it once, and the final receiver count and event ID remain singular."
+          }
+        ],
+        "chapter": "ch-incident"
       },
       {
-        "title": "Publish and defend the case study",
-        "task": "Publish a demo, setup guide and regression test. Separate real usage from rehearsals. Rehearse a ten-minute walkthrough, then redo one missed interview problem from a blank file.",
-        "chapter": "ch-mock"
+        "date": "2027-02-08",
+        "kind": "build",
+        "title": "Prepare the release evidence",
+        "steps": [
+          "Create docs/release.md with local [demo], [trace] and [recovery] links to nonempty artifacts and a line starting with “Limitation — ”.",
+          "Rehearse from a new database. Follow one request into a pending notification, recover it and explain one design change at ten times the workload."
+        ],
+        "lab": {
+          "focus": "Whole project · demo and defense",
+          "risk": "A polished demo can hide missing recovery evidence. Keep local measurements, provider trials and customer outcomes distinct.",
+          "change": "Rebuild from seed, trace one booking and repeat the failed-worker recovery without relying on an old session.",
+          "defend": "Which design would you change first at ten times the traffic and what measurement would justify it?",
+          "evidence": "Link the reproducible demo, trace and recovery evidence. Name one limitation and a question you could not answer.",
+          "inspect": "Open each linked artifact and find the assertion that supports the release claim.",
+          "optional": "AI review · 45 min in place of optional interview practice. See docs/review-evaluation.md. Try npm run evaluate -- demo or grade two blind reviewers before seeing the demo. Explain which miss would block release and why."
+        },
+        "number": 35,
+        "checks": [
+          {
+            "name": "Release rehearsal and evidence review",
+            "command": "npm run test:e2e -- tests/e2e/release-rehearsal.spec.ts",
+            "pass": "the documented demo path passes from a clean synthetic seed, all evidence links resolve locally, and the walkthrough identifies one limitation and one verified recovery result."
+          }
+        ],
+        "chapter": "ch-deploy"
+      },
+      {
+        "date": "2027-02-09",
+        "kind": "review",
+        "title": "Defend the whole system",
+        "steps": [
+          "Predict the booking, payment, delivery attempt and receipt counts in lab/incident.ts. Sketch the sequence before you run the final check.",
+          "Give a ten-minute defense. Explain why a healthy API can mask stalled delivery. State impact, first mitigation, rollback trigger and one unknown."
+        ],
+        "lab": {
+          "focus": "Whole project · incident review",
+          "risk": "A healthy API can mask stalled notifications. Measure the oldest unsent event and impact on families.",
+          "change": "Compare a restart one millisecond before lease expiry with a restart at the deadline. Predict the receipt count if the receiver forgot the event ID.",
+          "defend": "Which first alert and customer update would you send before knowing the root cause?",
+          "evidence": "Record the suite totals, oldest unsent age, one technical fix and one communication fix.",
+          "inspect": "Compare the release evidence with lab/incident.ts. Which guarantee depends on the receiver?"
+        },
+        "number": 36,
+        "checks": [
+          {
+            "name": "Combined booking and recovery drill",
+            "command": "npm run incident",
+            "pass": "one buyer wins, duplicate captures confirm once and a lost reply causes two attempts with one receipt. A second restart leaves the queue empty. Explain why the API stayed healthy."
+          }
+        ]
       }
-    ],
-    "review": "Give a 90-second answer covering the problem, who tried it, what failed, the fix and what you measured. Show one test from a fresh checkout. Name the next experiment and any pilot decision still pending."
+    ]
   }
 ]

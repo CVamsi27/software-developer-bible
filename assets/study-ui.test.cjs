@@ -476,16 +476,29 @@ test('each roadmap week offers five workdays and a review with real reading and 
  const roadmap=require('../_data/six_week_roadmap.json');
  assert.equal(roadmap.startDate,'2026-12-30');
  assert.equal(roadmap.weeks.length,6);
- assert.deepEqual(roadmap.product.labDays,[1,3,4,5,6,7],'the full SlotLedger lab rests on its second day');
- const labDays=roadmap.weeks.flatMap(w=>roadmap.product.labDays.map(day=>(w.number-1)*7+day));
- assert.equal(new Set(labDays).size,36);
- assert.equal(labDays.at(-1),42);
+ const sessions=plan.flatMap(w=>w.sessions);
+ assert.equal(sessions.length,36);
+ let offset=0;
+ for(const [i,session] of sessions.entries()){
+  if(offset%7===4)offset++;
+  const date=new Date(Date.UTC(2026,11,30+offset++));
+  assert.equal(session.number,i+1);
+  assert.equal(session.date,date.toISOString().slice(0,10));
+  assert.equal(session.kind,i%6===5?'review':'build');
+  assert.ok(session.title && session.steps.length>=2);
+  for(const field of ['focus','risk','evidence','change','defend','inspect'])assert.ok(session.lab[field],field);
+  assert.ok(session.checks.length && session.checks.every(c=>c.pass && c.command.startsWith('npm run ')));
+ }
  const html=fs.readFileSync(path.join(root,'dedicated-roadmap.html'),'utf8');
- const starter=fs.readFileSync(path.join(root,'examples/slotledger/README.md'),'utf8');
+ assert.deepEqual(sessions[35].checks.map(c=>c.command),['npm run incident']);
+ assert.ok(html.includes('session.lab.reference | default: plan.reference'));
+ assert.ok(html.includes('session.lab.inspect | escape'));
+ assert.ok(html.includes('<code>npm run release</code>'));
  assert.ok(roadmap.launch && roadmap.launch.steps.length>=4,'launch loop brief is present');
  assert.ok(html.includes('id="launch-loop"') && html.includes('Build Wednesday through Saturday and Monday'));
  assert.ok(html.includes('id="launch-week-{{ launch_week }}"') && html.includes('data-track-id="launch-{{ launch_week }}-{{ forloop.index }}"'),'launch panel and checklist render from data');
- assert.ok(html.includes('roadmap.product.labDays[workday]') && html.includes('npm run check -- {{ lab_day }}') && html.includes('npm run through -- {{ lab_day }}'));
+ assert.ok(html.includes('data-session-number="{{ session.number }}"'));
+ assert.ok(html.includes('npm run note -- s{{ session.number }}') && html.includes('npm run reference -- s{{ session.number }}'));
  const product=fs.readFileSync(path.join(root,'slotledger-product.html'),'utf8');
  assert.ok(product.includes('dedicated-roadmap.html#launch-week-{{ week.number }}') && product.includes('week.launch.goal'));
  const ids=Array.from(html.matchAll(/data-track-id="([^"]+)"/g),m=>m[1]);
@@ -498,14 +511,15 @@ test('each roadmap week offers five workdays and a review with real reading and 
  }
  assert.equal(plan.length,roadmap.weeks.length);
  for(const [index,week] of plan.entries()){
-  assert.equal(week.sessions.length,5);
-  assert.ok(week.review.trim());
-  assert.ok(week.guide.startsWith('week-'+(index+1)+'--'));
-  assert.ok(starter.toLowerCase().replace(/[^a-z0-9 -]/g,'').replaceAll(' ','-').includes(week.guide));
+  assert.equal(week.sessions.length,6);
+  for(const field of ['scenario','trace','decision','gate','artifact','reading','reference'])assert.ok(week[field],field);
   assert.ok(roadmap.weeks[index].launch && roadmap.weeks[index].launch.goal.trim() && roadmap.weeks[index].launch.signal.trim() && roadmap.weeks[index].launch.share.trim(),'week '+(index+1)+' has a real-user launch goal, signal and share step');
   assert.equal(roadmap.weeks[index].launch.checks.length,2);
   for(const session of week.sessions){
-   assert.ok(session.title.trim() && session.task.trim());
+   if(session.kind==="review")continue;
+   const reading=roadmap.weeks[index].readingList[(session.number-1)%6];
+   assert.equal(session.chapter,reading.chapter);
+   assert.equal(session.problem,reading.problem);
    assert.ok(ids.includes(session.chapter),session.chapter);
    if(index<5){
     assert.ok(ids.includes(session.problem),session.problem);
@@ -513,6 +527,30 @@ test('each roadmap week offers five workdays and a review with real reading and 
    }
   }
  }
+});
+
+test('the roadmap shows one isolated senior mastery check for each learning week',()=>{
+ const plan=require('../_data/roadmap_sessions.json');
+ const html=fs.readFileSync(path.join(root,'dedicated-roadmap.html'),'utf8');
+ assert.equal(plan.length,6);
+ assert.deepEqual(
+  plan.map(week=>week.senior.command),
+  [1,2,3,4,5,6].map(week=>'npm run test:senior -- week-'+week)
+ );
+ for(const [index,week] of plan.entries()){
+  const senior=week.senior;
+  assert.ok(senior,'week '+(index+1)+' has senior metadata');
+  for(const field of ['title','proves','command','suite'])assert.ok(senior[field].trim(),'week '+(index+1)+' senior.'+field);
+  assert.ok(senior.suite.startsWith('tests/senior/week-'+(index+1)+'/'),senior.suite);
+  assert.ok(senior.suite.endsWith('.test.ts'),senior.suite);
+ }
+ assert.ok(html.includes('id="weekly-senior-checks"'),'weekly senior overview is present');
+ assert.ok(html.includes('href="#weekly-senior-checks"'),'weekly senior overview is linked');
+ assert.ok(html.includes('plan.senior.title | escape') && html.includes('plan.senior.proves | escape') && html.includes('plan.senior.command | escape'),'weekly senior metadata renders');
+ assert.ok(html.includes('data-week-senior="{{ week.number }}"'),'each week has a senior check block');
+ assert.ok(html.toLowerCase().includes('each suite uses only that week’s routes and tables'),'isolation is explained');
+ assert.ok(html.includes('all six weekly senior suites'));
+ assert.ok(!html.includes('all five senior suites'));
 });
 
 const weekFixture=`<div data-dedicated-roadmap data-roadmap-start="2026-12-11">
@@ -545,9 +583,9 @@ function bootWeeks(hash,instant,setup){
   if(setup)setup(w);
  });
 }
-test('India midnight selects the right week, and nested links and history override it',()=>{
+test('India midnight marks today while nested links and history respect the next session',()=>{
  const before=bootWeeks('','2026-12-17T18:29:59Z');
- assert.equal(before.window.document.querySelector('[data-week]:not([hidden])').id,'week-1');
+ assert.equal(before.window.document.querySelector('[data-week]:not([hidden])').id,'week-2','the first week has no pending sessions');
  before.window.close();
  const dom=bootWeeks('#exercise','2026-12-17T18:30:00Z');
  const w=dom.window,d=w.document;
@@ -591,10 +629,10 @@ test('resume opens the first unfinished session without counting extra practice'
  dom.window.close();
 });
 test('the plan stays usable outside its dates and without browser storage',()=>{
- for(const [date,id] of [['2026-10-01','week-1'],['2027-02-01','week-2']]){
+ for(const date of ['2026-10-01','2027-02-01']){
   const dom=bootWeeks('',date,w=>Object.defineProperty(w,'localStorage',{get(){throw new Error('denied');}}));
   const d=dom.window.document;
-  assert.equal(d.querySelector('[data-week]:not([hidden])').id,id);
+  assert.equal(d.querySelector('[data-week]:not([hidden])').id,'week-2','first unfinished session even outside calendar');
   assert.equal(d.querySelector('[data-current-label]:not([hidden])'),null);
   assert.equal(d.querySelector('[data-storage-warning]').hidden,false);
   d.querySelector('[data-session-id]').click();
@@ -705,6 +743,7 @@ test('daily roadmap controls update overall progress, complete-and-next flow, vi
  assert.equal(spotlight.classList.contains('is-complete'),true);
  assert.equal(spotlight.querySelector('[data-spotlight-open]').hash,'#week-2');
 
+ assert.equal(w.location.hash,'#day-2026-12-18');
  // Top jump-next jumps cleanly to Week 2's first unfinished session
  d.querySelector('[data-jump-next]').click();
  assert.equal(d.querySelector('#week-2').hidden,false);
@@ -938,4 +977,80 @@ test('chapter mock button announces status live without shifting the metadata ba
  assert.equal(status.classList.contains('read-aloud-status'),true);
  assert.match(status.textContent,/Lexical Environment/);
  dom.window.close();
+});
+
+test('falling behind or starting late never skips a prerequisite',()=>{
+ for(const instant of ['2026-12-18T01:00:00Z','2027-04-01T01:00:00Z']){
+  const dom=boot(dailyFlowFixture,'/dedicated-roadmap',['roadmap-mode.js'],w=>{
+   w.Date=class extends Date {constructor(){super(instant);}};
+  });
+  const d=dom.window.document;
+  assert.equal(d.querySelector('[data-week]:not([hidden])').id,'week-1');
+  assert.equal(d.querySelector('[data-jump-next]').dataset.targetId,'day-2026-12-11');
+  assert.equal(d.querySelector('#day-2026-12-11').open,true);
+  dom.window.close();
+ }
+});
+
+test('a session permalink follows progress on reload, across weeks and after a reset',()=>{
+ const fixture=dailyFlowFixture.replace('<div data-overall-bar>', '<button data-dedicated-reset>Reset</button><div data-overall-bar>');
+ const route='/dedicated-roadmap#day-2026-12-11';
+ const dom=boot(fixture,route,['roadmap-mode.js'],w=>{w.confirm=()=>true;});
+ const w=dom.window,d=w.document;
+ const complete=id=>d.querySelector('#'+id+' [data-complete-next]').click();
+ complete('day-2026-12-11');
+ assert.equal(w.location.hash,'#day-2026-12-12');
+ assert.equal(d.activeElement.closest('details').id,'day-2026-12-12');
+ complete('day-2026-12-12');
+ assert.equal(w.location.hash,'#day-2026-12-18');
+ assert.equal(d.querySelector('#week-2').hidden,false);
+ d.querySelector('[data-dedicated-reset]').click();
+ assert.equal(d.querySelector('#week-1').hidden,false);
+ assert.equal(w.location.hash,'#day-2026-12-11');
+ assert.equal(d.querySelector('[data-overall-count]').textContent,'0 of 3 sessions');
+ dom.window.close();
+});
+
+test('completing work in a second tab preserves the first tab’s saved checks',()=>{
+ const dom=boot(dailyFlowFixture,'/dedicated-roadmap',['roadmap-mode.js']);
+ const w=dom.window,d=w.document,key='sdb-dedicated-progress-v1';
+ const remote=JSON.stringify({'session-1-1':true,'ch-tests':true});
+ w.localStorage.setItem(key,remote);
+ w.dispatchEvent(new w.StorageEvent('storage',{key,newValue:remote,storageArea:w.localStorage}));
+ assert.equal(d.querySelector('[data-overall-count]').textContent,'1 of 3 sessions');
+ d.querySelector('[data-session-id="session-1-review"]').click();
+ assert.deepEqual(JSON.parse(w.localStorage.getItem(key)),{'session-1-1':true,'ch-tests':true,'session-1-review':true});
+ w.localStorage.removeItem(key);
+ w.dispatchEvent(new w.StorageEvent('storage',{key,newValue:null,storageArea:w.localStorage}));
+ assert.equal(d.querySelector('[data-overall-count]').textContent,'0 of 3 sessions');
+ dom.window.close();
+});
+
+test('review practice distinguishes a missed blocker, false alarms and silence without touching learner progress',()=>{
+ const html=fs.readFileSync(path.join(root,'dedicated-roadmap.html'),'utf8');
+ const dom=boot(html,'/dedicated-roadmap.html#review-lab',['roadmap-mode.js']);
+ const w=dom.window,d=w.document,lab=d.getElementById('review-lab');
+ assert.ok(lab);
+ const before=w.localStorage.getItem('sdb-dedicated-progress-v1');
+ const result=name=>lab.querySelector('[data-result="'+name+'"]').textContent;
+ const set=(name,value)=>{
+   const input=lab.querySelector('[data-metric="'+name+'"]');
+   input.value=String(value); input.dispatchEvent(new w.Event('input',{bubbles:true}));
+ };
+ assert.equal(result('recall'),'93%');
+ assert.equal(result('precision'),'100%');
+ assert.match(result('decision'),/blocker/i);
+ set('blockers',7); set('noise',5);
+ assert.equal(result('recall'),'100%');
+ assert.equal(result('precision'),'75%');
+ assert.equal(result('f1'),'86%');
+ assert.match(result('decision'),/precision/i);
+ set('noise',0);
+ assert.match(result('decision'),/human approval/i);
+ set('blockers',0);set('other',0);
+ assert.equal(result('precision'),'—');
+ assert.equal(result('recall'),'0%');
+ assert.equal(result('f1'),'0%');
+ assert.equal(w.localStorage.getItem('sdb-dedicated-progress-v1'),before);
+ w.close();
 });

@@ -9,7 +9,9 @@ SlotLedger helps independent music schools sell paid trial lessons. This starter
 
 ## Run the first slice
 
-Copy this starter directory into your own SlotLedger repository before building features or adding pilot configuration. Use Node.js 24.12 or newer. To try the original starter from the Bible checkout, run these commands.
+**For the six-week project, open the [full lab setup](../../dedicated-roadmap.html).** Run the session commands in the full SlotLedger repository. This small example only has the domain demo and the optional RetryLab exercise.
+
+For a quick look at the booking rules, use Node.js 24.12 or newer in the Bible checkout.
 
 ```bash
 cd examples/slotledger
@@ -27,60 +29,9 @@ Expect six passing tests. The demo prints `confirmed` just before expiry, `revie
 
 Money is stored in integer paise. Time is passed as milliseconds so tests can exercise an exact deadline. The provider adapter and database transaction belong in later weeks.
 
-## Week 1 · Own the booking rules
+## Continue in the full project
 
-1. Write down what should happen when payment arrives one millisecond before expiry, at expiry and twice for the same booking.
-2. Run the test suite. Trace the decision you predicted on paper.
-3. Add a cancellation test for an unconfirmed booking and a replay after cancellation. Implement the transition using the same clock and state rules.
-4. Save the failing output, passing output and one changed-case result.
-
-**Pass when** attempting to cancel a confirmed booking leaves it confirmed and directs staff to the refund workflow. A late capture creates a review outcome.
-
-## Week 2 · Build mobile booking
-
-1. Add `apps/web` with React and TypeScript. Show school, lesson, teacher, price and timezone.
-2. Populate the slot picker from a fixture data source with loading, empty and retry states.
-3. Write a test that finishes an older search after a newer one. Test switching dates while the old request fails.
-4. Use a phone-width viewport and keyboard to complete a simulated booking.
-
-**Pass when** the current date owns its results, and the parent can see the price and choose a slot without contacting staff.
-
-## Week 3 · Give the school a workspace
-
-1. Add `apps/api` and a PostgreSQL migration directory. Run the migration against a fresh local database.
-2. Seed two fictional schools. Let an authorized staff member publish slots for one paid trial.
-3. Verify tenant and customer isolation on the authenticated API. Run integration tests for allowed reads, cross-school reads, another customer's booking, and a reused connection with no tenant context.
-4. Connect the parent-facing slot list to a guest route for the published trial. Check that it exposes the lesson details, price and availability for the school in the link. Keep staff and booking records behind authorization.
-
-**Pass when** staff can publish a trial, the parent sees its slots, and the restricted database role keeps the schools isolated.
-
-## Week 4 · Keep the last slot safe
-
-1. Make PostgreSQL the authority for a hold. Put the slot lock, stale-hold handling and write in the same transaction.
-2. Run two requests on independent database connections for the same slot. Assert one active booking in the database.
-3. Check identical retries and changed-slot reuse of an idempotency key.
-4. Save before-and-after query plans for the same seeded data. If you add Redis, check that its outage leaves the hold decision available.
-
-**Pass when** one successful response corresponds to one active booking and retries return the prior result without creating another hold.
-
-## Week 5 · Add test checkout and payment review
-
-1. Start with simulated events. Verify the capture before calling the domain. Store the confirmation and notification work in the same transaction.
-2. Test an unpaid expiry, payment replay, out-of-order events and a worker crash after the receiver accepts a notice.
-3. Connect hosted test checkout. Bind the provider reference to the booking and quoted amount. Use a booking-scoped credential to load status from the server after refresh or checkout return.
-4. Add a staff view for late and mismatched payments. Test that status access for one booking cannot read another booking.
-
-**Pass when** one eligible capture confirms the lesson, late or mismatched captures are visible to staff, and a retried notification has one receiver-side effect.
-
-## Week 6 · Rehearse the pilot
-
-1. Set up the product from an empty checkout and database. Document the command, migration and synthetic seed.
-2. Ask a second person to publish a trial, book from their phone and find a payment awaiting review.
-3. Stop the worker, confirm a synthetic booking, inspect the backlog and restore delivery.
-4. Rehearse the school’s refund workflow in the provider's test mode. Check payment ownership, policy text and the support contact before any live money.
-5. Collect feedback from schools who already sell trials and present the same priced offer to two of them.
-
-**Pass when** a second person can run the workflow, the payment results agree with the provider log, and you have evidence to decide whether to run a paid pilot.
+The [six-week roadmap](../../dedicated-roadmap.html) uses S1 through S36. Each week includes five builds, a cumulative review and one isolated senior mastery check (`npm run test:senior -- week-N`). See the weekly senior checks section in the [six-week roadmap](../../dedicated-roadmap.html) for what each suite proves. Run `npm run next` in SlotLedger to resume. Compare the example only after making a prediction and trying your own code. School interviews, hosted checkout and pilot work are optional extensions.
 
 ## RetryLab · one refund, two receipts
 

@@ -7,6 +7,7 @@ title: SlotLedger
 
 <div class="slotledger-product">
   <p class="slotledger-lede">{{ site.data.six_week_roadmap.product.positioning | escape }}</p>
+  <p><strong>Learning project</strong> · <a href="dedicated-roadmap.html#lab-setup">Start the 36 sessions</a> with synthetic payments and a local database. The commercial pilot below is optional and requires separate work and approval.</p>
   <p>A parent opens a link the school shares in chat, picks a trial lesson and pays. The school sees a confirmed booking or a clear item to follow up on. Start with music schools that already charge for trials, coordinate two to five teachers, and reconcile payments by hand.</p>
   <p>Existing schedulers handle paid bookings. Zoho Bookings already integrates with Razorpay and WhatsApp, and Calendly supports collecting payments through Stripe or PayPal. Test whether a faster trial-lesson setup and a clearer payment follow-up queue save enough time for this particular buyer to switch. <a href="https://www.zoho.com/bookings/integrations/">Zoho Bookings integrations</a> · <a href="https://help.zoho.com/portal/en/kb/bookings-2-0/integrations/connectors/articles/integrate-zoho-bookings-with-whatsapp">Zoho WhatsApp integration</a> · <a href="https://calendly.com/help/payments-faq">Calendly Payments</a></p>
   <p>Prepaid trials already exist in the target market. Aum Piano Studio advertises prepaid trial lessons, and the Indian School of Music advertises a paid demo for India. Use these workflows to inform interviews about scheduling and payment follow-up. <a href="https://www.aumpianostudio.com/book-a-trial-lesson">Aum Piano Studio trial booking</a> · <a href="https://indianschoolofmusic.com/book-demo">Indian School of Music demo</a></p>
@@ -16,7 +17,7 @@ title: SlotLedger
     <a href="#launch-loop">Launch loop</a>
     <a href="#revenue-test">Revenue test</a>
     <a href="#build-order">Build order</a>
-    <a href="examples/slotledger/README.html">Starter guide</a>
+    <a href="examples/slotledger/README.html">Small TypeScript demo</a>
   </nav>
 
   <h2 id="try-it">Follow a trial booking</h2>
@@ -79,7 +80,7 @@ title: SlotLedger
     </div>
   </div>
 
-  <h2 id="pilot-scope">What one school can do in the pilot</h2>
+  <h2 id="pilot-scope">Proposed pilot scope</h2>
   <ol>
     <li><strong>The owner publishes a trial.</strong> Pick one lesson type, add teacher availability, set the price in rupees and write a plain-language cancellation and refund policy. Copy a public booking link.</li>
     <li><strong>A parent books from the link.</strong> Show the school, teacher, duration, local date and time, and price before asking for the parent's contact email. Hold the selected time on the server, then open hosted checkout. Keep the page usable from a phone and by keyboard.</li>
@@ -131,21 +132,23 @@ title: SlotLedger
   <p>The study calendar ends independently of the pilot. If the <a href="#revenue-test">14-day and 20-attempt thresholds</a> are still pending, publish an interim result and schedule the next review. A test checkout does not count toward those attempts.</p>
 
   <h2 id="build-order">Build one workflow across six weeks</h2>
-  <p>Open the <a href="dedicated-roadmap.html#day-{{ roadmap.startDate }}">first session</a> for the full SlotLedger lab or use the <a href="examples/slotledger/README.html">standalone starter</a>. Each week pairs an engineering test with a question for a school.</p>
+  <p>Open the <a href="dedicated-roadmap.html#day-{{ roadmap.startDate }}">first session</a> for the full SlotLedger lab and use the <a href="examples/slotledger/README.html">standalone starter</a> only for a short domain demo. School questions are optional.</p>
   <table>
     <thead><tr><th>Week and lab</th><th>Try with a school</th><th>Show in an interview</th></tr></thead>
     <tbody>
       {% for week in roadmap.weeks %}
       <tr>
-        <td><a href="dedicated-roadmap.html#slotledger-week-{{ week.number }}">{{ week.number }} · {{ week.lab.title | escape }}</a></td>
+        <td><a href="dedicated-roadmap.html#slotledger-week-{{ week.number }}">{{ week.number }} · {{ site.data.roadmap_sessions[forloop.index0].topic | escape }}</a></td>
         <td><a href="dedicated-roadmap.html#launch-week-{{ week.number }}">Week {{ week.number }} checklist</a> · {{ week.launch.goal | escape }}</td>
         <td>{{ week.hiring.artifact | escape }}</td>
       </tr>
       {% endfor %}
     </tbody>
   </table>
+  <p>Each week closes with one isolated senior check, <code>npm run test:senior -- week-N</code>. See the <a href="dedicated-roadmap.html#weekly-senior-checks">weekly senior mastery checks</a> for the exact command and what each week’s suite proves.</p>
   <p>Prove tenant isolation with the authenticated API before granting staff access. Scope guest access to one booking and test that the holder can return from checkout or reload without a staff login. Use provider test mode for the study exercises.</p>
   <h3 id="show-the-work">Show the work in an interview</h3>
+  <p>For a backend interview, <a href="dedicated-roadmap.html#login-lab">trace the login window</a> across two API replicas. For an AI tooling role, <a href="dedicated-roadmap.html#review-lab">score a simulated code review</a> and explain which payment defect would make you stop a trial.</p>
   <p>Keep a shareable demo with fictional data. In a short walkthrough, show the parent booking a trial, then show how staff resolve one payment exception. Open the test that verifies the failure path and explain the decision you made. Report measured pilot outcomes only after a school has used the workflow.</p>
   <p><a href="examples/slotledger/README.html#prepare-a-project-sample-for-interviews">Prepare your project sample</a> · <a href="dedicated-roadmap.html#role-match">Choose evidence for a role</a></p>
 </div>

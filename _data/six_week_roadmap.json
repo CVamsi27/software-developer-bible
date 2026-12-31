@@ -2,37 +2,14 @@
   "startDate": "2026-12-30",
   "product": {
     "path": "slotledger-product.html",
-    "positioning": "Paid trial lessons for independent music schools.",
-    "labDays": [
-      1,
-      3,
-      4,
-      5,
-      6,
-      7
-    ]
+    "positioning": "Paid trial lessons for independent music schools."
   },
   "weeks": [
     {
       "number": 1,
-      "title": "Booking rules and the first school interview",
-      "study": "Closures, the event loop, promises, cancellation and type narrowing.",
+      "study": "Begin with TypeScript narrowing and model an explicit set of allowed actions. Leave unrelated language chapters for later.",
       "practice": "Write debounce and a promise combinator from memory. Practise arrays, two pointers and sliding windows.",
-      "build": "Define the booking states in TypeScript. Ask a school what happens if a payment arrives just as a hold expires.",
-      "check": "Show a passing boundary test. Explain one rule a school confirmed or one assumption you still need to check.",
       "drill": "round-js-ts",
-      "lab": {
-        "title": "Booking rules with a clock",
-        "scenario": "A hold expires at exactly 10:05. Your model needs one rule for a payment that arrives at that boundary.",
-        "steps": [
-          "Run the TypeScript starter, then extend its transition function and tests. Supply the timestamp from the caller so the rule can be exercised at an exact deadline.",
-          "Write the expected state table before implementing. Cover a valid confirmation before expiry, rejection at expiry, and repeated or invalid actions that leave state unchanged.",
-          "Run the same tests with a shorter hold to expose an implementation that hardcodes the duration.",
-          "Write a cancellation test. Replay a late payment and explain why staff may need to review a payment even after the hold expires."
-        ],
-        "evidence": "Save the state table, first failing assertion, passing test and a dated question for the school.",
-        "changedCase": "Move the payment one millisecond earlier. Predict the change before running the test."
-      },
       "hiring": {
         "requirement": "TypeScript domain modeling and product judgment",
         "artifact": "A booking-state test and a short explanation of how a real or hypothetical policy affects the decision.",
@@ -46,28 +23,35 @@
           "Five invitations logged with outcomes or a follow-up date",
           "One observed rule or open question paired with a boundary test"
         ]
-      }
+      },
+      "readingList": [
+        {
+          "chapter": "ch-ts-narrow",
+          "problem": "dsa-01"
+        },
+        {
+          "chapter": "ch-values",
+          "problem": "dsa-02"
+        },
+        {
+          "chapter": "ch-ts-narrow",
+          "problem": "dsa-05"
+        },
+        {
+          "chapter": "ch-tests",
+          "problem": "dsa-06"
+        },
+        {
+          "chapter": "ch-ts-narrow",
+          "problem": "dsa-07"
+        }
+      ]
     },
     {
       "number": 2,
-      "title": "Mobile booking and stale results",
       "study": "Rendering, state, effect cleanup, forms and server state.",
       "practice": "Build a debounced search screen. Practise binary search, intervals and stacks.",
-      "build": "Build a mobile slot picker with fictional data. Give a staff member a demo link that cannot take a payment.",
-      "check": "Show that a late response cannot overwrite the selected date. Describe where a tester paused or what your own rehearsal exposed.",
       "drill": "round-react",
-      "lab": {
-        "title": "Search that handles out-of-order results",
-        "scenario": "A user types Monday, then Tuesday. The Monday request finishes last.",
-        "steps": [
-          "Build the slot explorer with a fixture-backed data source that can succeed, return an empty result or fail on demand.",
-          "Write a React test that controls the order in which the two responses resolve. Assert that only the Tuesday results render.",
-          "Cancel obsolete work when possible and ignore stale responses even when the data source cannot cancel. Add one keyboard navigation check.",
-          "Run the same phone task after the fix. Record the result and get permission before recording anyone."
-        ],
-        "evidence": "Save the response-order test and an anonymized observation from the phone task.",
-        "changedCase": "Switch dates while the first request is failing. Explain which request owns the error state."
-      },
       "hiring": {
         "requirement": "React forms, accessibility and asynchronous state",
         "artifact": "A mobile demo and a test that completes requests out of order.",
@@ -81,32 +65,39 @@
           "Mobile attempt timed and labeled as school, peer or self-test",
           "Stale response reproduced and covered by a regression test"
         ]
-      }
+      },
+      "readingList": [
+        {
+          "chapter": "ch-usestate",
+          "problem": "dsa-11"
+        },
+        {
+          "chapter": "ch-useeffect",
+          "problem": "dsa-16"
+        },
+        {
+          "chapter": "ch-useref",
+          "problem": "dsa-17"
+        },
+        {
+          "chapter": "ch-keyboard",
+          "problem": "dsa-21"
+        },
+        {
+          "chapter": "ch-labels",
+          "problem": "dsa-23"
+        }
+      ]
     },
     {
       "number": 3,
-      "title": "Staff access and tenant isolation",
-      "study": "Node.js, HTTP contracts, validation, sessions and tenant authorization.",
+      "study": "Map the request from a trusted peer to a session and an authorized school record. Try both sides of a rolling login window.",
       "practice": "Implement a validated endpoint and explain the response for each failure. Practise tree and graph traversal.",
-      "build": "Build a tenant-scoped API and staff workspace. Use two synthetic schools until the access tests pass.",
-      "check": "Demonstrate an allowed request, a denied cross-school request and a guest view with only published fields.",
       "drill": "round-backend-auth",
-      "lab": {
-        "title": "Tenant-scoped API with real PostgreSQL",
-        "scenario": "Two tenants have slots on the same date. A signed-in request should only return the slots for its tenant.",
-        "steps": [
-          "Run a fresh migration against local PostgreSQL and seed two synthetic tenants. Read the API identity from the authenticated session.",
-          "Connect the React explorer and query slots under that tenant identity. Run booking-policy tests with the restricted application role.",
-          "Give the same tenant two customer identities. Verify list results include only bookings owned by the caller for the customer role.",
-          "Verify the guest route exposes only published availability. Rehearse publishing one trial and record any assistance required."
-        ],
-        "evidence": "Save a clean migration run, authorized and denied requests, and the setup time for one trial.",
-        "changedCase": "Reuse a pooled database connection across two tenant transactions. Assert that a transaction with no tenant context sees no booking rows."
-      },
       "hiring": {
         "requirement": "API design, authentication and data ownership",
-        "artifact": "A request trace and tests for allowed access, a different school and a different customer.",
-        "action": "For an API role, show where identity enters the request and where access is enforced."
+        "artifact": "A redacted 429 and retry trace, then an access matrix for two parents in one school and staff in another.",
+        "action": "Explain where rate limiting ends and ownership checks begin. Identify which state must be shared if the API gains another instance."
       },
       "launch": {
         "goal": "After isolation checks pass, invite a staff member to publish one agreed trial in a private workspace. Use fictional customers. Rehearse with a synthetic school if needed.",
@@ -116,28 +107,35 @@
           "School and customer isolation verified with a restricted role",
           "Publishing attempt documented with tester type and setup time"
         ]
-      }
+      },
+      "readingList": [
+        {
+          "chapter": "ch-norm",
+          "problem": "dsa-26"
+        },
+        {
+          "chapter": "ch-sessions",
+          "problem": "dsa-27"
+        },
+        {
+          "chapter": "ch-auth-base",
+          "problem": "dsa-28"
+        },
+        {
+          "chapter": "ch-rls",
+          "problem": "dsa-30"
+        },
+        {
+          "chapter": "ch-rbac",
+          "problem": "dsa-31"
+        }
+      ]
     },
     {
       "number": 4,
-      "title": "Two requests for the last slot",
       "study": "Indexes, execution plans, transactions, locking and Redis cache-aside.",
       "practice": "Read an execution plan and test two concurrent transactions. Practise heaps and priority queues.",
-      "build": "Implement concurrent booking holds. Run a controlled race and measure query plans on seeded data.",
-      "check": "Prove that only one active hold survives two competing requests. Show the response the losing user sees.",
       "drill": "round-sql-cache",
-      "lab": {
-        "title": "Concurrent booking and measurable reads",
-        "scenario": "Two buyers attempt to hold the last available slot. A cached screen may still say it is open.",
-        "steps": [
-          "On two independent database connections, start two booking requests together with distinct idempotency keys. Read the database after both responses.",
-          "Repeat an identical request with the same key, then reuse that key with a different slot. Record the difference in API behavior.",
-          "Compare query plans on identical seeded data before and after adding the index. If you add Redis, disable it and verify that the booking decision still uses PostgreSQL.",
-          "Repeat the race in staging with a fictional trial. Make sure the losing screen offers another available time."
-        ],
-        "evidence": "Save the race output, active row count, query plans, dataset size and buffers read.",
-        "changedCase": "Let the winning hold expire and repeat the race. Describe how the service retires the expired row."
-      },
       "hiring": {
         "requirement": "PostgreSQL concurrency and query performance",
         "artifact": "Two competing requests, one active row and a query-plan comparison.",
@@ -151,28 +149,35 @@
           "One active hold verified after the race and again after expiry",
           "Before-and-after plans saved with dataset size and buffer counts"
         ]
-      }
+      },
+      "readingList": [
+        {
+          "chapter": "ch-locking",
+          "problem": "dsa-32"
+        },
+        {
+          "chapter": "ch-intent",
+          "problem": "dsa-33"
+        },
+        {
+          "chapter": "ch-indexes",
+          "problem": "dsa-35"
+        },
+        {
+          "chapter": "ch-redis",
+          "problem": "dsa-34"
+        },
+        {
+          "chapter": "ch-mvcc",
+          "problem": "dsa-52"
+        }
+      ]
     },
     {
       "number": 5,
-      "title": "Payment replay and worker recovery",
       "study": "Queues, idempotency, retries, caching boundaries and system-design trade-offs.",
       "practice": "Design ticket booking in 35 minutes. Practise backtracking and core dynamic programming.",
-      "build": "Prove replay and worker recovery locally. Use hosted test checkout to rehearse a late capture and a refund.",
-      "check": "Show one confirmation, one outbox event and one receiver effect after a replay and a crash. Reconcile the late capture.",
       "drill": "round-system-design",
-      "lab": {
-        "title": "Payment replay and worker recovery",
-        "scenario": "A simulated payment arrives twice. The worker delivers the notice and exits before saving its acknowledgement.",
-        "steps": [
-          "Send a valid synthetic payment event and its duplicate. Assert one confirmed booking and one outbox row.",
-          "Simulate a worker crash after the receiver commits but before the worker marks the event sent. Retry after the lease expires with the same outbox event ID.",
-          "Send a payment after the hold expires. Record a reconciliation outcome while leaving the booking unchanged.",
-          "Rehearse a refund in test mode. Use a duplicate simulated event to check that the staff screen still shows one outcome."
-        ],
-        "evidence": "Save the replay and recovery tests, receiver receipt count and a redacted staff-review timeline.",
-        "changedCase": "Let the original worker finish after a new worker claims its expired lease. Check which worker may acknowledge the attempt."
-      },
       "hiring": {
         "requirement": "Payment integration, retries and background work",
         "artifact": "A test-mode checkout timeline and a replay test showing one recorded effect.",
@@ -186,31 +191,38 @@
           "Checkout and refund reconciled in provider test mode",
           "Worker crash reproduced in isolation with a passing replay test"
         ]
-      }
+      },
+      "readingList": [
+        {
+          "chapter": "ch-sd-pay",
+          "problem": "dsa-36"
+        },
+        {
+          "chapter": "ch-queues",
+          "problem": "dsa-37"
+        },
+        {
+          "chapter": "ch-ratelimit",
+          "problem": "dsa-38"
+        },
+        {
+          "chapter": "ch-sd-booking",
+          "problem": "dsa-55"
+        },
+        {
+          "chapter": "ch-sd-notif",
+          "problem": "dsa-56"
+        }
+      ]
     },
     {
       "number": 6,
-      "title": "Case study and interview defense",
-      "study": "Project walkthroughs, behavioral stories and timed technical screens.",
-      "practice": "Rework missed problems, practise a ten-minute project defense and rehearse two stories grounded in your work.",
-      "build": "Give another engineer a clean setup guide. Publish a demo with fictional data, one failure, a test and the results you actually measured.",
-      "check": "Defend the case study in a timed mock. Distinguish real usage from rehearsals and state which question remains open.",
+      "study": "Start with service health, structured logs and recovery. Use the interview material after your rehearsal.",
+      "practice": "Repeat one missed coding problem. Rehearse the release decision. For AI roles, use the optional S35 review lab to defend a human escalation rule.",
       "drill": "mock-interview-protocol",
-      "lab": {
-        "title": "Release rehearsal and incident explanation",
-        "scenario": "A second engineer has a clean checkout and reports that confirmed bookings are missing notifications.",
-        "steps": [
-          "Write a setup guide that starts an empty database, runs migrations and seeds synthetic data. Give it a clean-checkout rehearsal.",
-          "Stop the worker, confirm a booking and inspect the outbox and structured logs. Restart the worker and show that the backlog drains.",
-          "Add a short troubleshooting runbook, a request trace and a ten-minute walkthrough. Label all measurements with their local setup and dataset.",
-          "Ask whether the workflow is worth ₹999 per month. Treat that as a pricing question. Keep the decision open until the pilot criteria are met."
-        ],
-        "evidence": "Save the smoke test, recovery log, demo link and a dated decision or next step.",
-        "changedCase": "Explain what signal would tell you that the API is healthy while the notification worker is stuck."
-      },
       "hiring": {
         "requirement": "End-to-end ownership and incident communication",
-        "artifact": "A two-minute demo, a clean setup guide, a recovery test and honest usage counts.",
+        "artifact": "A narrated recovery trace. For AI review roles, add an independently graded example with a flagged miss, cost and latency. Label simulations.",
         "action": "Give a 90-second walkthrough. Use the first follow-up question to improve the case study."
       },
       "launch": {
@@ -221,7 +233,24 @@
           "Case study published with labeled evidence and a runnable test",
           "School decision, pending review or next outreach date recorded"
         ]
-      }
+      },
+      "readingList": [
+        {
+          "chapter": "ch-health"
+        },
+        {
+          "chapter": "ch-pipeline"
+        },
+        {
+          "chapter": "ch-logging"
+        },
+        {
+          "chapter": "ch-incident"
+        },
+        {
+          "chapter": "ch-deploy"
+        }
+      ]
     }
   ],
   "hiring": {

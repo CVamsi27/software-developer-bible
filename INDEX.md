@@ -1,6 +1,6 @@
 # Senior Full Stack Interview Bible — Index
 
-> **Study time:** ≈ 93 h 46 m of reading (680 files, ~8 min average).
+> **Study time:** ≈ 93 h 51 m of reading (680 files, ~8 min average).
 > **Start here: [ROADMAP.md](ROADMAP.md) — the canonical study path with phases, checkpoints, and weekly schedule.**
 >
 > **Pick your lane after the shared strategy.** The bible is organized into **2 interview lanes** (`80-lanes-abroad-full-stack`, `81-lanes-indian-sde-faang`) that draw from **7 shared study stacks** — plus the [00-strategy](00-strategy/INDEX.md) **strategy folder** everyone starts with. Each lane has its own preparation strategy; the stacks are the technical material both lanes share.
@@ -11,7 +11,7 @@
 [![Stacks](https://img.shields.io/badge/stacks-7-green)](#the-7-study-stacks-numbered-for-study-order)
 [![Files](https://img.shields.io/badge/files-996-orange)](#the-7-study-stacks-numbered-for-study-order)
 [![Design Patterns](https://img.shields.io/badge/GoF%20Coverage-23%2F23-success)](30-architecture/30.1-design-patterns/INDEX.md)
-[![Last Updated](https://img.shields.io/badge/last%20updated-December%202026-purple)](#)
+[![Last Updated](https://img.shields.io/badge/last%20updated-January%202027-purple)](#)
 
 ---
 
@@ -163,7 +163,7 @@ projects → Docita architecture deep-dives, interview defense
 
 **For algorithmic assessments:** prioritize fresh problems from the coding-pattern stages, then explain correctness, complexity, and edge cases.
 
-**For practical full-stack assessments:** prioritize an implemented feature, tests, design defense, and supported project stories. Add algorithm practice to the depth the confirmed assessment requires.
+**For practical full-stack assessments**, try a [senior backend coding round](70-interview-toolkit/INDEX.md#senior-backend-coding-rounds). Implement a feature, test a failure and defend your decisions. Prepare supported project stories and add algorithm practice to the depth the confirmed assessment requires.
 
 ---
 
@@ -206,4 +206,4 @@ projects → Docita architecture deep-dives, interview defense
 
 ---
 
-*Last updated: December 2026 — 996 files, 166K lines, 0 broken links — folders numbered for study order. The collection includes learning chapters, indexes, revision companions, interview banks and runnable examples. Every large stack is organized into numbered category subfolders; the auth track covers passkeys and Security Assertion Markup Language (SAML); sequences are contiguous inside each stack folder. The 80.x lane numbering intentionally leaves room for project-preparation chapters.*
+*Updated January 2027 — 996 files, 166K lines, 0 broken links — folders numbered for study order. The collection includes learning chapters, indexes, revision companions, interview banks and runnable examples. Every large stack is organized into numbered category subfolders; the auth track covers passkeys and Security Assertion Markup Language (SAML); sequences are contiguous inside each stack folder. The 80.x lane numbering intentionally leaves room for project-preparation chapters.*

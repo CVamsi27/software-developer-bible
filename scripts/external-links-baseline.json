@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-27",
- "url_count": 2814,
+ "generated": "2027-01-01",
+ "url_count": 2820,
  "urls": {
   "http://highscalability.com/": [
    "30-architecture/30.2-system-design/01-theory/30.2.1.16-interview-questions.md",
@@ -3857,8 +3857,17 @@
   "https://github.com/yjs/yjs": [
    "30-architecture/30.2-system-design/01-theory/30.2.1.20-multi-region-deployment.md"
   ],
+  "https://go.dev/blog/maps": [
+   "20-backend/20.8-caching/20.8.01-caching-deep-dive.md"
+  ],
+  "https://go.dev/doc/articles/race_detector": [
+   "20-backend/20.8-caching/20.8.01-caching-deep-dive.md"
+  ],
   "https://go.dev/doc/go1.27": [
    "40-platform/40.1-docker/40.1.04-multi-stage-builds.md"
+  ],
+  "https://go.dev/ref/mem": [
+   "20-backend/20.8-caching/20.8.01-caching-deep-dive.md"
   ],
   "https://google.aip.dev/151": [
    "20-backend/20.3-rest-apis/03-payloads-errors-integration/20.3.3.03-long-running-api-operations.md"
@@ -5940,11 +5949,20 @@
   "https://philcalcado.com/2015/09/18/the_back_end_for_front_end_pattern_bff.html": [
    "20-backend/20.3-rest-apis/04-edge-and-scale/20.3.4.03-bff.md"
   ],
+  "https://pkg.go.dev/golang.org/x/sync/singleflight": [
+   "20-backend/20.8-caching/20.8.01-caching-deep-dive.md"
+  ],
   "https://pkg.go.dev/runtime/pprof": [
    "40-platform/40.4-observability/04-advanced-telemetry/40.4.4.02-continuous-profiling.md"
   ],
   "https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/controller/controllerutil": [
    "40-platform/40.2-kubernetes/05-packaging-and-extensibility/40.2.5.03-crds-operators-controller-patterns.md"
+  ],
+  "https://pkg.go.dev/sync": [
+   "20-backend/20.8-caching/20.8.01-caching-deep-dive.md"
+  ],
+  "https://pkg.go.dev/testing/synctest": [
+   "20-backend/20.8-caching/20.8.01-caching-deep-dive.md"
   ],
   "https://plantuml.com/": [
    "30-architecture/30.1-design-patterns/01-foundations/30.1.1.04-uml-basics.md"
@@ -6239,6 +6257,7 @@
    "20-backend/20.5-security/02-attacks-and-defense/20.5.2.01-xss.md"
   ],
   "https://react.dev/reference/react-dom/components/common#ref-callback": [
+   "10-frontend/10.3-react/01-react-internals/10.3.1.05-lifecycle.md",
    "10-frontend/10.3-react/02-core-hooks/10.3.2.04-useref.md"
   ],
   "https://react.dev/reference/react-dom/components/form": [
@@ -6343,6 +6362,7 @@
    "10-frontend/10.3-react/05-patterns-and-interview/10.3.5.03-interview-questions.md"
   ],
   "https://react.dev/reference/react/useEffectEvent": [
+   "10-frontend/10.3-react/02-core-hooks/10.3.2.02-useeffect.md",
    "10-frontend/10.3-react/03-advanced-hooks-and-patterns/10.3.3.03-custom-hooks.md",
    "10-frontend/10.3-react/04-modern-react/10.3.4.01-modern-hooks-react18-19.md"
   ],

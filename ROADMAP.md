@@ -7,7 +7,7 @@
 > Start with [lane selection](#phase-0--pick-your-lane-day-1-2-hours). Use the [full index](INDEX.md) for individual chapters and the [senior readiness rubric](80-lanes-abroad-full-stack/80.29-topic-brushup-roadmap.md) to assess explanations, implementation, failure analysis, and ownership.
 
 [![Checkpoints](https://img.shields.io/badge/checkpoints-8-green)](#checkpoints--do-not-skip)
-[![Last Updated](https://img.shields.io/badge/last%20updated-December%202026-purple)](#)
+[![Last Updated](https://img.shields.io/badge/last%20updated-January%202027-purple)](#)
 
 ---
 
@@ -82,7 +82,7 @@ Include [forms](10-frontend/10.5-form-handling/INDEX.md) and [HTML and CSS](10-f
 | 2.3.1 | [PostgreSQL core](20-backend/20.4-database/INDEX.md) | normalization → indexes → transactions and Multiversion Concurrency Control (MVCC) → joins → execution plans → deadlocks |
 | 2.3.2 | [Postgres at scale](20-backend/20.4-database/INDEX.md) | connection pooling → replication → partitioning and sharding theory ([30.2 theory](30-architecture/30.2-system-design/01-theory/INDEX.md)) → performance |
 | 2.3.3 | Object-Relational Mapping (ORM) and Redis | [Prisma](20-backend/20.4-database/04-orm-and-access/20.4.4.01-prisma.md) → [Prisma advanced](20-backend/20.4-database/04-orm-and-access/20.4.4.02-prisma-advanced.md) → [Redis fundamentals](20-backend/20.8-caching/20.8.02-redis-fundamentals.md) |
-| 2.3.4 | [Caching](20-backend/20.8-caching/INDEX.md) | cache-aside, write-through, and write-behind → invalidation → stampede defense → advanced Redis |
+| 2.3.4 | [Caching](20-backend/20.8-caching/INDEX.md) | cache-aside, write-through, and write-behind → invalidation → [implement singleflight for ten concurrent callers](20-backend/20.8-caching/20.8.04-interview-questions.md#ten-callers-and-one-slow-quote) → advanced Redis |
 
 ### 2.4 Auth & Security — *the dedicated learning track*
 Study as one connected story, not isolated files → **[Auth Security Category Index](20-backend/20.5-security/01-auth/INDEX.md)**
@@ -155,8 +155,9 @@ Study as one connected story, not isolated files → **[Auth Security Category I
 ## Phase 6 — Interview Toolkit *(continuous from Week 1, intensifies Week 9+)*
 
 | Track | When | Contents |
-| --------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [Coding patterns](70-interview-toolkit/70.2-coding-patterns/INDEX.md) | According to the confirmed coding format | sliding window → two pointers → breadth-first search (BFS) and depth-first search (DFS) → dynamic programming (DP) → heap → trie → union-find → backtracking |
+| [Senior backend coding rounds](70-interview-toolkit/INDEX.md#senior-backend-coding-rounds) | For a practical implementation screen | Build a small feature, add concurrency or failure, then prove what ran, what waited and what a retry can repeat. |
 | [Behavioral](70-interview-toolkit/70.1-behavioral/INDEX.md) | Weeks 1–2, then weekly reps | Situation, Task, Action, Result, Reflection (STAR+R) → leadership → conflict → failure stories |
 | [Cheat sheets](70-interview-toolkit/70.3-cheatsheets/INDEX.md) | Final week | JavaScript, TypeScript, React, backend, and system-design reference sheets |
 
@@ -296,4 +297,4 @@ software-developer-bible/
 
 [ INDEX.md](INDEX.md) · [README](README.md) · Lane indexes: [Abroad and EU](80-lanes-abroad-full-stack/INDEX.md) · [Indian SDE and FAANG (repository)](https://github.com/CVamsi27/software-developer-bible/blob/main/81-lanes-indian-sde-faang/INDEX.md)
 
-*Last updated: December 2026. Use the linked stack indexes for the current learning flow.*
+*Updated January 2027. Use the linked stack indexes for the current learning flow.*

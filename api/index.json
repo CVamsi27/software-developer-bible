@@ -4,12 +4,12 @@
   "repos/resume-generator",
   "repos/docita"
  ],
- "corpus_digest": "2c10cde376ed9d706545efc91ccf1e9a355aa5550b8b82af05f1114950295736",
+ "corpus_digest": "cea4b0b402cad94413b5dabd2f8b2dbc27f04b74aa10f1035cf6f19b5d471e09",
  "totals": {
   "chapters": 680,
   "sections": 46,
   "categories": 13,
-  "read_minutes": 5626
+  "read_minutes": 5631
  },
  "chapters": [
   {
@@ -3396,9 +3396,12 @@
    "s": "Database",
    "c": "Data",
    "g": [
-    "concept"
+    "concept",
+    "go",
+    "memoization",
+    "singleflight"
    ],
-   "m": 12
+   "m": 17
   },
   {
    "p": "20-backend/20.8-caching/20.8.02-redis-fundamentals.html",

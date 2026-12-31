@@ -1,6 +1,6 @@
 # Caching — Index
 
-> **Study time:** ≈ 50 min of reading (5 files, ~10 min average).
+> **Study time:** ≈ 55 min of reading (5 files, ~11 min average).
 > **5 files** — cache contracts, invalidation, Redis data structures, operational patterns and interview practice.
 
 [![Files](https://img.shields.io/badge/files-5-blue)](../../INDEX.md)
@@ -24,11 +24,11 @@
 ## Compare the Contracts
 
 | Read and write profile | Pattern | Why |
-| ------------------------------ | ---------------------------------------------------------- | ------------------------------------------------------------------ |
+| ------------------------------ | ---------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | Read-heavy, stale-tolerant | Cache-aside + TTL + jitter | Useful when the stated stale-read and fallback policy holds |
 | Read-heavy, needs fresh writes | Write-through | Successful writes warm reads; partial failures and ordering remain |
 | Write-heavy analytics | Write-behind (batch flush) | Throughput ↑; risk window on crash |
-| Hot key and thundering herd | Lock single-flight + early refresh | Stampede defense |
+| Many readers miss the same key | [Singleflight](20.8.01-caching-deep-dive.md#singleflight-from-scratch-in-go) | One caller loads while the others share its result |
 | Cross-instance coordination | Database invariant first; lease only where overlap is safe | Expiry and failover can permit overlapping holders |
 
 ---
@@ -57,7 +57,7 @@ Need to cache data?
 
 | # | File | Topics | Role priority | General importance | Read time |
 | --: | ------ | -------- | --- | --- | ----------: |
-| 1 | [Caching Deep Dive](20.8.01-caching-deep-dive.md) | Cache hierarchy, cache-aside and read-through, write policies, invalidation, stampede prevention, multi-tenant caching | Essential | Important | 12 min |
+| 1 | [Caching Deep Dive](20.8.01-caching-deep-dive.md) | Cache hierarchy, cache-aside and read-through, write policies, invalidation, stampede prevention, multi-tenant caching | Essential | Important | 17 min |
 | 2 | [Redis Fundamentals](20.8.02-redis-fundamentals.md) | Command path and latency, data structures, persistence versus replication, Cluster slots, and core patterns | Essential | Important | 15 min |
 | 3 | [Advanced Redis Patterns](20.8.03-advanced-redis-patterns.md) | Lease assumptions, Lua rate limiting, Pub/Sub delivery, Redis Streams, scripting boundaries | Essential | Important | 11 min |
 | 4 | [Interview Questions](20.8.04-interview-questions.md) | 25 senior Q&A: invalidation design, stampede physics, data-structure tradeoffs, hit-ratio forensics, persistence decisions | Essential | Important | 8 min |
@@ -66,11 +66,11 @@ Need to cache data?
 
 ## Suggested Study Order
 
-1. **Caching Deep Dive** — must know, the patterns
+1. **Caching Deep Dive** — trace a stale refill, then compare how [JavaScript promises](20.8.01-caching-deep-dive.md#cache-aside-with-one-complete-local-trace) and [Go goroutines](20.8.01-caching-deep-dive.md#singleflight-from-scratch-in-go) share a cold load
 2. **Redis Fundamentals** — the most common caching store
 3. **Advanced Redis** — use leases, Lua, and Streams only after naming their failure boundary
 4. **Revision** — use the [separate chapter review](REVISION.md) to diagnose gaps; return to its source chapter
-5. **Interview Questions** — practice concise answers after the mechanisms are clear
+5. **Interview Questions** — try [ten callers and one slow quote](20.8.04-interview-questions.md#ten-callers-and-one-slow-quote) without a library, then defend the design under failure
 
 ---
 

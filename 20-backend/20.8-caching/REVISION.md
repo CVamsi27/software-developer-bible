@@ -38,6 +38,30 @@ Source: [Caching Deep-Dive](20.8.01-caching-deep-dive.md).
 
 **A:** A burst of origin reads. Coalesce identical misses, cap origin concurrency, and shed or serve stale work under an explicit policy; merely adding retries amplifies the burst.
 
+## Sharing a cold load
+
+Source: [Singleflight from scratch in Go](20.8.01-caching-deep-dive.md#singleflight-from-scratch-in-go) and [the overlap test](20.8.01-caching-deep-dive.md#prove-that-the-calls-overlap).
+
+**Q:** Every access to the map holds a mutex. How can two callers still both start the same expensive calculation?
+
+**A:** Both can finish checking the empty map before either stores a result. Make the miss check and registration of a pending call one locked decision.
+
+**Q:** A waiter gets zero before the loader has finished. What would you check in the order of `Add(1)`, map insertion and unlocking?
+
+**A:** Set the counter to one before another caller can obtain the pointer. A waiter that sees a zero counter can return immediately and read unfinished fields.
+
+**Q:** Why can a caller safely read a call record that the loader has already removed from the map?
+
+**A:** The caller kept a pointer to the record. The loader writes its outcome before `Done()`, and the caller reads it after `Wait()` returns. Deleting the map entry only prevents new callers from joining that record.
+
+**Q:** A test counts one load for ten identical inputs. How could a single lock around the whole function still pass?
+
+**A:** The other nine could run sequentially and hit the completed cache. Hold the first load open and require a second key to finish before releasing it, with capacity for both.
+
+**Q:** All load slots are occupied. Which requests can still succeed, and what changes after a failed calculation?
+
+**A:** A hit returns immediately and a duplicate can join. A new key gets `ErrBusy`. Failure frees the slot, shares the error with existing waiters and leaves the key available for a fresh attempt.
+
 ## Redis Fundamentals
 
 Source: [Redis Fundamentals](20.8.02-redis-fundamentals.md).

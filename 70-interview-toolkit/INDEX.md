@@ -44,6 +44,22 @@ For a planned interview, use the employer's stated format to choose the relevant
 
 For an imminent interview, review familiar mechanisms, the results of your own stories, and a small traced example; adding a new topic at the last moment is not a substitute for understanding it. Naming an algorithm pattern is only a starting hypothesis — check its invariant, the condition that must remain true at each step, against the input constraints before treating it as a solution.
 
+## Senior backend coding rounds
+
+Ten callers get the right fee. Did the service calculate it once or ten times? A test that checks only the return values cannot tell. In a practical coding round, make the hidden work observable.
+
+Pick one row. Implement the first request with standard library tools, then introduce the follow-up. Write a test that breaks the first solution before changing it. Open the linked material after your attempt.
+
+| First request | Follow-up | What the test should show |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| [Cache a slow quote](../20-backend/20.8-caching/20.8.04-interview-questions.md#ten-callers-and-one-slow-quote) | Ten requests overlap on one cold key. A different key arrives. Then the first load fails. | Count one load for the first key. The second key finishes independently. All ten see the error and a later request can retry. |
+| [Fetch a batch in input order](../10-frontend/10.1-javascript/03-async-concurrency/10.1.3.06-bounded-concurrency.md) | Allow two active jobs. Hold job A and finish B before A. | C starts after B finishes, while A is still running. Peak concurrency stays at two and the results come back in A, B, C order. |
+| [Limit active database calls](../30-architecture/30.2-system-design/01-theory/30.2.1.19-resilience-patterns-deep-dive.md#2-refuse-work-the-system-cannot-serve) | One slot remains. A client takes it and disconnects while its query ignores cancellation. | The next call is rejected until the query releases its resources. A second cleanup signal cannot free the slot twice. |
+| [Rate-limit each tenant](../20-backend/20.3-rest-apis/04-edge-and-scale/20.3.4.01-rate-limiting.md#3-trace-fractional-refill-correctly) | Empty a bucket that earns one token per second. Try again after 400 ms and 600 ms more. | The first retry fails and the second succeeds. A different tenant can still use its own budget. Drive the clock explicitly. |
+| [Retry a refund](../examples/refund-replay/README.md) | The provider commits, the worker crashes before saving the reply, and the job returns with a new delivery ID. | Count receipts and money moved across restart. Repeat after the provider forgets the key and explain when to pause for reconciliation. |
+
+Finish by changing the scope. If two processes now handle requests, identify which state they share, which guarantee each process can still enforce locally and which test would expose the difference.
+
 ## Cross-References
 
 - [00 — Strategy](../00-strategy/INDEX.md) — STAR method, communication, and resume (do this first)

@@ -2,13 +2,13 @@
 [![Section](https://img.shields.io/badge/section-Message%20Brokers-blue)](#)
 [![Category](https://img.shields.io/badge/category-Reference-orange)](#)
 [![Tags](https://img.shields.io/badge/tags-revision-lightgrey)](#)
-[![Read time](https://img.shields.io/badge/read--time-2_min-informational)](#)
+[![Read time](https://img.shields.io/badge/read--time-3_min-informational)](#)
 [![Role priority](https://img.shields.io/badge/role--priority-Important-blue)](../../docs/topic-importance.md)
 [![General importance](https://img.shields.io/badge/general--importance-Specialized-lightgrey)](../../docs/topic-importance.md)
 
 # Message Brokers — Revision
 
-Use these questions after the three concept chapters. Keep the [interview bank](20.9.04-interview-questions.md) for spoken drills after the failure mechanisms are clear.
+Use these questions after the three concept chapters. Then move to the [interview bank](20.9.04-interview-questions.md) for spoken questions and coding practice.
 
 ## Message Brokers
 
@@ -102,9 +102,31 @@ Source: [Event-Driven Patterns](20.9.03-event-driven-patterns.md)
 
 **A:** `BACKWARD` allows new consumers to read old records (upgrade consumers first); `FORWARD` allows old consumers to read new records (upgrade producers first); `FULL` satisfies both directions so either side can deploy first.
 
+## Reconstruct the worker after a failure
+
+**Q:** Four jobs for one account arrive before another account's first job. Why can a pool with four slots leave the second account waiting?
+
+**A:** All four slots can be occupied by jobs waiting on the same account or doing its work. [Choose among ready keys](20.9.01-message-brokers.md#keep-one-item-in-order-while-another-makes-progress) before allocating slots. Keep one running job per account and return its key to the queue behind other ready keys.
+
+**Q:** A deploy reports zero running jobs. Is it safe to exit?
+
+**A:** Check whether intake has stopped and whether accepted work is still queued. [Draining](20.9.01-message-brokers.md#stop-accepting-work-before-draining) covers both running and queued work. Inspect failed results and leave unfinished deliveries recoverable.
+
+**Q:** A fetch returns 8, 11 and 15 with a next position of 19. Only 8 and 15 have durable effects. What should recovery read next?
+
+**A:** Resume at 11. Offset 15 may replay. Once 11 finishes, the [completed prefix](20.9.02-kafka-internals-and-operations.md#commit-only-the-finished-prefix) covers the fetch, so the owner can propose 19.
+
+**Q:** An old worker finishes item 11 after losing the partition. Which two protections still matter?
+
+**A:** [Invalidate the old assignment's tracker](20.9.02-kafka-internals-and-operations.md#commit-only-the-finished-prefix) and let only the current owner commit progress. The old write may already have reached storage, so the replacement must also recognize an [already applied effect](20.9.03-event-driven-patterns.md#apply-a-stock-change-once).
+
+**Q:** Why keep the details of an old inventory event if the item has already reached a higher version?
+
+**A:** The [inbox](20.9.03-event-driven-patterns.md#apply-a-stock-change-once) distinguishes a valid redelivery from someone reusing an ID for a different change. Keeping only the latest item version loses the evidence needed to tell those cases apart.
+
 ## Next Step
 
-Return to the [reading flow](INDEX.md), then answer an interview question with one concrete failure boundary and one trade-off.
+Return to the [reading flow](INDEX.md) for any missed mechanism, then try a [worker coding round](20.9.04-interview-questions.md#senior-coding-rounds) without the reference implementation.
 
 ## Summary
 

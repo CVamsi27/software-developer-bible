@@ -1,6 +1,6 @@
 {
  "generated": "2027-01-01",
- "url_count": 2820,
+ "url_count": 2821,
  "urls": {
   "http://highscalability.com/": [
    "30-architecture/30.2-system-design/01-theory/30.2.1.16-interview-questions.md",
@@ -4296,6 +4296,7 @@
    "30-architecture/30.2-system-design/01-theory/30.2.1.09-consensus-and-leader-election.md"
   ],
   "https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html": [
+   "20-backend/20.9-message-brokers/20.9.02-kafka-internals-and-operations.md",
    "70-interview-toolkit/70.3-cheatsheets/70.3.05-system-design-cheat-sheet.md"
   ],
   "https://kafka.apache.org/43/operations/consumer-rebalance-protocol/": [
@@ -9219,6 +9220,9 @@
   "https://www.snke.com/": [
    "80-lanes-abroad-full-stack/80.23-german-companies-database.md",
    "80-lanes-abroad-full-stack/80.32-company-prep-sheets.md"
+  ],
+  "https://www.sqlite.org/lang_transaction.html": [
+   "20-backend/20.9-message-brokers/20.9.03-event-driven-patterns.md"
   ],
   "https://www.standardwebhooks.com/": [
    "20-backend/20.3-rest-apis/03-payloads-errors-integration/20.3.3.05-webhooks.md"

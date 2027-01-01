@@ -60,6 +60,18 @@ Pick one row. Implement the first request with standard library tools, then intr
 
 Finish by changing the scope. If two processes now handle requests, identify which state they share, which guarantee each process can still enforce locally and which test would expose the difference.
 
+### Build a worker that can restart
+
+A delivery updates stock while an earlier job is still running. That job fails and the broker sends both back. Try one round on its own or carry your implementation through the [full exercise](../20-backend/20.9-message-brokers/20.9.04-interview-questions.md#senior-coding-rounds).
+
+| First request | Follow-up | What the test should show |
+| -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| [Schedule jobs by key](../20-backend/20.9-message-brokers/20.9.04-interview-questions.md#schedule-jobs-by-key) | Block the first job for A. Queue another A and an independent B. | B can start. The second A waits for the first. A busy key gives others a turn. |
+| [Drain a full queue](../20-backend/20.9-message-brokers/20.9.04-interview-questions.md#drain-a-full-queue) | Stop intake with work still queued. Close twice and fail the last task. | Rejected work never starts. Both callers wait for accepted jobs to settle. |
+| [Track a partition checkpoint](../20-backend/20.9-message-brokers/20.9.04-interview-questions.md#track-a-partition-checkpoint) | Finish records out of order and change owners while a callback is pending. | Progress stops at the first unfinished record. A stale callback cannot move the new owner's position. |
+| [Apply a stock delta](../20-backend/20.9-message-brokers/20.9.04-interview-questions.md#apply-a-stock-delta) | Deliver a sale before the goods arrive. Retry and reuse an event ID with different data. | A gap remains repairable. A duplicate changes nothing. A conflicting event raises an error. |
+| [Restart after a partial batch](../20-backend/20.9-message-brokers/20.9.04-interview-questions.md#restart-after-a-partial-batch) | Save B, fail A and reopen the database with a fresh worker. | A catches up, B stays unchanged and the next position advances past the batch. |
+
 ## Cross-References
 
 - [00 — Strategy](../00-strategy/INDEX.md) — STAR method, communication, and resume (do this first)

@@ -1,6 +1,6 @@
 # Message Brokers — Index
 
-> **Study time:** ≈ 39 min of reading (5 files, ~8 min average).
+> **Study time:** ≈ 47 min of reading (5 files, ~9 min average).
 > The transport layer of event-driven systems: Kafka's log model and RabbitMQ's queue model, delivery semantics, durability configuration, consumer-group operations, and the patterns (envelopes, DLQs, outbox, idempotency) that make async pipelines production-safe. Pairs with [Microservices](../20.6-microservices/INDEX.md) (the architecture that uses brokers) and [Queues & Async](../../30-architecture/30.2-system-design/01-theory/30.2.1.06-queues-and-async.md) (the theory).
 
 [![Files](https://img.shields.io/badge/files-5-blue)](../../INDEX.md)
@@ -18,7 +18,7 @@ The 4 content files classify into 3 conceptual categories + drills.
 | **Model & Semantics** | 1 | Log vs queue, delivery guarantees, when a broker is the wrong tool |
 | **Operations** | 1 | Replication and ISR, produce durability, classic groups, KIP-848, Share Groups, rebalances and lag boundaries |
 | **Patterns** | 1 | Envelopes, schema evolution, DLQ policy, outbox, idempotent consumers |
-| **Interview Drills** | 1 | 25 Q&A with follow-up traps |
+| **Interview Drills** | 1 | 25 spoken questions and five worker coding rounds |
 
 ---
 
@@ -29,8 +29,8 @@ The 4 content files classify into 3 conceptual categories + drills.
 | 1 | [Message Brokers](20.9.01-message-brokers.md) | Why decoupling in time is worth a cluster; Kafka vs RabbitMQ models; at-least-once + idempotency as the default contract; when *not* to add a broker | Important | Specialized |
 | 2 | [Kafka Internals & Operations](20.9.02-kafka-internals-and-operations.md) | `acks=all` and the ISR acceptance floor; classic groups, KIP-848 and Share Groups; rebalance storms; offset lag and replay boundaries | Important | Specialized |
 | 3 | [Event-Driven Patterns on a Broker](20.9.03-event-driven-patterns.md) | Envelopes and schema contracts that survive version skew; retry→DLQ policy; outbox for atomic write+publication intent; consumer idempotency patterns | Important | Specialized |
-| — | [Revision](REVISION.md) | Explain the crash, offset reset, key remapping, and missing-blob cases before drilling | Important | Specialized |
-| 4 | [Interview Questions](20.9.04-interview-questions.md) | 25 Q&A with follow-up traps | Important | Specialized |
+| — | [Revision](REVISION.md) | Explain the crash, offset reset, key remapping, missing blob and late completion cases before drilling | Important | Specialized |
+| 4 | [Interview Questions](20.9.04-interview-questions.md) | Answer 25 spoken questions or build and test an ordered worker in [five coding rounds](20.9.04-interview-questions.md#senior-coding-rounds) | Important | Specialized |
 
 ## Choose the Required Contract
 
@@ -48,7 +48,7 @@ Anything can be poison?      → bounded retries → DLQ → alert → review
 
 ## Review the Mechanisms
 
-After the three chapters, use [Revision](REVISION.md) to explain acknowledgment, replay, and quarantine boundaries from memory. Then use the interview bank to practice a concise failure story.
+Follow one sale across the three chapters. Predict [which job can start](20.9.01-message-brokers.md#keep-one-item-in-order-while-another-makes-progress), [where a restart can resume](20.9.02-kafka-internals-and-operations.md#commit-only-the-finished-prefix) and [whether a repeated sale can change stock](20.9.03-event-driven-patterns.md#apply-a-stock-change-once). Use [Revision](REVISION.md) to check your reasoning, then [rebuild the worker](20.9.04-interview-questions.md#senior-coding-rounds) and test it with a local database.
 
 ## Cross-References
 

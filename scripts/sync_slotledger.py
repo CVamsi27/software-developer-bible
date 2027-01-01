@@ -49,7 +49,13 @@ def render(repo):
     for offset, day in enumerate(sorted(days, key=lambda item: item["date"])):
         stamp = start + timedelta(days=offset)
         index = offset // 7
-        kind = {6: "rest", 1: "review"}.get(stamp.weekday(), "build")
+        week_start = start + timedelta(days=index * 7)
+        review_day = max(
+            week_start + timedelta(days=i)
+            for i in range(7)
+            if (week_start + timedelta(days=i)).weekday() != 6
+        )
+        kind = "rest" if stamp.weekday() == 6 else "review" if stamp == review_day else "build"
         if day["date"] != stamp.isoformat() or day["kind"] != kind or day["week"] != index + 1:
             raise ValueError(f"Unexpected calendar entry for {stamp}")
         if kind == "rest":

@@ -474,14 +474,15 @@ test('the six senior mocks use the selected case, keep the answer hidden and pre
 test('each roadmap week offers five workdays and a review with real reading and exercise targets',()=>{
  const plan=require('../_data/roadmap_sessions.json');
  const roadmap=require('../_data/six_week_roadmap.json');
- assert.equal(roadmap.startDate,'2026-12-30');
+ assert.equal(roadmap.startDate,'2027-01-01');
  assert.equal(roadmap.weeks.length,6);
  const sessions=plan.flatMap(w=>w.sessions);
  assert.equal(sessions.length,36);
+ const start=new Date(roadmap.startDate+'T00:00:00Z');
  let offset=0;
  for(const [i,session] of sessions.entries()){
-  if(offset%7===4)offset++;
-  const date=new Date(Date.UTC(2026,11,30+offset++));
+  while(new Date(start.getTime()+offset*86400000).getUTCDay()===0)offset++;
+  const date=new Date(start.getTime()+offset++*86400000);
   assert.equal(session.number,i+1);
   assert.equal(session.date,date.toISOString().slice(0,10));
   assert.equal(session.kind,i%6===5?'review':'build');
@@ -495,7 +496,7 @@ test('each roadmap week offers five workdays and a review with real reading and 
  assert.ok(html.includes('session.lab.inspect | escape'));
  assert.ok(html.includes('<code>npm run release</code>'));
  assert.ok(roadmap.launch && roadmap.launch.steps.length>=4,'launch loop brief is present');
- assert.ok(html.includes('id="launch-loop"') && html.includes('Build Wednesday through Saturday and Monday'));
+ assert.ok(html.includes('id="launch-loop"') && html.includes('Build Friday, Saturday and Monday through Wednesday'));
  assert.ok(html.includes('id="launch-week-{{ launch_week }}"') && html.includes('data-track-id="launch-{{ launch_week }}-{{ forloop.index }}"'),'launch panel and checklist render from data');
  assert.ok(html.includes('data-session-number="{{ session.number }}"'));
  assert.ok(html.includes('npm run note -- s{{ session.number }}') && html.includes('npm run reference -- s{{ session.number }}'));

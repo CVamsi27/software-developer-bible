@@ -18,7 +18,7 @@
     },
     "sessions": [
       {
-        "date": "2026-12-30",
+        "date": "2027-01-01",
         "kind": "build",
         "title": "Model a hold and its first payment",
         "steps": [
@@ -46,7 +46,7 @@
         "problem": "dsa-01"
       },
       {
-        "date": "2026-12-31",
+        "date": "2027-01-02",
         "kind": "build",
         "title": "Validate the hold inputs",
         "steps": [
@@ -73,7 +73,7 @@
         "problem": "dsa-02"
       },
       {
-        "date": "2027-01-01",
+        "date": "2027-01-04",
         "kind": "build",
         "title": "Agree on the last valid millisecond",
         "steps": [
@@ -100,7 +100,7 @@
         "problem": "dsa-05"
       },
       {
-        "date": "2027-01-02",
+        "date": "2027-01-05",
         "kind": "build",
         "title": "Change the duration safely",
         "steps": [
@@ -127,7 +127,7 @@
         "problem": "dsa-06"
       },
       {
-        "date": "2027-01-04",
+        "date": "2027-01-06",
         "kind": "build",
         "title": "Make cancellation and replay safe",
         "steps": [
@@ -154,7 +154,7 @@
         "problem": "dsa-07"
       },
       {
-        "date": "2027-01-05",
+        "date": "2027-01-07",
         "kind": "review",
         "title": "Review the booking rules",
         "steps": [
@@ -199,7 +199,7 @@
     },
     "sessions": [
       {
-        "date": "2027-01-06",
+        "date": "2027-01-08",
         "kind": "build",
         "title": "Render one search state at a time",
         "steps": [
@@ -226,7 +226,7 @@
         "problem": "dsa-11"
       },
       {
-        "date": "2027-01-07",
+        "date": "2027-01-09",
         "kind": "build",
         "title": "Debounce search and cancel old work",
         "steps": [
@@ -253,7 +253,7 @@
         "problem": "dsa-16"
       },
       {
-        "date": "2027-01-08",
+        "date": "2027-01-11",
         "kind": "build",
         "title": "Ignore stale results and errors",
         "steps": [
@@ -280,7 +280,7 @@
         "problem": "dsa-17"
       },
       {
-        "date": "2027-01-09",
+        "date": "2027-01-12",
         "kind": "build",
         "title": "Book with the keyboard",
         "steps": [
@@ -307,7 +307,7 @@
         "problem": "dsa-21"
       },
       {
-        "date": "2027-01-11",
+        "date": "2027-01-13",
         "kind": "build",
         "title": "Validate the mobile form",
         "steps": [
@@ -334,7 +334,7 @@
         "problem": "dsa-23"
       },
       {
-        "date": "2027-01-12",
+        "date": "2027-01-14",
         "kind": "review",
         "title": "Review recovery after a failed search",
         "steps": [
@@ -379,7 +379,7 @@
     },
     "sessions": [
       {
-        "date": "2027-01-13",
+        "date": "2027-01-15",
         "kind": "build",
         "title": "Create a repeatable schema",
         "steps": [
@@ -407,7 +407,7 @@
         "problem": "dsa-26"
       },
       {
-        "date": "2027-01-14",
+        "date": "2027-01-16",
         "kind": "build",
         "title": "Limit sign-ins and revoke a session",
         "steps": [
@@ -436,7 +436,7 @@
         "problem": "dsa-27"
       },
       {
-        "date": "2027-01-15",
+        "date": "2027-01-18",
         "kind": "build",
         "title": "Rotate credentials and reject bad input",
         "steps": [
@@ -466,7 +466,7 @@
         "problem": "dsa-28"
       },
       {
-        "date": "2027-01-16",
+        "date": "2027-01-19",
         "kind": "build",
         "title": "Isolate schools on a reused connection",
         "steps": [
@@ -493,7 +493,7 @@
         "problem": "dsa-30"
       },
       {
-        "date": "2027-01-18",
+        "date": "2027-01-20",
         "kind": "build",
         "title": "Protect each parent’s bookings",
         "steps": [
@@ -521,7 +521,7 @@
         "problem": "dsa-31"
       },
       {
-        "date": "2027-01-19",
+        "date": "2027-01-21",
         "kind": "review",
         "title": "Review isolation and rollback",
         "steps": [
@@ -567,7 +567,7 @@
     },
     "sessions": [
       {
-        "date": "2027-01-20",
+        "date": "2027-01-22",
         "kind": "build",
         "title": "Serialize two competing writers",
         "steps": [
@@ -594,7 +594,7 @@
         "problem": "dsa-32"
       },
       {
-        "date": "2027-01-21",
+        "date": "2027-01-23",
         "kind": "build",
         "title": "Replay a lost booking response",
         "steps": [
@@ -621,7 +621,7 @@
         "problem": "dsa-33"
       },
       {
-        "date": "2027-01-22",
+        "date": "2027-01-25",
         "kind": "build",
         "title": "Page through equal start times",
         "steps": [
@@ -648,7 +648,7 @@
         "problem": "dsa-35"
       },
       {
-        "date": "2027-01-23",
+        "date": "2027-01-26",
         "kind": "build",
         "title": "Keep a stale cache out of writes",
         "steps": [
@@ -675,7 +675,7 @@
         "problem": "dsa-34"
       },
       {
-        "date": "2027-01-25",
+        "date": "2027-01-27",
         "kind": "build",
         "title": "Replace an expired hold once",
         "steps": [
@@ -702,7 +702,7 @@
         "problem": "dsa-52"
       },
       {
-        "date": "2027-01-26",
+        "date": "2027-01-28",
         "kind": "review",
         "title": "Review contention under load",
         "steps": [
@@ -747,7 +747,7 @@
     },
     "sessions": [
       {
-        "date": "2027-01-27",
+        "date": "2027-01-29",
         "kind": "build",
         "title": "Verify a capture and queue a notice",
         "steps": [
@@ -774,7 +774,7 @@
         "problem": "dsa-36"
       },
       {
-        "date": "2027-01-28",
+        "date": "2027-01-30",
         "kind": "build",
         "title": "Share pending work between workers",
         "steps": [
@@ -801,7 +801,7 @@
         "problem": "dsa-37"
       },
       {
-        "date": "2027-01-29",
+        "date": "2027-02-01",
         "kind": "build",
         "title": "Recover a lost acknowledgement",
         "steps": [
@@ -828,7 +828,7 @@
         "problem": "dsa-38"
       },
       {
-        "date": "2027-01-30",
+        "date": "2027-02-02",
         "kind": "build",
         "title": "Reconcile late and repeated payments",
         "steps": [
@@ -856,7 +856,7 @@
         "problem": "dsa-55"
       },
       {
-        "date": "2027-02-01",
+        "date": "2027-02-03",
         "kind": "build",
         "title": "Build the staff payment queue",
         "steps": [
@@ -884,7 +884,7 @@
         "problem": "dsa-56"
       },
       {
-        "date": "2027-02-02",
+        "date": "2027-02-04",
         "kind": "review",
         "title": "Review payment rollback",
         "steps": [
@@ -929,7 +929,7 @@
     },
     "sessions": [
       {
-        "date": "2027-02-03",
+        "date": "2027-02-05",
         "kind": "build",
         "title": "Survive a storage outage",
         "steps": [
@@ -956,7 +956,7 @@
         "chapter": "ch-health"
       },
       {
-        "date": "2027-02-04",
+        "date": "2027-02-06",
         "kind": "build",
         "title": "Rehearse a clean install",
         "steps": [
@@ -983,7 +983,7 @@
         "chapter": "ch-pipeline"
       },
       {
-        "date": "2027-02-05",
+        "date": "2027-02-08",
         "kind": "build",
         "title": "Detect a stalled notification",
         "steps": [
@@ -1010,7 +1010,7 @@
         "chapter": "ch-logging"
       },
       {
-        "date": "2027-02-06",
+        "date": "2027-02-09",
         "kind": "build",
         "title": "Restart a stopped worker",
         "steps": [
@@ -1037,7 +1037,7 @@
         "chapter": "ch-incident"
       },
       {
-        "date": "2027-02-08",
+        "date": "2027-02-10",
         "kind": "build",
         "title": "Prepare the release evidence",
         "steps": [
@@ -1064,7 +1064,7 @@
         "chapter": "ch-deploy"
       },
       {
-        "date": "2027-02-09",
+        "date": "2027-02-11",
         "kind": "review",
         "title": "Defend the whole system",
         "steps": [

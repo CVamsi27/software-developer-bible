@@ -1,6 +1,6 @@
 # React Internals — React
 
-> **Study time:** ≈ 35 min of reading (6 files, ~6 min average).
+> **Study time:** ≈ 36 min of reading (6 files, ~6 min average).
 > Follow one accepted UI update from its element description, through retained identity and commit, to the external resources that must stay synchronized.
 
 [![Files](https://img.shields.io/badge/files-6-blue)](#files)
@@ -17,7 +17,7 @@
 | 02 | [Fiber](10.3.1.02-fiber.md) | Twin `current` and `workInProgress` trees, begin and complete traversal, lanes, and cooperative yielding | Important | Important | 6 min |
 | 03 | [Reconciliation](10.3.1.03-reconciliation.md) | Type, position, and `key` identity, conditional slots, deliberate resets, and fiber bailout | Essential | Foundational | 5 min |
 | 04 | [Rendering](10.3.1.04-rendering.md) | Render, commit, and browser paint, React 18+ batching, `Object.is` bailout, hydration, and `flushSync` | Essential | Foundational | 5 min |
-| 05 | [Lifecycle](10.3.1.05-lifecycle.md) | Effect start-and-stop cycles, `AbortController` + `ignore` guards, bottom-up timing, and React 19 ref cleanups | Essential | Foundational | 5 min |
+| 05 | [Lifecycle](10.3.1.05-lifecycle.md) | Effect cleanup, keyed profile changes, cancellation, late replies, layout timing and React 19 ref cleanup | Essential | Foundational | 6 min |
 
 ---
 

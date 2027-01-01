@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-27",
- "url_count": 2814,
+ "generated": "2027-01-01",
+ "url_count": 2854,
  "urls": {
   "http://highscalability.com/": [
    "30-architecture/30.2-system-design/01-theory/30.2.1.16-interview-questions.md",
@@ -784,6 +784,12 @@
   "https://developer.apple.com/streaming/hls-authoring-specification-for-apple-devices.html": [
    "30-architecture/30.2-system-design/02-case-studies/30.2.2.17-youtube.md"
   ],
+  "https://developer.chrome.com/blog/inside-browser-part2": [
+   "10-frontend/10.0-foundations/10.0.04-document-lifecycle.md"
+  ],
+  "https://developer.chrome.com/blog/inside-browser-part3": [
+   "10-frontend/10.0-foundations/10.0.04-document-lifecycle.md"
+  ],
   "https://developer.chrome.com/blog/removing-push": [
    "50-quality/50.3-performance-monitoring/02-measurement/50.3.2.05-http2-http3-performance-effects.md"
   ],
@@ -804,6 +810,10 @@
   ],
   "https://developer.chrome.com/docs/devtools/memory-problems/": [
    "10-frontend/10.1-javascript/04-memory-and-data/10.1.4.06-memory-leaks.md"
+  ],
+  "https://developer.chrome.com/docs/devtools/network/reference/": [
+   "10-frontend/10.0-foundations/10.0.01-open-a-web-page.md",
+   "10-frontend/10.0-foundations/10.0.11-debug-a-request.md"
   ],
   "https://developer.chrome.com/docs/devtools/performance": [
    "10-frontend/10.7-html-css/10.7.03-browser-rendering.md",
@@ -917,6 +927,12 @@
   "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout": [
    "10-frontend/10.7-html-css/10.7.10-interview-questions.md"
   ],
+  "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Command_line": [
+   "10-frontend/10.0-foundations/10.0.06-local-development.md"
+  ],
+  "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works": [
+   "10-frontend/10.0-foundations/10.0.01-open-a-web-page.md"
+  ],
   "https://developer.mozilla.org/en-US/docs/Web/API/AbortController": [
    "10-frontend/10.1-javascript/03-async-concurrency/10.1.3.05-abort-and-cancellation.md"
   ],
@@ -947,6 +963,9 @@
   "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas": [
    "10-frontend/10.6-animation/10.6.07-canvas-svg-animation.md"
   ],
+  "https://developer.mozilla.org/en-US/docs/Web/API/Document/DOMContentLoaded_event": [
+   "10-frontend/10.0-foundations/10.0.04-document-lifecycle.md"
+  ],
   "https://developer.mozilla.org/en-US/docs/Web/API/EventSource": [
    "60-realtime/60.1-websockets/01-transports/60.1.1.02-server-sent-events.md"
   ],
@@ -954,6 +973,7 @@
    "10-frontend/10.1-javascript/06-modern-and-interview/10.1.6.03-dom-events-delegation.md"
   ],
   "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch": [
+   "10-frontend/10.0-foundations/10.0.03-http-exchange.md",
    "10-frontend/10.3-react/03-advanced-hooks-and-patterns/10.3.3.07-tanstack-query.md",
    "50-quality/50.1-testing/02-frameworks/50.1.2.05-playwright.md"
   ],
@@ -978,6 +998,12 @@
   ],
   "https://developer.mozilla.org/en-US/docs/Web/API/Performance": [
    "50-quality/50.3-performance-monitoring/02-measurement/50.3.2.01-performance-apis.md"
+  ],
+  "https://developer.mozilla.org/en-US/docs/Web/API/Performance/now": [
+   "10-frontend/10.0-foundations/10.0.07-data-representation.md"
+  ],
+  "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceNavigationTiming": [
+   "10-frontend/10.0-foundations/10.0.11-debug-a-request.md"
   ],
   "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver": [
    "50-quality/50.3-performance-monitoring/02-measurement/50.3.2.01-performance-apis.md"
@@ -1020,6 +1046,9 @@
   ],
   "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API": [
    "20-backend/20.1-node.js/01-runtime-and-async/20.1.1.02-web-streams-and-test-runner.md"
+  ],
+  "https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder": [
+   "10-frontend/10.0-foundations/10.0.07-data-representation.md"
   ],
   "https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API": [
    "20-backend/20.5-security/02-attacks-and-defense/20.5.2.01-xss.md",
@@ -1174,6 +1203,9 @@
   "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog": [
    "50-quality/50.2-accessibility/50.2.03-keyboard-navigation.md"
   ],
+  "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form": [
+   "10-frontend/10.0-foundations/10.0.04-document-lifecycle.md"
+  ],
   "https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication": [
    "20-backend/20.5-security/01-auth/20.5.1.02-http-basic-digest-auth.md"
   ],
@@ -1223,8 +1255,17 @@
   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures": [
    "10-frontend/10.1-javascript/01-execution-and-scope/10.1.1.05-lexical-environment.md"
   ],
+  "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions": [
+   "10-frontend/10.0-foundations/10.0.05-first-program.md"
+  ],
   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions#passing_arguments": [
    "10-frontend/10.1-javascript/04-memory-and-data/10.1.4.01-pass-by-value.md"
+  ],
+  "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types": [
+   "10-frontend/10.0-foundations/10.0.05-first-program.md"
+  ],
+  "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration": [
+   "10-frontend/10.0-foundations/10.0.05-first-program.md"
   ],
   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules": [
    "10-frontend/10.1-javascript/05-functional-patterns/10.1.5.01-modules.md"
@@ -1240,6 +1281,7 @@
    "10-frontend/10.1-javascript/04-memory-and-data/10.1.4.07-garbage-collection.md"
   ],
   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model": [
+   "10-frontend/10.0-foundations/10.0.10-concurrent-updates.md",
    "10-frontend/10.1-javascript/01-execution-and-scope/10.1.1.01-execution-context.md"
   ],
   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AggregateError": [
@@ -1247,6 +1289,9 @@
   ],
   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted": [
    "10-frontend/10.1-javascript/04-memory-and-data/10.1.4.01-pass-by-value.md"
+  ],
+  "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date": [
+   "10-frontend/10.0-foundations/10.0.07-data-representation.md"
   ],
   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/isError": [
    "10-frontend/10.1-javascript/03-async-concurrency/10.1.3.04-error-handling.md"
@@ -1274,6 +1319,7 @@
    "10-frontend/10.1-javascript/04-memory-and-data/10.1.4.03-shallow-vs-deep-copy.md"
   ],
   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map": [
+   "10-frontend/10.0-foundations/10.0.08-algorithms-and-cost.md",
    "10-frontend/10.1-javascript/04-memory-and-data/10.1.4.02-map-set-weakmap-weakset.md",
    "10-frontend/10.1-javascript/04-memory-and-data/10.1.4.08-hash-tables-internals.md",
    "10-frontend/10.1-javascript/05-functional-patterns/10.1.5.02-memoization.md",
@@ -1284,6 +1330,9 @@
   ],
   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/getOrInsertComputed": [
    "10-frontend/10.1-javascript/04-memory-and-data/10.1.4.02-map-set-weakmap-weakset.md"
+  ],
+  "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER": [
+   "10-frontend/10.0-foundations/10.0.07-data-representation.md"
   ],
   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/create": [
    "10-frontend/10.1-javascript/02-objects-prototypes-this/10.1.2.02-prototypes.md"
@@ -1381,8 +1430,14 @@
   "https://developer.mozilla.org/en-US/docs/Web/SVG/Element/animate": [
    "10-frontend/10.6-animation/10.6.07-canvas-svg-animation.md"
   ],
+  "https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy": [
+   "10-frontend/10.0-foundations/10.0.01-open-a-web-page.md"
+  ],
   "https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security": [
    "30-architecture/30.2-system-design/01-theory/30.2.1.23-tls-https-and-certificates.md"
+  ],
+  "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment": [
+   "10-frontend/10.0-foundations/10.0.01-open-a-web-page.md"
   ],
   "https://developer.okta.com/docs/concepts/saml/": [
    "20-backend/20.5-security/01-auth/20.5.1.07-sso-saml-federation.md"
@@ -3013,6 +3068,9 @@
   "https://git-scm.com/book/": [
    "40-platform/40.6-git-advanced/40.6.10-interview-questions.md"
   ],
+  "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository": [
+   "10-frontend/10.0-foundations/10.0.06-local-development.md"
+  ],
   "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects": [
    "40-platform/40.6-git-advanced/40.6.01-git-internals-objects-refs-packfiles.md"
   ],
@@ -3857,8 +3915,17 @@
   "https://github.com/yjs/yjs": [
    "30-architecture/30.2-system-design/01-theory/30.2.1.20-multi-region-deployment.md"
   ],
+  "https://go.dev/blog/maps": [
+   "20-backend/20.8-caching/20.8.01-caching-deep-dive.md"
+  ],
+  "https://go.dev/doc/articles/race_detector": [
+   "20-backend/20.8-caching/20.8.01-caching-deep-dive.md"
+  ],
   "https://go.dev/doc/go1.27": [
    "40-platform/40.1-docker/40.1.04-multi-stage-builds.md"
+  ],
+  "https://go.dev/ref/mem": [
+   "20-backend/20.8-caching/20.8.01-caching-deep-dive.md"
   ],
   "https://google.aip.dev/151": [
    "20-backend/20.3-rest-apis/03-payloads-errors-integration/20.3.3.03-long-running-api-operations.md"
@@ -4287,6 +4354,7 @@
    "30-architecture/30.2-system-design/01-theory/30.2.1.09-consensus-and-leader-election.md"
   ],
   "https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html": [
+   "20-backend/20.9-message-brokers/20.9.02-kafka-internals-and-operations.md",
    "70-interview-toolkit/70.3-cheatsheets/70.3.05-system-design-cheat-sheet.md"
   ],
   "https://kafka.apache.org/43/operations/consumer-rebalance-protocol/": [
@@ -4969,8 +5037,17 @@
   "https://lodash.com/docs/4.17.21#throttle": [
    "10-frontend/10.1-javascript/04-memory-and-data/10.1.4.05-throttle.md"
   ],
+  "https://man7.org/linux/man-pages/man2/fsync.2.html": [
+   "10-frontend/10.0-foundations/10.0.09-operating-system.md"
+  ],
+  "https://man7.org/linux/man-pages/man2/read.2.html": [
+   "10-frontend/10.0-foundations/10.0.09-operating-system.md"
+  ],
   "https://man7.org/linux/man-pages/man7/cgroups.7.html": [
    "40-platform/40.1-docker/40.1.07-container-runtime-internals-namespaces-cgroups.md"
+  ],
+  "https://man7.org/linux/man-pages/man7/epoll.7.html": [
+   "10-frontend/10.0-foundations/10.0.09-operating-system.md"
   ],
   "https://man7.org/linux/man-pages/man7/namespaces.7.html": [
    "40-platform/40.1-docker/40.1.07-container-runtime-internals-namespaces-cgroups.md"
@@ -5611,6 +5688,7 @@
    "30-architecture/30.3-infra-patterns/02-failure-and-recovery/30.3.2.02-retry-patterns.md"
   ],
   "https://nodejs.org/api/http.html": [
+   "10-frontend/10.0-foundations/10.0.06-local-development.md",
    "20-backend/20.1-node.js/02-io-and-data/20.1.2.04-http-module.md",
    "20-backend/20.3-rest-apis/04-edge-and-scale/20.3.4.02-api-gateway.md",
    "30-architecture/30.2-system-design/01-theory/30.2.1.21-tcp-udp-transport-fundamentals.md"
@@ -5670,6 +5748,7 @@
    "20-backend/20.1-node.js/02-io-and-data/20.1.2.01-streams.md"
   ],
   "https://nodejs.org/api/test.html": [
+   "10-frontend/10.0-foundations/10.0.06-local-development.md",
    "20-backend/20.1-node.js/01-runtime-and-async/20.1.1.02-web-streams-and-test-runner.md"
   ],
   "https://nodejs.org/api/timers.html": [
@@ -5713,10 +5792,14 @@
   "https://nodejs.org/en/docs": [
    "20-backend/20.1-node.js/04-security-and-operations/20.1.4.04-interview-questions.md"
   ],
+  "https://nodejs.org/en/download": [
+   "10-frontend/10.0-foundations/10.0.06-local-development.md"
+  ],
   "https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop": [
    "20-backend/20.1-node.js/03-processes-and-concurrency/20.1.3.02-child-processes-workers.md"
   ],
   "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick": [
+   "10-frontend/10.0-foundations/10.0.09-operating-system.md",
    "10-frontend/10.1-javascript/03-async-concurrency/10.1.3.01-event-loop.md",
    "20-backend/20.1-node.js/01-runtime-and-async/20.1.1.01-event-loop.md"
   ],
@@ -5793,6 +5876,9 @@
   ],
   "https://opencost.io/": [
    "30-architecture/30.3-infra-patterns/05-shipping-and-evolution/30.3.5.03-cost-engineering-finops.md"
+  ],
+  "https://opendatastructures.org/ods-java/": [
+   "10-frontend/10.0-foundations/10.0.08-algorithms-and-cost.md"
   ],
   "https://openfeature.dev/specification/sections/evaluation-context/": [
    "30-architecture/30.3-infra-patterns/02-failure-and-recovery/30.3.2.04-feature-flags-kill-switches.md"
@@ -5905,6 +5991,8 @@
    "20-backend/20.5-security/03-hardening-and-operations/20.5.3.05-vulnerability-management-patch-governance.md"
   ],
   "https://pages.cs.wisc.edu/~remzi/OSTEP/": [
+   "10-frontend/10.0-foundations/10.0.09-operating-system.md",
+   "10-frontend/10.0-foundations/10.0.10-concurrent-updates.md",
    "81-lanes-indian-sde-faang/81.02-core-cs-fundamentals.md"
   ],
   "https://pages.nist.gov/800-63-4/sp800-63b.html": [
@@ -5940,11 +6028,20 @@
   "https://philcalcado.com/2015/09/18/the_back_end_for_front_end_pattern_bff.html": [
    "20-backend/20.3-rest-apis/04-edge-and-scale/20.3.4.03-bff.md"
   ],
+  "https://pkg.go.dev/golang.org/x/sync/singleflight": [
+   "20-backend/20.8-caching/20.8.01-caching-deep-dive.md"
+  ],
   "https://pkg.go.dev/runtime/pprof": [
    "40-platform/40.4-observability/04-advanced-telemetry/40.4.4.02-continuous-profiling.md"
   ],
   "https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/controller/controllerutil": [
    "40-platform/40.2-kubernetes/05-packaging-and-extensibility/40.2.5.03-crds-operators-controller-patterns.md"
+  ],
+  "https://pkg.go.dev/sync": [
+   "20-backend/20.8-caching/20.8.01-caching-deep-dive.md"
+  ],
+  "https://pkg.go.dev/testing/synctest": [
+   "20-backend/20.8-caching/20.8.01-caching-deep-dive.md"
   ],
   "https://plantuml.com/": [
    "30-architecture/30.1-design-patterns/01-foundations/30.1.1.04-uml-basics.md"
@@ -6173,6 +6270,7 @@
   "https://react.dev/learn/preserving-and-resetting-state": [
    "10-frontend/10.3-react/01-react-internals/10.3.1.01-virtual-dom.md",
    "10-frontend/10.3-react/01-react-internals/10.3.1.03-reconciliation.md",
+   "10-frontend/10.3-react/01-react-internals/10.3.1.05-lifecycle.md",
    "10-frontend/10.3-react/05-patterns-and-interview/10.3.5.03-interview-questions.md"
   ],
   "https://react.dev/learn/queueing-a-series-of-state-updates": [
@@ -6239,6 +6337,7 @@
    "20-backend/20.5-security/02-attacks-and-defense/20.5.2.01-xss.md"
   ],
   "https://react.dev/reference/react-dom/components/common#ref-callback": [
+   "10-frontend/10.3-react/01-react-internals/10.3.1.05-lifecycle.md",
    "10-frontend/10.3-react/02-core-hooks/10.3.2.04-useref.md"
   ],
   "https://react.dev/reference/react-dom/components/form": [
@@ -6343,6 +6442,7 @@
    "10-frontend/10.3-react/05-patterns-and-interview/10.3.5.03-interview-questions.md"
   ],
   "https://react.dev/reference/react/useEffectEvent": [
+   "10-frontend/10.3-react/02-core-hooks/10.3.2.02-useeffect.md",
    "10-frontend/10.3-react/03-advanced-hooks-and-patterns/10.3.3.03-custom-hooks.md",
    "10-frontend/10.3-react/04-modern-react/10.3.4.01-modern-hooks-react18-19.md"
   ],
@@ -6912,6 +7012,9 @@
   "https://sre.google/sre-book/data-integrity/": [
    "20-backend/20.6-microservices/03-data-and-consistency/20.6.3.05-decomposing-monolith-database.md"
   ],
+  "https://sre.google/sre-book/effective-troubleshooting/": [
+   "10-frontend/10.0-foundations/10.0.11-debug-a-request.md"
+  ],
   "https://sre.google/sre-book/evolving-sre-engagement-model/": [
    "50-quality/50.4-production-engineering/50.4.04-production-readiness-reviews.md"
   ],
@@ -7322,6 +7425,7 @@
    "40-platform/40.6-git-advanced/40.6.04-git-hooks.md"
   ],
   "https://unicode.org/reports/tr15/": [
+   "10-frontend/10.0-foundations/10.0.07-data-representation.md",
    "30-architecture/30.2-system-design/02-case-studies/30.2.2.23-typeahead-autocomplete.md",
    "30-architecture/30.2-system-design/02-case-studies/REVISION.md"
   ],
@@ -7528,6 +7632,9 @@
   ],
   "https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing": [
    "10-frontend/10.1-javascript/03-async-concurrency/10.1.3.01-event-loop.md"
+  ],
+  "https://web.dev/articles/bfcache": [
+   "10-frontend/10.0-foundations/10.0.04-document-lifecycle.md"
   ],
   "https://web.dev/articles/cls": [
    "50-quality/50.3-performance-monitoring/01-core-metrics/50.3.1.01-core-web-vitals.md"
@@ -8705,6 +8812,7 @@
    "20-backend/20.4-database/02-querying-and-optimization/20.4.2.01-indexes.md"
   ],
   "https://www.postgresql.org/docs/current/transaction-iso.html": [
+   "10-frontend/10.0-foundations/10.0.10-concurrent-updates.md",
    "20-backend/20.4-database/01-postgresql-foundations/20.4.1.03-mvcc.md",
    "20-backend/20.4-database/01-postgresql-foundations/20.4.1.04-nosql-vs-sql.md",
    "20-backend/20.4-database/03-transactions-and-replication/20.4.3.01-transactions.md",
@@ -8909,15 +9017,27 @@
    "30-architecture/30.2-system-design/01-theory/30.2.1.22-dns-and-name-resolution.md",
    "40-platform/40.10-cdn/40.10.02-multi-cdn-traffic-steering.md"
   ],
+  "https://www.rfc-editor.org/rfc/rfc1812.html": [
+   "10-frontend/10.0-foundations/10.0.02-internet-routing.md"
+  ],
   "https://www.rfc-editor.org/rfc/rfc2308.html": [
    "30-architecture/30.2-system-design/01-theory/30.2.1.22-dns-and-name-resolution.md",
    "30-architecture/30.2-system-design/01-theory/REVISION.md"
   ],
+  "https://www.rfc-editor.org/rfc/rfc3022.html": [
+   "10-frontend/10.0-foundations/10.0.02-internet-routing.md"
+  ],
   "https://www.rfc-editor.org/rfc/rfc3986.html#section-6.2.3": [
    "30-architecture/30.2-system-design/02-case-studies/30.2.2.14-web-crawler.md"
   ],
+  "https://www.rfc-editor.org/rfc/rfc4271.html": [
+   "10-frontend/10.0-foundations/10.0.02-internet-routing.md"
+  ],
   "https://www.rfc-editor.org/rfc/rfc4786.html": [
    "30-architecture/30.2-system-design/01-theory/30.2.1.20-multi-region-deployment.md"
+  ],
+  "https://www.rfc-editor.org/rfc/rfc4861.html": [
+   "10-frontend/10.0-foundations/10.0.02-internet-routing.md"
   ],
   "https://www.rfc-editor.org/rfc/rfc5246": [
    "30-architecture/30.2-system-design/01-theory/30.2.1.23-tls-https-and-certificates.md"
@@ -8928,6 +9048,9 @@
   "https://www.rfc-editor.org/rfc/rfc5681.html": [
    "30-architecture/30.2-system-design/01-theory/30.2.1.21-tcp-udp-transport-fundamentals.md",
    "30-architecture/30.2-system-design/01-theory/REVISION.md"
+  ],
+  "https://www.rfc-editor.org/rfc/rfc5737.html": [
+   "10-frontend/10.0-foundations/10.0.02-internet-routing.md"
   ],
   "https://www.rfc-editor.org/rfc/rfc5861.html": [
    "30-architecture/30.3-infra-patterns/04-data-at-scale/30.3.4.03-cdn-architecture.md",
@@ -8972,6 +9095,12 @@
   "https://www.rfc-editor.org/rfc/rfc7858.html": [
    "30-architecture/30.2-system-design/01-theory/30.2.1.22-dns-and-name-resolution.md"
   ],
+  "https://www.rfc-editor.org/rfc/rfc8200.html": [
+   "10-frontend/10.0-foundations/10.0.02-internet-routing.md"
+  ],
+  "https://www.rfc-editor.org/rfc/rfc8201.html": [
+   "10-frontend/10.0-foundations/10.0.02-internet-routing.md"
+  ],
   "https://www.rfc-editor.org/rfc/rfc8216.html": [
    "30-architecture/30.2-system-design/02-case-studies/30.2.2.17-youtube.md"
   ],
@@ -8980,6 +9109,9 @@
   ],
   "https://www.rfc-editor.org/rfc/rfc8259": [
    "20-backend/20.3-rest-apis/03-payloads-errors-integration/20.3.3.06-serialization-and-wire-formats.md"
+  ],
+  "https://www.rfc-editor.org/rfc/rfc826.html": [
+   "10-frontend/10.0-foundations/10.0.02-internet-routing.md"
   ],
   "https://www.rfc-editor.org/rfc/rfc8441.html": [
    "60-realtime/60.1-websockets/01-transports/60.1.1.01-websockets-overview.md",
@@ -9036,6 +9168,7 @@
    "30-architecture/30.2-system-design/02-case-studies/30.2.2.01-url-shortener.md"
   ],
   "https://www.rfc-editor.org/rfc/rfc9110.html": [
+   "10-frontend/10.0-foundations/10.0.03-http-exchange.md",
    "20-backend/20.3-rest-apis/01-design-and-contract/20.3.1.02-rest-principles.md",
    "20-backend/20.3-rest-apis/02-http-mechanics/20.3.2.01-http-methods.md",
    "20-backend/20.3-rest-apis/02-http-mechanics/20.3.2.02-status-codes.md",
@@ -9057,6 +9190,7 @@
    "30-architecture/30.2-system-design/01-theory/REVISION.md"
   ],
   "https://www.rfc-editor.org/rfc/rfc9111.html": [
+   "10-frontend/10.0-foundations/10.0.03-http-exchange.md",
    "30-architecture/30.3-infra-patterns/04-data-at-scale/30.3.4.03-cdn-architecture.md",
    "30-architecture/30.3-infra-patterns/04-data-at-scale/REVISION.md",
    "40-platform/40.10-cdn/40.10.01-cdn-architecture.md"
@@ -9199,6 +9333,9 @@
   "https://www.snke.com/": [
    "80-lanes-abroad-full-stack/80.23-german-companies-database.md",
    "80-lanes-abroad-full-stack/80.32-company-prep-sheets.md"
+  ],
+  "https://www.sqlite.org/lang_transaction.html": [
+   "20-backend/20.9-message-brokers/20.9.03-event-driven-patterns.md"
   ],
   "https://www.standardwebhooks.com/": [
    "20-backend/20.3-rest-apis/03-payloads-errors-integration/20.3.3.05-webhooks.md"

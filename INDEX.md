@@ -1,17 +1,17 @@
 # Senior Full Stack Interview Bible — Index
 
-> **Study time:** ≈ 93 h 46 m of reading (680 files, ~8 min average).
-> **Start here: [ROADMAP.md](ROADMAP.md) — the canonical study path with phases, checkpoints, and weekly schedule.**
+> **Study time:** ≈ 95 h 2 m of reading (693 files, ~8 min average).
+> **Start with [the browser and the internet](10-frontend/10.0-foundations/10.0.01-open-a-web-page.md), then [follow the engineering path](ROADMAP.md#learn-full-stack-engineering) from a first program to operating a service.**
 >
-> **Pick your lane after the shared strategy.** The bible is organized into **2 interview lanes** (`80-lanes-abroad-full-stack`, `81-lanes-indian-sde-faang`) that draw from **7 shared study stacks** — plus the [00-strategy](00-strategy/INDEX.md) **strategy folder** everyone starts with. Each lane has its own preparation strategy; the stacks are the technical material both lanes share.
+> For interviews, [shared strategy](00-strategy/INDEX.md) and the technical stacks support two lanes. Pick the lane matching the work you expect to be assessed on.
 >
-> **Folders are numbered for the recommended study order.** `00-` contains shared interview strategy. The shared stacks run from `10-` frontend through `70-` interview toolkit in study order. `80-` and `81-` are the two lanes.
+> The numbered folders organize the library by subject. The roadmap puts the relevant chapters in learning order and gives each stage an observable result.
 
 [![Lanes](https://img.shields.io/badge/lanes-2-blue)](lanes/INDEX.md)
 [![Stacks](https://img.shields.io/badge/stacks-7-green)](#the-7-study-stacks-numbered-for-study-order)
-[![Files](https://img.shields.io/badge/files-996-orange)](#the-7-study-stacks-numbered-for-study-order)
+[![Files](https://img.shields.io/badge/files-1010-orange)](#the-7-study-stacks-numbered-for-study-order)
 [![Design Patterns](https://img.shields.io/badge/GoF%20Coverage-23%2F23-success)](30-architecture/30.1-design-patterns/INDEX.md)
-[![Last Updated](https://img.shields.io/badge/last%20updated-December%202026-purple)](#)
+[![Last Updated](https://img.shields.io/badge/last%20updated-January%202027-purple)](#)
 
 ---
 
@@ -19,7 +19,7 @@
 
 ## Pick Your Lane
 
-**Everyone starts with the [00-strategy](00-strategy/INDEX.md) strategy folder** — communication, resume, Situation, Task, Action, Result (STAR), Human Resources (HR) questions — it is shared by both lanes, not a lane itself. Then pick one of the two lanes:
+Use [interview strategy](00-strategy/INDEX.md) for communication, resumes, Situation, Task, Action, Result (STAR) stories and Human Resources (HR) questions. Then choose an interview lane.
 
 | Lane | Folder | Preparation need | Practice |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------- |
@@ -37,9 +37,9 @@ The technical material is grouped by **what you're studying**, not by which inte
 ### Study order cheat sheet
 
 | Order | Folder | Topic | Time | When |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | --------- | ------------------------------------- |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------- | ------------------------------------- |
 | 1 | [00-strategy](00-strategy/INDEX.md) | Interview strategy (resume, STAR, communication) | 1-2 days | **Always** |
-| 2 | [10-frontend](10-frontend/INDEX.md) | Frontend (JavaScript → TypeScript → React → Next.js) | 2-3 weeks | Prioritize when the role assesses it |
+| 2 | [10-frontend](10-frontend/INDEX.md) | Frontend (browser and internet → HTML and CSS → JavaScript → TypeScript → React → Next.js) | 2-3 weeks | Prioritize when the role assesses it |
 | 3 | [20-backend](20-backend/INDEX.md) | Backend (Node → NestJS → REST → DB → Security) | 2-3 weeks | Prioritize when the role assesses it |
 | 4 | [30-architecture](30-architecture/INDEX.md) | System design (theory and case studies) + design patterns | 1-2 weeks | Prioritize when the role assesses it |
 | 5 | [40-platform](40-platform/INDEX.md) | DevOps (Docker, CI/CD, Kubernetes) | 1 week | Prioritize when the role assesses it |
@@ -53,7 +53,7 @@ These are sample scheduling blocks, not readiness estimates. Use [ROADMAP checkp
 
 ---
 
-### 00-strategy — Interview strategy (everyone starts here)
+### 00-strategy — Interview strategy
 
 > Shared across both lanes. Start with these five strategy chapters.
 
@@ -65,10 +65,11 @@ These are sample scheduling blocks, not readiness estimates. Use [ROADMAP checkp
 
 ---
 
-### 10-frontend — Frontend (150 files in 8 sub-stacks)
+### 10-frontend — Frontend (163 files in 9 sub-stacks)
 
 | Order | Sub-stack | Files | Topics |
-| ----- | ----------------------------------------------------------- | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ----- | ---------------------------------------------------------------------- | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 10.0 | [Web and computing foundations](10-frontend/10.0-foundations/INDEX.md) | 12 | Browser, internet routing, HTTP, programs, data, algorithms, operating systems, concurrency and debugging |
 | 10.1 | [JavaScript](10-frontend/10.1-javascript/INDEX.md) | 36 | Execution context, closures, prototypes, event loop, promises, `async` and `await`, cancellation, ES2024, hash tables |
 | 10.2 | [TypeScript](10-frontend/10.2-typescript/INDEX.md) | 19 | Generics, utility types, conditional types, narrowing, `satisfies` operator |
 | 10.3 | [React](10-frontend/10.3-react/INDEX.md) | 23 | Virtual DOM, Fiber, hooks (18-19), Suspense, performance, state management |
@@ -146,11 +147,11 @@ These are sample scheduling blocks, not readiness estimates. Use [ROADMAP checkp
 
 ## Recommended Study Path
 
-After you pick your lane (above), the two lanes share all 7 study stacks. They diverge in the final interview-prep phase.
+For a first pass, [build the studio service](ROADMAP.md#learn-full-stack-engineering) across subjects. For interview preparation, use the stack map below and choose depth by the assessed work.
 
 ```text
 00-strategy → Communication → Resume Tips → STAR Method → HR Questions
-10-frontend → JavaScript → TypeScript → React → Next.js → Forms → HTML/CSS fundamentals → PWA essentials (Animation and Mobile only when a target role needs them)
+10-frontend → Browser and internet → Computing foundations → HTML and CSS → JavaScript → TypeScript → React → Next.js → Forms → PWA essentials (Animation and Mobile only when a target role needs them)
 20-backend → Node.js → NestJS → REST APIs → Database → Auth & Security track → Microservices & Distributed Patterns → GraphQL → Caching → Message Brokers → AI Engineering (Java deferred unless a target role requires it)
 30-architecture → Design Patterns (Foundations → Creational → Structural → Behavioral → Architectural → Interview Prep) → System Design (01-theory: CAP, sharding, caching, queues, ... → 02-case-studies: URL shortener, Uber, Netflix, ...)
 40-platform → Docker → Kubernetes → CI/CD → Observability → Build Tools → Git Advanced → Serverless & Edge → Monorepo → Twelve-Factor → CDN & Edge → Reverse Proxy → IaC & Terraform
@@ -163,7 +164,7 @@ projects → Docita architecture deep-dives, interview defense
 
 **For algorithmic assessments:** prioritize fresh problems from the coding-pattern stages, then explain correctness, complexity, and edge cases.
 
-**For practical full-stack assessments:** prioritize an implemented feature, tests, design defense, and supported project stories. Add algorithm practice to the depth the confirmed assessment requires.
+**For practical full-stack assessments**, try a [senior backend coding round](70-interview-toolkit/INDEX.md#senior-backend-coding-rounds). Implement a feature, test a failure and defend your decisions. Prepare supported project stories and add algorithm practice to the depth the confirmed assessment requires.
 
 ---
 
@@ -171,7 +172,7 @@ projects → Docita architecture deep-dives, interview defense
 
 | Stack | Depends on | Used by |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------- |
-| [00-strategy](00-strategy/INDEX.md) | — | Both lanes (everyone starts here) |
+| [00-strategy](00-strategy/INDEX.md) | — | Interview preparation for both lanes |
 | [10-frontend](10-frontend/INDEX.md) | — | Both lanes |
 | [20-backend](20-backend/INDEX.md) | — | Both lanes |
 | [30-architecture](30-architecture/INDEX.md) | — | Both lanes |
@@ -196,7 +197,7 @@ projects → Docita architecture deep-dives, interview defense
 **Stacks (in study order):**
 
 - **00-strategy** — [Find Startup Roles](00-strategy/00.05-find-startup-roles.md) · [Communication](00-strategy/00.01-communication.md) · [Resume Tips](00-strategy/00.02-resume-tips.md) · [STAR Method](00-strategy/00.03-star-method.md) · [HR Questions](00-strategy/00.04-hr-questions.md)
-- **10-frontend** — [JavaScript](10-frontend/10.1-javascript/INDEX.md) · [TypeScript](10-frontend/10.2-typescript/INDEX.md) · [React](10-frontend/10.3-react/INDEX.md) · [Next.js](10-frontend/10.4-next.js/INDEX.md) · [Form Handling](10-frontend/10.5-form-handling/INDEX.md) · [Animation](10-frontend/10.6-animation/INDEX.md) · [HTML/CSS & PWA](10-frontend/10.7-html-css/INDEX.md) · [Mobile & Cross-Platform](10-frontend/10.8-mobile/INDEX.md)
+- **10-frontend** — [Web and computing foundations](10-frontend/10.0-foundations/INDEX.md) · [JavaScript](10-frontend/10.1-javascript/INDEX.md) · [TypeScript](10-frontend/10.2-typescript/INDEX.md) · [React](10-frontend/10.3-react/INDEX.md) · [Next.js](10-frontend/10.4-next.js/INDEX.md) · [Form Handling](10-frontend/10.5-form-handling/INDEX.md) · [Animation](10-frontend/10.6-animation/INDEX.md) · [HTML/CSS & PWA](10-frontend/10.7-html-css/INDEX.md) · [Mobile & Cross-Platform](10-frontend/10.8-mobile/INDEX.md)
 - **20-backend** — [Node.js](20-backend/20.1-node.js/INDEX.md) · [NestJS](20-backend/20.2-nestjs/INDEX.md) · [REST APIs](20-backend/20.3-rest-apis/INDEX.md) · [Database](20-backend/20.4-database/INDEX.md) · [Auth & Security](20-backend/20.5-security/INDEX.md) · [Microservices & Distributed Patterns](20-backend/20.6-microservices/INDEX.md) · [GraphQL](20-backend/20.7-graphql/INDEX.md) · [Caching](20-backend/20.8-caching/INDEX.md) · [Message Brokers](20-backend/20.9-message-brokers/INDEX.md) · [AI Engineering](20-backend/20.12-ai-engineering/INDEX.md) · [Java](20-backend/20.13-java/INDEX.md)
 - **30-architecture** — [Design Patterns](30-architecture/30.1-design-patterns/INDEX.md) (categorized: [Foundations](30-architecture/30.1-design-patterns/01-foundations/INDEX.md) · [Creational](30-architecture/30.1-design-patterns/02-creational/INDEX.md) · [Structural](30-architecture/30.1-design-patterns/03-structural/INDEX.md) · [Behavioral](30-architecture/30.1-design-patterns/04-behavioral/INDEX.md) · [Architectural](30-architecture/30.1-design-patterns/05-architectural/INDEX.md) · [Interview Prep](30-architecture/30.1-design-patterns/06-interview-prep/INDEX.md)) · [System Design](30-architecture/30.2-system-design/INDEX.md) · [Infrastructure Patterns](30-architecture/30.3-infra-patterns/INDEX.md)
 - **40-platform** — [Docker](40-platform/40.1-docker/INDEX.md) · [Kubernetes](40-platform/40.2-kubernetes/INDEX.md) · [CI/CD](40-platform/40.3-ci-cd/INDEX.md) · [Observability](40-platform/40.4-observability/INDEX.md) · [Build Tools](40-platform/40.5-build-tools/INDEX.md) · [Git Advanced](40-platform/40.6-git-advanced/INDEX.md) · [Serverless & Edge](40-platform/40.7-serverless-edge/INDEX.md) · [Monorepo](40-platform/40.8-monorepo/INDEX.md) · [Twelve-Factor](40-platform/40.9-twelve-factor/INDEX.md) · [CDN & Edge](40-platform/40.10-cdn/INDEX.md) · [Reverse Proxy](40-platform/40.11-reverse-proxy/INDEX.md) · [IaC & Terraform](40-platform/40.12-iac/INDEX.md)
@@ -206,4 +207,4 @@ projects → Docita architecture deep-dives, interview defense
 
 ---
 
-*Last updated: December 2026 — 996 files, 166K lines, 0 broken links — folders numbered for study order. The collection includes learning chapters, indexes, revision companions, interview banks and runnable examples. Every large stack is organized into numbered category subfolders; the auth track covers passkeys and Security Assertion Markup Language (SAML); sequences are contiguous inside each stack folder. The 80.x lane numbering intentionally leaves room for project-preparation chapters.*
+*Updated January 2027 — 1010 files, 167K lines, 0 broken links — folders numbered for study order. The collection includes learning chapters, indexes, revision companions, interview banks and runnable examples. Every large stack is organized into numbered category subfolders; the auth track covers passkeys and Security Assertion Markup Language (SAML); sequences are contiguous inside each stack folder. The 80.x lane numbering intentionally leaves room for project-preparation chapters.*

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekend studio hours · First request lab</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #edf2fa; color: #132952; font: 1.1rem/1.5 system-ui,sans-serif }
+    main { margin: auto; max-width: 66rem; padding: clamp(1rem,5vw,4rem) }
+    h1, h2, p { margin: 0 0 1rem }
+    h1 { font: bold clamp(2.3rem,6vw,4.5rem)/1.04 Georgia,serif; letter-spacing: -.04em; max-width: 15ch }
+    h2 { font-size: 1.25rem }
+    header p, dt { font: bold .85rem/1.6 ui-monospace,monospace; letter-spacing: .06em; text-transform: uppercase }
+    header p, a { color: #2548b2; text-underline-offset: .2em }
+    a, button, label { display: inline-flex; align-items: center; min-height: 2.75rem; gap: .5rem }
+    button { background: #2548b2; color: white; font: inherit; border: 0; padding: .45rem 1rem; border-radius: .5rem; cursor: pointer }
+    button:hover { background: #142d78 }
+    select, input { font: inherit; accent-color: #2548b2 }
+    input { width: 1.2rem; height: 1.2rem }
+    select { color: inherit; background: white; padding: .5rem; border-radius: .5rem }
+    form, li { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem }
+    :focus-visible { outline: 3px solid #aa4900; outline-offset: 4px }
+    article { display: grid; grid-template-columns: 1.25fr 1fr; margin: 1rem 0 2rem; border-radius: 1.25rem; overflow: hidden; box-shadow: 0 .7rem 2rem #13295212 }
+    section, aside { padding: clamp(1rem,3vw,2rem); min-width: 0; background: white }
+    aside { background: #cbf4e8; border-left: 2px dashed #639790 }
+    ul, dl { padding: 0; margin: 0 }
+    li { justify-content: space-between; padding: .65rem 0; border-top: 1px solid #c8d4e6 }
+    time { font: bold 1.25rem ui-monospace,monospace }
+    dd { font: 1rem/1.4 ui-monospace,monospace; margin: .2rem 0 1.3rem; overflow-wrap: anywhere }
+    #times { margin-top: 1.5rem }
+    #status { margin: .75rem 0 }
+    .available { color: #116148; font-weight: bold }
+    [hidden] { display: none }
+    @media (max-width: 46rem) {
+      article { grid-template-columns: minmax(0,1fr) }
+      aside { border: 0; border-top: 2px dashed #639790 }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p>First request lab &nbsp; / &nbsp; Fictional schedule</p>
+    <h1>Weekend studio hours</h1>
+    <a href="#times">Jump to times</a>
+  </header>
+  <article>
+    <section aria-label="Choose a session">
+      <form method="get" action="#times">
+        <label>Day <select name="day" id="day">
+          <option value="sat">Saturday</option>
+          <option value="sun">Sunday</option>
+        </select></label>
+        <button>Show times</button>
+      </form>
+      <h2 id="times" tabindex="-1">Studio times</h2>
+      <label><input type="checkbox" id="filter" disabled> Only show open times</label>
+      <p id="status" role="status"></p>
+      <ul id="slots"></ul>
+      <noscript>Enable JavaScript to read the schedule and compare the two requests.</noscript>
+    </section>
+    <aside aria-label="Request details">
+      <h2>Follow the address</h2>
+      <dl>
+        <dt>Document path and query</dt><dd id="target">—</dd>
+        <dt>Fragment in this tab</dt><dd id="fragment">None</dd>
+        <dt>Schedule requested</dt><dd id="data">—</dd>
+      </dl>
+      <p>Compare these values with the Network panel in your browser. This page computes the paths from its address.</p>
+    </aside>
+  </article>
+  <h2>Which action needs the network?</h2>
+  <p>Open developer tools, select Network and reload. Try the jump link, switch days and press Show times, then toggle the checkbox. Look for a new document, a data request or a change on screen alone.</p>
+</main>
+<script type="module">
+  import { mountStudio } from "./desk.mjs";
+  await mountStudio(window);
+</script>
+</body>
+</html>

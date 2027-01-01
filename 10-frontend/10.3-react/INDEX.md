@@ -1,6 +1,6 @@
 # React — Index
 
-> **Study time:** ≈ 3 h 34 m of reading (28 files, ~8 min average).
+> **Study time:** ≈ 3 h 35 m of reading (28 files, ~8 min average).
 > **28 files** — React internals from Virtual DOM to Fiber, hooks, patterns, custom hooks, portals, compound components, external stores, server-state ownership with TanStack Query, React Router data routers, React 18 and 19 concurrent APIs, performance, state management, and interview questions.
 
 [![Files](https://img.shields.io/badge/files-28-blue)](../../INDEX.md)
@@ -46,7 +46,7 @@ Understand how React turns updates into committed UI, and how identity, scheduli
 | 02 | [Fiber](01-react-internals/10.3.1.02-fiber.md) | Twin `current` and `workInProgress` trees, begin and complete traversal, lanes, and cooperative yielding | Important | Important | 6 min |
 | 03 | [Reconciliation](01-react-internals/10.3.1.03-reconciliation.md) | Type, position, and `key` identity, conditional slots, deliberate resets, and fiber bailout | Essential | Foundational | 5 min |
 | 04 | [Rendering](01-react-internals/10.3.1.04-rendering.md) | Render, commit, and browser paint, React 18+ batching, `Object.is` bailout, hydration, and `flushSync` | Essential | Foundational | 5 min |
-| 05 | [Lifecycle](01-react-internals/10.3.1.05-lifecycle.md) | Effect start-and-stop cycles, `AbortController` + `ignore` guards, bottom-up timing, and React 19 ref cleanups | Essential | Foundational | 5 min |
+| 05 | [Lifecycle](01-react-internals/10.3.1.05-lifecycle.md) | Effect cleanup, keyed profile changes, cancellation, late replies, layout timing and React 19 ref cleanup | Essential | Foundational | 6 min |
 
 **Read order:** Virtual DOM → Fiber → Reconciliation → Rendering → Lifecycle.
 

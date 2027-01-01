@@ -346,22 +346,28 @@ echo ""
 # broken to fire on everything cannot pass either). Closes the gap gates
 # 15-17 leave: they watch wiring, the fence reader, and the fixers — not
 # whether detection itself still works.
-echo "18/34 test_gates.py + test_read_time.py — gates and generated study-time text"
-echo "     python3 scripts/test_gates.py && python3 scripts/test_read_time.py"
+echo "18/34 test_gates.py + test_read_time.py — gates, site behavior and examples"
 echo "------------------------------------------------------------"
 # The meta-gate plants each sandboxable gate's canonical defect in a temp
 # tree and asserts both the fire and clean sides. Reading-time tests pin the
-# generated singular/plural grammar; the site tests keep the main reading UI
-# and roadmap return links covered alongside the corpus gates.
-if python3 scripts/test_gates.py > /dev/null 2>&1 && python3 scripts/test_read_time.py > /dev/null 2>&1 && python3 scripts/test_senior_coverage.py > /dev/null 2>&1 && python3 scripts/test_curriculum_examples.py > /dev/null 2>&1 && node --test assets/read-aloud.test.cjs assets/study-state.test.cjs scripts/roadmap-return.test.cjs examples/refund-replay/replay.test.mjs > /dev/null 2>&1; then
+# generated singular/plural grammar. Run the same Node tests on both paths.
+node_tests=(
+    assets/read-aloud.test.cjs
+    assets/study-state.test.cjs
+    scripts/roadmap-return.test.cjs
+    examples/refund-replay/replay.test.mjs
+    examples/ordered-worker/worker.test.mjs
+    examples/first-request/desk.test.mjs
+)
+if python3 scripts/test_gates.py > /dev/null 2>&1 && python3 scripts/test_read_time.py > /dev/null 2>&1 && python3 scripts/test_senior_coverage.py > /dev/null 2>&1 && python3 scripts/test_curriculum_examples.py > /dev/null 2>&1 && node --test "${node_tests[@]}" > /dev/null 2>&1; then
     echo "  PASS"
 else
     python3 scripts/test_gates.py | tail -10
     python3 scripts/test_read_time.py | tail -10
     python3 scripts/test_senior_coverage.py | tail -10
     python3 scripts/test_curriculum_examples.py | tail -10
-    node --test assets/read-aloud.test.cjs assets/study-state.test.cjs scripts/roadmap-return.test.cjs examples/refund-replay/replay.test.mjs | tail -10
-    echo "  FAIL — a gate no longer detects its canonical defect"
+    node --test "${node_tests[@]}" | tail -30
+    echo "  FAIL — gate, site or example regression"
     FAIL=1
 fi
 

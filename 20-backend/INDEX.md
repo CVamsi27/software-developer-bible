@@ -1,6 +1,6 @@
 # Backend Stack
 
-> **Study time:** ≈ 25 h 17 m of reading (181 files, ~8 min average).
+> **Study time:** ≈ 25 h 30 m of reading (181 files, ~8 min average).
 > **Node.js, NestJS, REST, GraphQL, Database, Auth & Security, Microservices, AI Engineering, Java** — shared by both the [indian-sde-faang lane (repository)](https://github.com/CVamsi27/software-developer-bible/blob/main/81-lanes-indian-sde-faang/INDEX.md) and the [abroad-full-stack lane](../80-lanes-abroad-full-stack/INDEX.md).
 >
 > 181 files across 11 sub-stacks, organized by what you need to know in what order.
@@ -30,7 +30,7 @@ This stack is the canonical reference. Each sub-stack has its own INDEX with det
 ## The 11 Sub-Stacks (in study order)
 
 | Order | Sub-stack | Files | Topics |
-| ----: | ------------------------------------------------------------------- | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ----: | ------------------------------------------------------------------- | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1 | [Node.js](20.1-node.js/INDEX.md) | 15 | Event loop, streams, clustering, web streams, child processes, test runner |
 | 2 | [NestJS](20.2-nestjs/INDEX.md) | 19 | Modules, DI, guards, pipes, interceptors, CQRS, microservices |
 | 3 | [REST APIs](20.3-rest-apis/INDEX.md) | 21 | HTTP methods, status codes, versioning, pagination, rate limiting, RFC 9457 problem details, webhooks, HTTP caching, maturity model |
@@ -38,8 +38,8 @@ This stack is the canonical reference. Each sub-stack has its own INDEX with det
 | 5 | [Auth & Security](20.5-security/INDEX.md) | 21 | [auth track](20.5-security/01-auth/INDEX.md): fundamentals → sessions → JWT → OAuth → RBAC and ABAC · attacks (XSS, CSRF, SQLi) · hardening (CSP, STRIDE, secrets) · API Top 10 |
 | 6 | [Microservices & Distributed Patterns](20.6-microservices/INDEX.md) | 19 | Service discovery, gateway, saga, circuit breaker, event sourcing and CQRS, Kafka and RabbitMQ, gRPC streaming, service mesh, event-driven architecture |
 | 7 | [GraphQL](20.7-graphql/INDEX.md) | 9 | Schema design, queries and mutations, Apollo Server, performance, security |
-| 8 | [Caching](20.8-caching/INDEX.md) | 4 | Cache patterns, invalidation, stampede prevention, Redis fundamentals + advanced patterns |
-| 9 | [Message Brokers](20.9-message-brokers/INDEX.md) | 4 | Kafka vs RabbitMQ models, delivery semantics, acks and ISR durability, consumer groups & rebalances, lag SLI, envelopes and schema evolution, DLQs, transactional outbox |
+| 8 | [Caching](20.8-caching/INDEX.md) | 4 | Cache patterns, invalidation, [singleflight from scratch](20.8-caching/20.8.01-caching-deep-dive.md#singleflight-from-scratch-in-go), Redis fundamentals and advanced patterns |
+| 9 | [Message Brokers](20.9-message-brokers/INDEX.md) | 4 | Kafka and RabbitMQ delivery, durability, rebalances, lag, schema evolution, dead letters, outbox and [ordered worker coding rounds](20.9-message-brokers/20.9.04-interview-questions.md#senior-coding-rounds) |
 | 10 | [AI Engineering](20.12-ai-engineering/INDEX.md) | 7 | LLM app architecture (RAG, streaming, and structured output), prompts & evals, safety & cost governance |
 | 11 | [Java](20.13-java/INDEX.md) | 6 | Language fundamentals, OOP & SOLID, concurrency, JUnit and Mockito testing, Spring Boot, interview Q&A |
 

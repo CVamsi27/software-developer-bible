@@ -1,14 +1,14 @@
 # Frontend Stack
 
-> **Study time:** ≈ 21 h 31 m of reading (150 files, ~9 min average).
-> **JavaScript, TypeScript, React, Next.js, Form Handling, Animation, HTML/CSS & PWA, Mobile** — the frontend foundation for the [abroad-full-stack lane](../80-lanes-abroad-full-stack/INDEX.md).
+> **Study time:** ≈ 22 h 34 m of reading (163 files, ~8 min average).
+> **Begin with [what a browser does](10.0-foundations/10.0.01-open-a-web-page.md).** Follow the [full engineering path](../ROADMAP.md#learn-full-stack-engineering) for the order in which to use these chapters.
 >
-> 150 files across 8 sub-stacks, organized by what you need to know in what order.
+> 163 files across 9 sub-stacks, organized by what you need to know in what order.
 
 **Real-world anchor:** category anchor tables link available [Docita evidence](https://github.com/CVamsi27/docita) and identify topics without a direct implementation. Read those gaps before claiming production experience.
 
-[![Files](https://img.shields.io/badge/files-150-blue)](../INDEX.md)
-[![Sub-stacks](https://img.shields.io/badge/sub--stacks-8-green)](#the-8-sub-stacks-in-study-order)
+[![Files](https://img.shields.io/badge/files-163-blue)](../INDEX.md)
+[![Sub-stacks](https://img.shields.io/badge/sub--stacks-9-green)](#frontend-subjects)
 [![Status](https://img.shields.io/badge/status-complete-brightgreen)](#)
 
 ---
@@ -21,10 +21,11 @@ The category indexes below guide each mechanism in study order. Their source-lin
 
 ---
 
-## The 8 Sub-Stacks (in study order)
+## Frontend subjects
 
-| Order | Sub-stack | Chapters | Categories | Topics |
-| ----: | ----------------------------------------------- | -------: | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Order | Sub-stack | Files | Categories | Topics |
+| ----: | ---------------------------------------------------------- | -------: | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 | [Web and computing foundations](10.0-foundations/INDEX.md) | 12 | — | Start in a browser. Trace a request, write a program and follow it through memory, storage and concurrent updates. |
 | 1 | [JavaScript](10.1-javascript/INDEX.md) | 36 | 6 categories | [Execution & Scope](10.1-javascript/01-execution-and-scope/INDEX.md), [Objects, Prototypes, and `this`](10.1-javascript/02-objects-prototypes-this/INDEX.md), [Async & Concurrency](10.1-javascript/03-async-concurrency/INDEX.md), [Memory & Data](10.1-javascript/04-memory-and-data/INDEX.md), [Functional Patterns](10.1-javascript/05-functional-patterns/INDEX.md), [Modern JS](10.1-javascript/06-modern-and-interview/INDEX.md) |
 | 2 | [TypeScript](10.2-typescript/INDEX.md) | 19 | 5 categories | [Foundations](10.2-typescript/01-foundations/INDEX.md), [Generics & Inference](10.2-typescript/02-generics-and-inference/INDEX.md), [Type Transformations](10.2-typescript/03-type-transformations/INDEX.md), [Advanced Patterns](10.2-typescript/04-advanced-patterns/INDEX.md), [Interview Prep](10.2-typescript/05-interview-prep/INDEX.md) |
 | 3 | [React](10.3-react/INDEX.md) | 23 | 5 categories | [React Internals](10.3-react/01-react-internals/INDEX.md), [Core Hooks](10.3-react/02-core-hooks/INDEX.md), [Advanced Hooks & Patterns](10.3-react/03-advanced-hooks-and-patterns/INDEX.md), [Modern React](10.3-react/04-modern-react/INDEX.md), [Patterns & Interview Prep](10.3-react/05-patterns-and-interview/INDEX.md) |
@@ -35,6 +36,10 @@ The category indexes below guide each mechanism in study order. Their source-lin
 | 8 | [Mobile & Cross-Platform](10.8-mobile/INDEX.md) | 7 | — | React Native architecture (JSI and Fabric), Expo decision, RN vs native vs PWA matrix, deep linking and universal links, RN testing (Detox and Maestro), EAS builds, OTA updates, store release automation, interview questions |
 
 ---
+
+## Before the framework
+
+Open the [studio](../examples/first-request/index.html) on the study site and predict which interactions need a server. Work through [web and computing foundations](10.0-foundations/INDEX.md), then build the form in [HTML and CSS](10.7-html-css/INDEX.md). Check the document structure, focus order and behavior on a narrow screen before adding a framework.
 
 ## Pass 1 — make execution and data boundaries explicit
 

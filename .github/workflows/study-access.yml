@@ -22,7 +22,7 @@ jobs:
       - name: Study flow DOM tests
         run: |
           npm install --prefix "$RUNNER_TEMP/study-ui" --no-audit --no-fund jsdom@26.1.0
-          NODE_PATH="$RUNNER_TEMP/study-ui/node_modules" node --test assets/study-ui.test.cjs
+          NODE_PATH="$RUNNER_TEMP/study-ui/node_modules" node --test assets/study-ui.test.cjs scripts/first-request.test.cjs
 
       - name: Study access policy tests
         run: node --test functions/_lib/study-access.test.mjs

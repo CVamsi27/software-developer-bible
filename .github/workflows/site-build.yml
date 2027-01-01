@@ -27,6 +27,7 @@ on:
       - "scripts/test_rendered_links.py"
       - "search.html"
       - "index.html"
+      - "examples/first-request/**"
       - "dedicated-roadmap.html"
       - "slotledger-product.html"
       - "_data/**"
@@ -103,6 +104,9 @@ jobs:
         run: |
           python3 scripts/test_rendered_links.py
           python3 scripts/check_rendered_links.py _site
+          for asset in index.html desk.mjs sat.json sun.json; do
+            cmp "examples/first-request/$asset" "_site/examples/first-request/$asset"
+          done
 
       - name: Assert the lane trees are not in the built site
         run: |

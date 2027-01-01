@@ -73,6 +73,146 @@
       "findings": []
     },
     {
+      "path": "10-frontend/10.0-foundations/10.0.01-open-a-web-page.md",
+      "sha256": "ba90d21f439d7042a9e1d208d2d7e71d9100ceeda862a0df5524957a0adac634",
+      "status": "reviewed",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
+      "fullContentRead": true,
+      "notes": "Full read of 82 lines. Two changes to Sunday hours lead into the distinction between the page, the address and the data. Verified with the loopback request log and the form test. The query arrived at the server and the fragment stayed in the simulated tab. A visible change does not establish network traffic. Reuse and script interception can change the trace.",
+      "findings": []
+    },
+    {
+      "path": "10-frontend/10.0-foundations/10.0.02-internet-routing.md",
+      "sha256": "ddb12fcc354639243223fe14badd3f10c35461bf659c1894e1845cd7061f6e09",
+      "status": "reviewed",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
+      "fullContentRead": true,
+      "notes": "Full read of 83 lines. The route out of a local network starts with a concrete destination before introducing next hops and prefixes. Checked against the linked router and IPv6 specifications. The worked transfer separates payload time from round trips. A routing decision does not fix an end-to-end route. An illustrative link rate cannot predict arrival time under congestion.",
+      "findings": []
+    },
+    {
+      "path": "10-frontend/10.0-foundations/10.0.03-http-exchange.md",
+      "sha256": "c82456b939f981b21bbb7faba5682398e0e5721eeb97d5a8b2ba67a16fedc44a",
+      "status": "reviewed",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
+      "fullContentRead": true,
+      "notes": "Full read of 94 lines. The reader can follow a normal read first and compare it with a redirect and a repeat visit. Executed the redirect and validator tests. A matching tag produced an empty 304 and a different schedule produced a 200. The lab uses simple validators. A status code cannot establish that the presented schedule is current or valid.",
+      "findings": []
+    },
+    {
+      "path": "10-frontend/10.0-foundations/10.0.04-document-lifecycle.md",
+      "sha256": "325d97253188bfa4f2458b53d4c423383cb8175336914ac7593fbcfac2982fd8",
+      "status": "reviewed",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
+      "fullContentRead": true,
+      "notes": "Full read of 75 lines. The initial response, a live row and a trip through history give concrete checkpoints for each stage. Checked against Chrome navigation and renderer documentation and MDN on document readiness. Verified the list updates with a simulated document. Document readiness does not establish schedule readiness. Back navigation can restore old availability.",
+      "findings": []
+    },
+    {
+      "path": "10-frontend/10.0-foundations/10.0.05-first-program.md",
+      "sha256": "a94be0f8601e6277a508788e1bb444a00f87bcd863ccde8080ef2056cbf16878",
+      "status": "reviewed",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
+      "fullContentRead": true,
+      "notes": "Full read of 90 lines. A record and a prediction introduce data, branches and iteration before the invariant. Executed the teaching loop with the Saturday fixture and empty input. The two available times and empty result agree with the trace. A nonempty string can pass a truth test. Structural validation does not prove a time exists on the calendar.",
+      "findings": []
+    },
+    {
+      "path": "10-frontend/10.0-foundations/10.0.06-local-development.md",
+      "sha256": "e4784d2639b7b81124891bbac2b963184fea79c3ec01a382888e36af966cc379",
+      "status": "reviewed",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
+      "fullContentRead": true,
+      "notes": "Full read of 90 lines. The progression from an editor and working directory to a second terminal explains which change needs a restart. Executed the four Node 24.22.2 lab tests using an ephemeral loopback port. Checked the local redirect and fixture read behavior. Reloading the browser cannot install new server instructions in an existing process. Shell examples state their platform scope.",
+      "findings": []
+    },
+    {
+      "path": "10-frontend/10.0-foundations/10.0.07-data-representation.md",
+      "sha256": "13d417eea73ba96ba00f316fd8593f24f03c9a30e70992680063bc3be691c8ee",
+      "status": "reviewed",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
+      "fullContentRead": true,
+      "notes": "Full read of 82 lines. A visible name, a large identifier and a calendar choice each make the representation problem concrete. Executed the string and encoding examples under Node. Checked the composed and decomposed name lengths and the multibyte character case. A code unit count cannot predict a byte limit. A recurring local appointment also needs a policy for clock changes.",
+      "findings": []
+    },
+    {
+      "path": "10-frontend/10.0-foundations/10.0.08-algorithms-and-cost.md",
+      "sha256": "01dead41ef55222b148a5db05face3e97521145b3adbc068c29fa07ec1998ef0",
+      "status": "reviewed",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
+      "fullContentRead": true,
+      "notes": "Full read of 84 lines. Asking what work repeats makes the cost of a scan or an index visible before describing growth rates. Executed the first-repeat example for a repeated value and a distinct sequence. Recomputed the pair count for 1,024 inputs. An index trades setup and space for future lookups. A growth bound cannot supply wall-clock latency.",
+      "findings": []
+    },
+    {
+      "path": "10-frontend/10.0-foundations/10.0.09-operating-system.md",
+      "sha256": "cde10966032ffb1b636f62f09a054a8f0825ea4781d9a469813b9bc1b8a0ff2f",
+      "status": "reviewed",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
+      "fullContentRead": true,
+      "notes": "Full read of 82 lines. A request moving through a process gives threads, memory mappings and descriptors distinct jobs. Checked against the referenced operating systems text and system call documentation. Compared the request path with the actual synchronous fixture read. A write returning does not by itself promise durable storage. The local synchronous read also limits concurrent work.",
+      "findings": []
+    },
+    {
+      "path": "10-frontend/10.0-foundations/10.0.10-concurrent-updates.md",
+      "sha256": "cf8ee50939673bc4da941824e19bfa736e894c73b0f59745c3ea851bd1b3ad77",
+      "status": "reviewed",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
+      "fullContentRead": true,
+      "notes": "Full read of 104 lines. Two buyers get a confirmation even when the remaining count looks correct. That result motivates the storage predicate. Executed the JavaScript race and the SQL with two independent PostgreSQL sessions. Verified a waiting claim after both commit and rollback. A single-row transaction cannot cover mail delivery or settle a lost reply without a retry identity.",
+      "findings": []
+    },
+    {
+      "path": "10-frontend/10.0-foundations/10.0.11-debug-a-request.md",
+      "sha256": "ce72b1236234ea8b1af1cd57d08bf225e29e25c1c836e54021547f60f016f22d",
+      "status": "reviewed",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
+      "fullContentRead": true,
+      "notes": "Full read of 84 lines. The missing Sunday schedule becomes a reproducible investigation before the discussion of production impact. Verified with the studio UI tests for zero rows, a string in a Boolean field and a failed HTTP response. Checked the overlapping intervals separately. The synthetic waterfall cannot establish an actual production bottleneck. Recovery must be verified from the user's action.",
+      "findings": []
+    },
+    {
+      "path": "10-frontend/10.0-foundations/10.0.12-interview-questions.md",
+      "sha256": "924163970401ad704112cc2b8d9867ef439cba3455148f9c465df01146d09ebe",
+      "status": "reviewed",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
+      "fullContentRead": true,
+      "notes": "Full read of 159 lines. The questions progress from visible browser behavior to partial failures and deciding what evidence would change a diagnosis. Checked against the studio tests, the SQL outcomes and the linked foundations lessons. Confirmed the numbered cases run through Q30. A rehearsed answer does not establish competence. The final case asks for transfer under a different constraint.",
+      "findings": []
+    },
+    {
+      "path": "10-frontend/10.0-foundations/INDEX.md",
+      "sha256": "9d7f05ae7a58925e1c8ceb8b94d701118c94f7661accce47d62e3ffb86676039",
+      "status": "reviewed",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
+      "fullContentRead": true,
+      "notes": "Full read of 54 lines. Three stages move from an observed request to writing programs and explaining failures. Each lesson names an observable milestone. Verified with the generated reading estimates, the topic priority table and direct links to the eleven lessons, revision and practice. The read-only lab cannot take a real booking. Later milestones ask the learner to add writes.",
+      "findings": []
+    },
+    {
+      "path": "10-frontend/10.0-foundations/REVISION.md",
+      "sha256": "1919712362ed92c24b4032952b49e9c424687a668dc30e7d9798cea279bad4f2",
+      "status": "reviewed",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
+      "fullContentRead": true,
+      "notes": "Full read of 158 lines. Questions are grouped by the mechanism being recalled and lead back to the relevant lesson. Checked against all eleven source chapters and their exercises. The companion contains 22 question and answer pairs. Recall alone cannot demonstrate implementation or recovery. The closing route continues to changed constraints.",
+      "findings": []
+    },
+    {
       "path": "10-frontend/10.1-javascript/01-execution-and-scope/10.1.1.01-execution-context.md",
       "sha256": "786cc873f4fbe7efb490dedca6dcfdb0af6795c032577606d85e51b2bb6d43f7",
       "genre": "teaching",
@@ -1154,24 +1294,24 @@
     },
     {
       "path": "10-frontend/10.3-react/01-react-internals/10.3.1.05-lifecycle.md",
-      "sha256": "fdf8e952a7751f1b04278645d2b982236ca7719ed55e87e286f123f0614f8940",
+      "sha256": "4f52f4f521b40217d5d4446b8bafa5ce7a908586cdbd61de9903de565b531b02",
       "genre": "teaching",
       "status": "reviewed",
-      "notes": "Fix site-build H1 Kramdown wrap and clean 10-frontend prose slashes C1-C8 refinement (2026-11-24): Full read of 129 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and completeness.",
+      "notes": "Full read of 147 lines. Room changes motivate cleanup. A different profile then shows why previously committed data can remain even after cancellation. Executed the profile excerpt with strict TypeScript and React 19.3.1 in jsdom. Reproduced Alice persisting during Bob's load before the edit and verified reset, reordered responses, HTTP failure and an invalid name after it. Checked the official Effect and Strict Mode references. A key resets the entire subtree. Cancellation cannot clear a prior rendered result or guarantee one request.",
       "findings": [],
-      "reviewer": "root",
-      "reviewDate": "2026-11-24",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
       "fullContentRead": true
     },
     {
       "path": "10-frontend/10.3-react/01-react-internals/INDEX.md",
-      "sha256": "239ec23556329f7cf1e55a5b136ebde1b61347aa379bc0470104849bb6f1cf87",
+      "sha256": "240c1baada5456cb736267398b00fa64531a72561024b7c5a9476cf37a9c9140",
       "genre": "index",
       "status": "reviewed",
-      "notes": "Phase 3A D1-D7 rework: 10.3-react/01-react-internals C1-C8 refinement (2026-11-24): Full read of 49 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and completeness.",
+      "notes": "Full read of 49 lines. The path from element descriptions to resource cleanup makes it possible to place the profile change after identity and rendering. Checked against the revised lifecycle chapter and the generated per-chapter and group read times. Candidate source paths do not establish deployment. A retained component does not imply an unchanged resource.",
       "findings": [],
-      "reviewer": "root",
-      "reviewDate": "2026-11-24",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
       "fullContentRead": true
     },
     {
@@ -1471,12 +1611,12 @@
     },
     {
       "path": "10-frontend/10.3-react/INDEX.md",
-      "sha256": "53952b21b6a226ac350df0f1e2f7db3a609f9b726ad6d3e18c5af0da9725c940",
+      "sha256": "84d3895e9adeb5935b5830ad095b8724e20d123ea8b39c23dc4fdbd1a6956a85",
       "status": "reviewed",
-      "reviewer": "root",
-      "reviewDate": "2026-11-24",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
       "fullContentRead": true,
-      "notes": "Phase 3E D1-D7 rework: 10.3-react/05-patterns-and-interview and stack index C1-C8 refinement (2026-11-24): Full read of 145 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and completeness.",
+      "notes": "Full read of 145 lines. The role of identity and cancellation is now visible on the way from reconciliation to Hooks. Verified with the refreshed React Internals table, chapter badges and the read time generator. An estimated reading time does not include the work of forcing an out-of-order response.",
       "findings": []
     },
     {
@@ -2247,19 +2387,19 @@
     },
     {
       "path": "10-frontend/INDEX.md",
-      "sha256": "25996f6f759f9daa2fdbd80ecc2fe1207c163b42dedc14b3cece596455fe5d38",
+      "sha256": "9e96c62df9c40506d9cfb288c9884efe56067c0155ebb254f0f73da858a51c3e",
       "genre": "index",
       "status": "reviewed",
-      "notes": "Fix site-build H1 Kramdown wrap and clean 10-frontend prose slashes C1-C8 refinement (2026-11-24): Full read of 75 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and completeness.",
+      "notes": "Full read of 80 lines. The first exercise comes before JavaScript and framework work. The later applied flow follows an edit across runtime and server boundaries. Verified with disk-derived counts, generated study minutes and direct links to each frontend subject. A complete chapter list cannot replace demonstrating keyboard use, retry behavior and server validation.",
       "findings": [],
-      "reviewer": "root",
+      "reviewer": "Codex",
       "metadataReview": {
         "previousReviewedSha256": "d9be3585557aa35a4ea21326d76d961aa85644da00ae5f14dc629beef00bd691",
         "reviewDate": "2026-10-26",
         "reviewer": "root",
         "scope": "Inspected generated read-time, count and table-separator changes; tight-list blank-line normalization. Content mechanism and code unchanged."
       },
-      "reviewDate": "2026-11-24",
+      "reviewDate": "2027-01-01",
       "fullContentRead": true
     },
     {
@@ -9741,12 +9881,12 @@
     },
     {
       "path": "80-lanes-abroad-full-stack/80.29-topic-brushup-roadmap.md",
-      "sha256": "59ac488b8399e01366fef346654c09bc4d3eebc050c07affdf47c139c4b42fcc",
+      "sha256": "37204f89da770b2ce5034323ec5bbdfd54a1781f1d4c776dd6202dfe2053bb51",
       "status": "reviewed",
-      "reviewer": "root",
-      "reviewDate": "2026-11-24",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
       "fullContentRead": true,
-      "notes": "Wave 8 C1-C8 refinement (2026-11-24): Full read of 73 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and completeness.",
+      "notes": "Full read of 73 lines. The opening directs a first-time learner out of the nine-pass refresher before the diagnostic work begins. Verified with the new first-course route and the role practice links. The introduction no longer depends on a fixed corpus size. A targeted refresher cannot establish knowledge of a missing prerequisite. The reader can return to the first course.",
       "findings": []
     },
     {
@@ -10101,42 +10241,42 @@
     },
     {
       "path": "INDEX.md",
-      "sha256": "93aaa350610881657d1cd148c7830e347278ee6f70be9f3e8f102e18ca9ed60e",
+      "sha256": "90c5fc6804a45610e64142ca4486bae23afc8975d3c4d38123c4d9187cbcc07b",
       "status": "reviewed",
       "reviewer": "Codex",
       "reviewDate": "2027-01-01",
       "fullContentRead": true,
-      "notes": "Full read of 209 lines. The recalculated duration remains next to the roadmap. The practical assessment link still opens the shared senior rounds. Checked against the generated chapter catalog and study time. The read minute total agrees with the sum of chapter entries. The duration covers reading. It does not predict readiness or time spent solving the exercises.",
+      "notes": "Full read of 210 lines. An initial lesson precedes the role choice. The library directory retains its compact access to individual subjects. Verified with the count checker and the source and rendered link checks. Both frontend navigation routes include the new subject. The library directory does not imply every field or specialization is required for every role.",
       "findings": []
     },
     {
       "path": "README.md",
-      "sha256": "c123c2e1cfc75843d75dc3cd4587d328a00f5c55d0d8523cbe9328a10453f6f5",
-      "status": "reviewed",
-      "reviewer": "Codex",
-      "reviewDate": "2026-12-30",
-      "fullContentRead": true,
-      "notes": "Full read of 117 lines. A new reader sees the 36 sessions before trying the independent refund demo. Checked against the six-week project link and project setup against the session calendar. The introduction limits the booking work to fictional data.",
-      "findings": []
-    },
-    {
-      "path": "ROADMAP.md",
-      "sha256": "26c1a1d2e0d2ef74972a3d17ce13b0c88e6b2d099f596ac87f63006b39e6a7ac",
+      "sha256": "10554f18cb9ab9472d93191d7d63e551f8b934d04ce626167badc86994d00f7d",
       "status": "reviewed",
       "reviewer": "Codex",
       "reviewDate": "2027-01-01",
       "fullContentRead": true,
-      "notes": "Full read of 300 lines. The data phase introduces one implementation problem. The interview phase returns to the format with different constraints. Checked against the rendered quote round in phase 2 and the toolkit exercises in phase 6. The learner can practice a failure under changing requirements without treating a sample schedule as a hiring guarantee.",
+      "notes": "Full read of 119 lines. The opening gives someone without a development environment a first action before the longer projects. Checked against the regenerated search total, the new reading order and the working lab paths. A search result does not prove readiness. The path includes implementation and recovery evidence.",
+      "findings": []
+    },
+    {
+      "path": "ROADMAP.md",
+      "sha256": "0ad74561e17ed7d6a5a761c3acc19ae21a9b92922715de71b8fbff47af277970",
+      "status": "reviewed",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
+      "fullContentRead": true,
+      "notes": "Full read of 415 lines. A single studio service gains capabilities in order. Each change introduces a reason for the next concept, through rescheduling and team handoff. Verified with a route walk from the engineering section to all 43 shared subject indexes and all 687 indexed entries under the seven technical stacks. A local rehearsal cannot demonstrate real production impact. The path requires labeling simulations and defending a design under changed assumptions.",
       "findings": []
     },
     {
       "path": "contributing.md",
-      "sha256": "f11dd39ab9e47d1b15bd519b3efd3a50076e3c1201ad003656d1b59d826af97e",
+      "sha256": "882fae32a52e2b31b91902303297c52ab68035ce2d7aca6c4d83e43e1ae77a86",
       "status": "reviewed",
-      "reviewer": "OpenCode",
-      "reviewDate": "2026-12-30",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
       "fullContentRead": true,
-      "notes": "Full read of 948 lines accounted for by the prior full review plus a scoped review of this diff. Only the two repo-scale line-count examples changed. The restamped examples do not change the gates or failure conditions; the guide still cannot replace running verify.sh.",
+      "notes": "Full read of 949 lines. The directory example and stack notes distinguish the first engineering lesson from the shared interview strategy. Checked against the folder tree, the Core metadata on the new chapters and the generated corpus counts. A successful count restamp cannot prove that a new topic has a useful reading order or meaningful exercises.",
       "findings": []
     },
     {
@@ -10306,12 +10446,12 @@
     },
     {
       "path": "docs/api-contract.md",
-      "sha256": "7aa38bb857140ffd413111c3eaf4f979110b5f6d7021886614ee2fb7ea23bc4b",
+      "sha256": "bd659b478474fd99bbdb1e233726a4f48fb61ff526e00ed8e54f263d4e329f74",
       "status": "reviewed",
       "reviewer": "Codex",
       "reviewDate": "2027-01-01",
       "fullContentRead": true,
-      "notes": "Full read of 115 lines. The revised total stays in the response example alongside the unchanged fields and their definitions. Verified against api/index.json. Read minutes sum to 5639, and filtering the broker records by genre yields three teaching chapters. The metadata update does not change the schema or establish compatibility for a future field removal.",
+      "notes": "Full read of 115 lines. The payload sample stays aligned with the field definitions and the two example consumers. Verified with the current generated api/index.json totals for chapters, sections, categories and minutes. A correct content digest cannot establish deployment freshness or guarantee consumer compatibility.",
       "findings": [],
       "metadataReview": {
         "previousReviewedSha256": "48780da8ce4f3fd3468b51ff2f7e0654bc40de383d3d001428b95d4179abb985",
@@ -10683,22 +10823,22 @@
     },
     {
       "path": "docs/topic-importance.md",
-      "sha256": "ebbb8f010715897690652281e3ee8d3c854ec7ce466bf1acbb6eed28fbcac7a9",
+      "sha256": "3b7f813871348c172eb0aee1c0cf4b3abd56091cd3f3cd23ad56e73c2e2bef17",
       "status": "reviewed",
-      "reviewer": "root",
-      "reviewDate": "2026-11-24",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
       "fullContentRead": true,
-      "notes": "Wave 11B C1-C8 refinement (2026-11-24): Full read of 55 lines. Refined phrasing, acronym definitions, paragraph flow, formatting, and completeness.",
+      "notes": "Full read of 57 lines. A reader can start with the missing click-to-screen explanation before choosing a role-specific study queue. Checked against each new topic's metadata, badges and corresponding priority CSV record. An essential priority does not guarantee that an interview covers the subject or prescribe a fixed application date.",
       "findings": []
     },
     {
       "path": "docs/verification-gates.md",
-      "sha256": "cf10fbf3924b06bf4a91ececaf906aab2cb3652d0e16aeebaf787e5e333a9a13",
+      "sha256": "6b0e8b7e60c2e2e5b67ae82bd599864e7d5e5fc7f65c13b503112b51774ecf21",
       "status": "reviewed",
-      "reviewer": "OpenCode",
-      "reviewDate": "2026-12-30",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
       "fullContentRead": true,
-      "notes": "Full read of 137 lines accounted for by the prior full review plus a scoped review of this diff. Only the 166K-line count in gate 1 changed. The updated example does not attest to deployment or learner performance; remaining limit is unchanged.",
+      "notes": "Full read of 139 lines. The test scope now distinguishes local protocol behavior from control state and a real browser trace. Verified with the gate harness, the workflow command, the jsdom suite and live disk counts. The first-request tests use Node's loopback server. A simulated document cannot establish real navigation and timing. The lab exercises and published checks have different scopes.",
       "findings": []
     },
     {
@@ -10733,12 +10873,12 @@
     },
     {
       "path": "lanes/INDEX.md",
-      "sha256": "fe5d3b8f41b2482e81938e0d65c07169b628d17e639e2bd591826989f1344b87",
+      "sha256": "fc4cf269af1dcd992049188cd6652ca5fc7efa0eb22ece1af291d7c42b8f7541",
       "status": "reviewed",
-      "reviewer": "OpenCode",
-      "reviewDate": "2026-12-29",
+      "reviewer": "Codex",
+      "reviewDate": "2027-01-01",
       "fullContentRead": true,
-      "notes": "Full read of 37 lines accounted for by the prior full review plus a scoped review of this diff. Only the Files badge changed. The badge measures repository scope and cannot predict interview outcomes; the lane destinations are unchanged.",
+      "notes": "Full read of 37 lines. The opening distinguishes starting a course from choosing between assessment formats. Verified with the path to the first course, the generated library badge and the hosted lane destinations. A location or employer label cannot determine the interview format. Readers still need to confirm what will be assessed.",
       "findings": []
     },
     {

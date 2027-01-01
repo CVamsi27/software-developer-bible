@@ -4,6 +4,19 @@ path,role_priority,general_importance,rationale
 00-strategy/00.03-star-method.md,Essential,Important,"Accurate résumé communication, ownership stories and recruiter conversations are immediate preparation needs."
 00-strategy/00.04-hr-questions.md,Essential,Important,"Accurate résumé communication, ownership stories and recruiter conversations are immediate preparation needs."
 00-strategy/REVISION.md,Essential,Important,"Category companion inherits the highest priority of its learning chapters on each axis; begin with those concepts, not every specialist question."
+10-frontend/10.0-foundations/10.0.01-open-a-web-page.md,Essential,Foundational,"Following the address, document and separate data request underlies everyday web debugging."
+10-frontend/10.0-foundations/10.0.02-internet-routing.md,Essential,Foundational,A packet path explains why a nearby cache or one extra round trip changes latency.
+10-frontend/10.0-foundations/10.0.03-http-exchange.md,Essential,Foundational,"HTTP methods, status codes and cache validation shape nearly every web service contract."
+10-frontend/10.0-foundations/10.0.04-document-lifecycle.md,Essential,Foundational,"Browser parsing, page events and history explain when interactions and data become usable."
+10-frontend/10.0-foundations/10.0.05-first-program.md,Essential,Foundational,Functions and control flow turn a product rule into behavior you can check with a test.
+10-frontend/10.0-foundations/10.0.06-local-development.md,Essential,Foundational,Running both ends locally and inspecting changes makes a failure reproducible for a teammate.
+10-frontend/10.0-foundations/10.0.07-data-representation.md,Essential,Foundational,"Text encodings, numeric precision and time rules determine what survives a round trip."
+10-frontend/10.0-foundations/10.0.08-algorithms-and-cost.md,Essential,Foundational,Choosing a representation requires counting work across lookups and updates.
+10-frontend/10.0-foundations/10.0.09-operating-system.md,Essential,Foundational,"Processes, memory and I/O connect an application symptom to the resources it needs."
+10-frontend/10.0-foundations/10.0.10-concurrent-updates.md,Essential,Foundational,The last available place exposes how to protect shared state across overlapping operations.
+10-frontend/10.0-foundations/10.0.11-debug-a-request.md,Essential,Foundational,"Separating invalid data, an empty result and a failed request is basic production diagnosis."
+10-frontend/10.0-foundations/10.0.12-interview-questions.md,Essential,Foundational,Practice explaining visible evidence and adapting a solution when its original assumptions change.
+10-frontend/10.0-foundations/REVISION.md,Essential,Foundational,Review the complete request path from memory and explain which observations support each diagnosis.
 10-frontend/10.1-javascript/01-execution-and-scope/10.1.1.01-execution-context.md,Essential,Foundational,"Core JavaScript behavior underpins React, Node.js, debugging and coding interviews."
 10-frontend/10.1-javascript/01-execution-and-scope/10.1.1.02-scope.md,Essential,Foundational,"Core JavaScript behavior underpins React, Node.js, debugging and coding interviews."
 10-frontend/10.1-javascript/01-execution-and-scope/10.1.1.03-call-stack.md,Essential,Foundational,"Core JavaScript behavior underpins React, Node.js, debugging and coding interviews."

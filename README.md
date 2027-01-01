@@ -6,17 +6,19 @@ permalink: /README.html
 
 # Senior Full Stack Interview Bible
 
-> **A lane-first, stack-deep reference for senior full-stack engineers (5+ years of experience (YoE))** prepping for product-based companies, FAANG (Meta, Apple, Amazon, Netflix, Google) and Big Tech, and European Union (EU) mid-stage startups. Pick your lane, drill the stacks — or [search all 680 chapters](search.html) by title, section, tag, and read time.
+> Learn full-stack engineering from the first browser request through production ownership. Follow the [engineering path](ROADMAP.md#learn-full-stack-engineering), prepare for an interview or [search all 693 chapters](search.html) by title, section, tag, and read time.
 
 [![Lanes](https://img.shields.io/badge/lanes-2-blue)](lanes/INDEX.md)
 [![Stacks](https://img.shields.io/badge/stacks-7-green)](INDEX.md)
-[![Files](https://img.shields.io/badge/files-996-orange)](INDEX.md)
+[![Files](https://img.shields.io/badge/files-1010-orange)](INDEX.md)
 [![Search](https://img.shields.io/badge/search-try%20it-blueviolet)](search.html)
 [![API](https://img.shields.io/badge/corpus%20API-json-informational)](api/index.json)
 [![GoF Coverage](https://img.shields.io/badge/design%20patterns-23%2F23-success)](30-architecture/30.1-design-patterns/INDEX.md)
-[![Last Updated](https://img.shields.io/badge/last%20updated-December%202026-purple)](#)
+[![Last Updated](https://img.shields.io/badge/last%20updated-January%202027-purple)](#)
 
 ---
+
+**Starting from the basics?** Open [your first web page lesson](10-frontend/10.0-foundations/10.0.01-open-a-web-page.md). Predict which clicks need the network, then follow [web and computing foundations](10-frontend/10.0-foundations/INDEX.md) through your first program, data structures, memory, concurrency and debugging. The [engineering path](ROADMAP.md#learn-full-stack-engineering) continues with a complete service, changing requirements and recovery drills.
 
 **Start the [six-week SlotLedger project](dedicated-roadmap.html).** Follow S1–S36 at your own pace. Build and test a booking system with fictional data, from the first TypeScript rule through a failed notification and its recovery. Open the project setup before running the first session.
 
@@ -43,7 +45,7 @@ Both lanes use the same technical chapters. Follow a stack's reading stages to l
 
 | Stack | Folder | What's in it | Files |
 | --------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----: |
-| **Frontend** | [10-frontend/](10-frontend/INDEX.md) | JavaScript, TypeScript, React, Next.js, Forms, Animation, HTML, CSS, Progressive Web Apps (PWAs), Mobile | 127 |
+| **Frontend** | [10-frontend/](10-frontend/INDEX.md) | Browser and computing foundations, JavaScript, TypeScript, React, Next.js, Forms, Animation, HTML, CSS, Progressive Web Apps (PWAs), Mobile | 139 |
 | **Backend** | [20-backend/](20-backend/INDEX.md) | Node.js, NestJS, REST, GraphQL, Database, **Auth track**, Security, Microservices, Message Brokers, **AI Engineering**, Java | 149 |
 | **Architecture** | [30-architecture/](30-architecture/INDEX.md) | System design theory + 31 case studies, Design Patterns (Foundations, Creational, Structural, Behavioral, Architectural — all 23 Gang of Four (GoF) + modern) | 109 |
 | **Platform** | [40-platform/](40-platform/INDEX.md) | Docker, Kubernetes (K8s), CI/CD, Observability, Build Tools, Git, Serverless, Monorepo, 12-Factor | 95 |
@@ -59,7 +61,7 @@ Full breakdown with file counts per topic: [INDEX.md → The 7 Study Stacks](IND
 
 | If you want to… | Go to |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Follow the study path** | [ROADMAP.md](ROADMAP.md) — phases, checkpoints, weekly schedule |
+| **Follow the study path** | [ROADMAP.md](ROADMAP.md) — browser to production, practical milestones and interview schedules |
 | See all files in one place | [INDEX.md](INDEX.md) |
 | Start with universal interview prep | [00-strategy/](00-strategy/INDEX.md) |
 | Prep for FAANG and Indian SDE roles | [81-lanes-indian-sde-faang/ (repository)](https://github.com/CVamsi27/software-developer-bible/blob/main/81-lanes-indian-sde-faang/INDEX.md) |

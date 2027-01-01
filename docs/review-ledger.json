@@ -1430,34 +1430,34 @@
       "notes": "C1-C8 genuine file-by-file refinement (Phase 3A D1-D7 rework: 10.3-react/01-react-internals)."
     },
     "10-frontend/10.3-react/01-react-internals/10.3.1.05-lifecycle.md": {
-      "sha256": "fdf8e952a7751f1b04278645d2b982236ca7719ed55e87e286f123f0614f8940",
-      "lines": 129,
+      "sha256": "4f52f4f521b40217d5d4446b8bafa5ce7a908586cdbd61de9903de565b531b02",
+      "lines": 147,
       "genre": "chapter",
       "status": "read",
-      "reviewed": "2026-11-24",
+      "reviewed": "2027-01-01",
       "evidence": {
-        "current": "Checked against react.dev/learn/lifecycle-of-reactive-effects and the useEffect reference; the start/stop model and the class comparison match current React docs (URLs 200 on 2026-11-18).",
-        "readable": "Full read of 129 lines (548 prose words) verified against C1-C8 criteria; prose, headings, and code blocks scannable.",
-        "concise": "548 words of prose after removing redundant opener/callout repetition and stale phrasing.",
-        "focused": "The effect-as-synchronization model is owned here; dependency mechanics belong to the useEffect chapter and are not retold.",
-        "fast": "Measured 14.5 KB raw / 4.5 KB gzip (with verified backlinks, uniform headings, and concise prose structure.)",
-        "best": "Explains effects as start/stop synchronization and names work that does not belong in an effect; class equivalence is a boundary note, not a migration guide."
+        "current": "Executed the profile excerpt with strict TypeScript and React 19.3.1 in jsdom. Reproduced Alice persisting during Bob's load before the edit and verified reset, reordered responses, HTTP failure and an invalid name after it. Checked the official Effect and Strict Mode references.",
+        "readable": "Full read of 147 lines. Room changes motivate cleanup. A different profile then shows why previously committed data can remain even after cancellation.",
+        "concise": "585 words. The worked profile handles an actual switch and leaves the detailed reconciliation model to its source.",
+        "focused": "The browser chapter owns the document boundary. Component identity and synchronization are separate here.",
+        "fast": "26.4 KB raw / 6.2 KB gzip. The TypeScript example is static text. Compiling and exercising it required no new dependency for the reader.",
+        "best": "A key resets the entire subtree. Cancellation cannot clear a prior rendered result or guarantee one request."
       },
       "notes": "C1-C8 genuine file-by-file refinement (Fix site-build H1 Kramdown wrap and clean 10-frontend prose slashes)."
     },
     "10-frontend/10.3-react/01-react-internals/INDEX.md": {
-      "sha256": "239ec23556329f7cf1e55a5b136ebde1b61347aa379bc0470104849bb6f1cf87",
+      "sha256": "240c1baada5456cb736267398b00fa64531a72561024b7c5a9476cf37a9c9140",
       "lines": 49,
       "genre": "index",
       "status": "read",
-      "reviewed": "2026-11-24",
+      "reviewed": "2027-01-01",
       "evidence": {
-        "current": "No version-sensitive claim; the 6-file count and updated 26-minute total (Virtual DOM updated from 3 to 9 min) were checked against disk and read_time.py on 2026-11-23.",
-        "readable": "Full read of 49 lines (138 prose words) verified against C1-C8 criteria; prose, headings, and code blocks scannable.",
-        "concise": "138 words of prose after removing redundant opener/callout repetition and stale phrasing.",
-        "focused": "Navigation only: it points at the five chapters and their revision drill and does not retell their mechanisms.",
-        "fast": "Measured 9.9 KB raw / 3.3 KB gzip on disk with verified backlinks, uniform headings, and concise prose structure.",
-        "best": "Does its navigational job with a defensible study order; it deliberately does not substitute for the chapters it lists."
+        "current": "Checked against the revised lifecycle chapter and the generated per-chapter and group read times.",
+        "readable": "Full read of 49 lines. The path from element descriptions to resource cleanup makes it possible to place the profile change after identity and rendering.",
+        "concise": "138 words. The lifecycle row names cancellation and keyed changes without repeating the profile code.",
+        "focused": "The internals route links out to the canonical chapters and a separate revision drill.",
+        "fast": "11.2 KB raw / 3.5 KB gzip. The table and internal navigation introduce no interactive payload.",
+        "best": "Candidate source paths do not establish deployment. A retained component does not imply an unchanged resource."
       },
       "notes": "C1-C8 genuine file-by-file refinement (Phase 3A D1-D7 rework: 10.3-react/01-react-internals)."
     },
@@ -1894,18 +1894,18 @@
       "notes": "C1-C8 genuine file-by-file refinement (Phase 3E D1-D7 rework: 10.3-react/05-patterns-and-interview and stack index)."
     },
     "10-frontend/10.3-react/INDEX.md": {
-      "sha256": "53952b21b6a226ac350df0f1e2f7db3a609f9b726ad6d3e18c5af0da9725c940",
+      "sha256": "84d3895e9adeb5935b5830ad095b8724e20d123ea8b39c23dc4fdbd1a6956a85",
       "lines": 145,
       "genre": "index",
       "status": "read",
-      "reviewed": "2026-11-24",
+      "reviewed": "2027-01-01",
       "evidence": {
-        "current": "React 19.3 and the restamped 187-minute total were checked against the five category tables and read_time.py on 2026-11-23; 23 chapters plus 5 revision companions equals 28 files.",
-        "readable": "Full read of 145 lines (310 prose words) verified against C1-C8 criteria; prose, headings, and code blocks scannable.",
-        "concise": "310 words of prose after removing redundant opener/callout repetition and stale phrasing.",
-        "focused": "Section map: points at five category indexes and cross-references without retelling their chapters.",
-        "fast": "Measured 21.2 KB raw / 5.4 KB gzip. (with verified backlinks, uniform headings, and concise prose structure.)",
-        "best": "Sets the senior-level scope and a study order; it does not try to be a sixth tutorial."
+        "current": "Verified with the refreshed React Internals table, chapter badges and the read time generator.",
+        "readable": "Full read of 145 lines. The role of identity and cancellation is now visible on the way from reconciliation to Hooks.",
+        "concise": "310 words. The touched entry names late replies, the keyed screen and cleanup in one row.",
+        "focused": "The stack points at the same lifecycle chapter as the internals index. Hook and server-state detail stay separate.",
+        "fast": "23.8 KB raw / 5.9 KB gzip. Static category links allow direct access without embedding the examples.",
+        "best": "An estimated reading time does not include the work of forcing an out-of-order response."
       },
       "notes": "C1-C8 genuine file-by-file refinement (Phase 3E D1-D7 rework: 10.3-react/05-patterns-and-interview and stack index)."
     },
@@ -2982,18 +2982,18 @@
       "notes": "C1-C8 genuine file-by-file refinement (Phase 8 D1-D7 rework: 10.8-mobile and 10-frontend/INDEX (completes 10-frontend))."
     },
     "10-frontend/INDEX.md": {
-      "sha256": "25996f6f759f9daa2fdbd80ecc2fe1207c163b42dedc14b3cece596455fe5d38",
-      "lines": 75,
+      "sha256": "9e96c62df9c40506d9cfb288c9884efe56067c0155ebb254f0f73da858a51c3e",
+      "lines": 80,
       "genre": "index",
       "status": "read",
-      "reviewed": "2026-11-24",
+      "reviewed": "2027-01-01",
       "evidence": {
-        "current": "No version-sensitive claim; the 150-file total, 8 sub-stack rows, 127-chapter split and restamped study-time sum were checked against read_time.py on 2026-11-23.",
-        "readable": "Full read of 75 lines (362 prose words) verified against C1-C8 criteria; prose, headings, and code blocks scannable.",
-        "concise": "362 words of prose after removing redundant opener/callout repetition and stale phrasing.",
-        "focused": "Section map: points at eight sub-stack indexes and their passes without retelling their chapters.",
-        "fast": "Measured 14.7 KB raw / 4.8 KB gzip. (with verified backlinks, uniform headings, and concise prose structure.)",
-        "best": "Sets the frontend study order from execution to optional capabilities; it limits itself to navigation and does not teach any mechanism."
+        "current": "Verified with disk-derived counts, generated study minutes and direct links to each frontend subject.",
+        "readable": "Full read of 80 lines. The first exercise comes before JavaScript and framework work. The later applied flow follows an edit across runtime and server boundaries.",
+        "concise": "406 words. One introductory route and one directory support both new and returning readers.",
+        "focused": "The stack points at the canonical browser course and the native HTML material before framework chapters.",
+        "fast": "15.9 KB raw / 5.1 KB gzip. The index links to the lab and carries no sample application runtime.",
+        "best": "A complete chapter list cannot replace demonstrating keyboard use, retry behavior and server validation."
       },
       "notes": "C1-C8 genuine file-by-file refinement (Fix site-build H1 Kramdown wrap and clean 10-frontend prose slashes)."
     },
@@ -13807,18 +13807,18 @@
       "notes": "C1-C8 genuine file-by-file refinement (Wave 8 80-lanes-abroad-full-stack)."
     },
     "80-lanes-abroad-full-stack/80.29-topic-brushup-roadmap.md": {
-      "sha256": "59ac488b8399e01366fef346654c09bc4d3eebc050c07affdf47c139c4b42fcc",
+      "sha256": "37204f89da770b2ce5034323ec5bbdfd54a1781f1d4c776dd6202dfe2053bb51",
       "lines": 73,
       "genre": "lane",
       "status": "read",
-      "reviewed": "2026-11-24",
+      "reviewed": "2027-01-01",
       "evidence": {
-        "current": "Checked against current bible chapters and preserved #check-senior-readiness-with-changed-constraints anchor.",
-        "readable": "Full read of 73 lines (455 prose words). Rewrote topic brush-up roadmap with diagnostic drills, senior readiness checks under changed constraints, and preserved incoming anchor.",
-        "concise": "455 words across 73 lines. Trimmed filler and kept direct explanations, tables, and actionable checklists.",
-        "focused": "Canonical rapid topic-triage guide; points at canonical stack chapters rather than duplicating technical summaries.",
-        "fast": "Measured 17.1 KB raw / 5.9 KB gzip.",
-        "best": "Remaining limit is rapid brush-up refreshes familiar material but cannot substitute for first-principles study on unfamiliar domains."
+        "current": "Verified with the new first-course route and the role practice links. The introduction no longer depends on a fixed corpus size.",
+        "readable": "Full read of 73 lines. The opening directs a first-time learner out of the nine-pass refresher before the diagnostic work begins.",
+        "concise": "454 words. The established practice app and readiness checks remain intact without inserting a second syllabus.",
+        "focused": "The job preparation route is separate from the engineering path and the browser exercises.",
+        "fast": "18.0 KB raw / 6.2 KB gzip. The changed introduction uses only static links to existing pages.",
+        "best": "A targeted refresher cannot establish knowledge of a missing prerequisite. The reader can return to the first course."
       },
       "notes": "C1-C8 genuine file-by-file refinement (Wave 8 80-lanes-abroad-full-stack)."
     },
@@ -14382,63 +14382,63 @@
       "notes": "C1-C8 genuine file-by-file refinement (Wave 11A root repository docs)."
     },
     "INDEX.md": {
-      "sha256": "93aaa350610881657d1cd148c7830e347278ee6f70be9f3e8f102e18ca9ed60e",
-      "lines": 209,
+      "sha256": "90c5fc6804a45610e64142ca4486bae23afc8975d3c4d38123c4d9187cbcc07b",
+      "lines": 210,
       "genre": "index",
       "status": "read",
       "reviewed": "2027-01-01",
       "evidence": {
-        "current": "Checked against the generated chapter catalog and study time. The read minute total agrees with the sum of chapter entries.",
-        "readable": "Full read of 209 lines. The recalculated duration remains next to the roadmap. The practical assessment link still opens the shared senior rounds.",
-        "concise": "516 words. Only the generated reading duration changed on the main index.",
-        "focused": "The canonical toolkit link covers both sets of coding exercises without repeating prompts at the root.",
-        "fast": "38.1 KB raw / 10.1 KB gzip. Verified the main index and homepage as separate routes in the local production build.",
-        "best": "The duration covers reading. It does not predict readiness or time spent solving the exercises."
+        "current": "Verified with the count checker and the source and rendered link checks. Both frontend navigation routes include the new subject.",
+        "readable": "Full read of 210 lines. An initial lesson precedes the role choice. The library directory retains its compact access to individual subjects.",
+        "concise": "510 words. The overview distinguishes engineering study from interviewing without reproducing either progression.",
+        "focused": "The directory links out to the canonical roadmap, subject indexes and role plans.",
+        "fast": "37.9 KB raw / 10.1 KB gzip. The index keeps the existing tables and uses links for the new teaching material.",
+        "best": "The library directory does not imply every field or specialization is required for every role."
       }
     },
     "README.md": {
-      "sha256": "c123c2e1cfc75843d75dc3cd4587d328a00f5c55d0d8523cbe9328a10453f6f5",
-      "lines": 117,
-      "genre": "meta",
-      "status": "read",
-      "reviewed": "2026-12-30",
-      "evidence": {
-        "current": "Checked against the six-week project link and project setup against the session calendar.",
-        "readable": "Full read of 117 lines. A new reader sees the 36 sessions before trying the independent refund demo.",
-        "concise": "579 words. The short introduction points at a single exercise sequence without repeating each week.",
-        "focused": "The dedicated page is the canonical home of daily instructions.",
-        "fast": "17.0 KB raw / 5.6 KB gzip. The change uses static text and existing links. No additional runtime dependency or media asset.",
-        "best": "The introduction limits the booking work to fictional data."
-      }
-    },
-    "ROADMAP.md": {
-      "sha256": "26c1a1d2e0d2ef74972a3d17ce13b0c88e6b2d099f596ac87f63006b39e6a7ac",
-      "lines": 300,
+      "sha256": "10554f18cb9ab9472d93191d7d63e551f8b934d04ce626167badc86994d00f7d",
+      "lines": 119,
       "genre": "meta",
       "status": "read",
       "reviewed": "2027-01-01",
       "evidence": {
-        "current": "Checked against the rendered quote round in phase 2 and the toolkit exercises in phase 6.",
-        "readable": "Full read of 300 lines. The data phase introduces one implementation problem. The interview phase returns to the format with different constraints.",
-        "concise": "1,032 words. The two existing tables carry the practice directions without adding a new phase or week.",
-        "focused": "The roadmap links out to the bank and toolkit. SlotLedger remains a separate project path.",
-        "fast": "41.5 KB raw / 12.8 KB gzip. The new routes use existing pages and fragments.",
-        "best": "The learner can practice a failure under changing requirements without treating a sample schedule as a hiring guarantee."
+        "current": "Checked against the regenerated search total, the new reading order and the working lab paths.",
+        "readable": "Full read of 119 lines. The opening gives someone without a development environment a first action before the longer projects.",
+        "concise": "624 words. The new paragraphs distinguish the first visit from the booking and worker practice projects.",
+        "focused": "The entry point points at the curriculum instead of duplicating exercises or scheduling instructions.",
+        "fast": "19.0 KB raw / 6.4 KB gzip. A few static links lead into more detailed reading and exercises.",
+        "best": "A search result does not prove readiness. The path includes implementation and recovery evidence."
+      }
+    },
+    "ROADMAP.md": {
+      "sha256": "0ad74561e17ed7d6a5a761c3acc19ae21a9b92922715de71b8fbff47af277970",
+      "lines": 415,
+      "genre": "meta",
+      "status": "read",
+      "reviewed": "2027-01-01",
+      "evidence": {
+        "current": "Verified with a route walk from the engineering section to all 43 shared subject indexes and all 687 indexed entries under the seven technical stacks.",
+        "readable": "Full read of 415 lines. A single studio service gains capabilities in order. Each change introduces a reason for the next concept, through rescheduling and team handoff.",
+        "concise": "2,602 words. A starting table, completion criteria and changed constraints support selective study without copying the underlying lessons.",
+        "focused": "The engineering route is separate from the existing interview timetable. Subject indexes own the technical material.",
+        "fast": "63.7 KB raw / 19.4 KB gzip. The roadmap uses static tables and direct links without an additional client-side route planner.",
+        "best": "A local rehearsal cannot demonstrate real production impact. The path requires labeling simulations and defending a design under changed assumptions."
       }
     },
     "contributing.md": {
-      "sha256": "f11dd39ab9e47d1b15bd519b3efd3a50076e3c1201ad003656d1b59d826af97e",
-      "lines": 948,
+      "sha256": "882fae32a52e2b31b91902303297c52ab68035ce2d7aca6c4d83e43e1ae77a86",
+      "lines": 949,
       "genre": "meta",
       "status": "read",
-      "reviewed": "2026-12-30",
+      "reviewed": "2027-01-01",
       "evidence": {
-        "current": "Verified against scripts/check_counts.py --write; both quoted repo-scale examples were restamped to 166K lines after the strategy edits.",
-        "readable": "Full read of 948 lines accounted for by the prior full review plus a scoped review of this diff. Only the two repo-scale line-count examples changed.",
-        "concise": "3318 words. The contributor guide keeps its canonical count-guard explanation with one updated example.",
-        "focused": "Canonical contributor mechanics home; the count guard is referenced rather than reimplemented in prose.",
-        "fast": "Baseline not built as HTML; 53.1 KB Markdown source served raw from page-weight.json; no new assets.",
-        "best": "The restamped examples do not change the gates or failure conditions; the guide still cannot replace running verify.sh."
+        "current": "Checked against the folder tree, the Core metadata on the new chapters and the generated corpus counts.",
+        "readable": "Full read of 949 lines. The directory example and stack notes distinguish the first engineering lesson from the shared interview strategy.",
+        "concise": "3,324 words. One tree entry and one category mapping make the new location discoverable within the existing conventions.",
+        "focused": "The contributor guide points at the learner roadmap and keeps the publishing and authoring rules separate.",
+        "fast": "not built as HTML; 53.8 KB Markdown source served raw. The build serves this contributor guide as raw source. The update adds only text and a relative link.",
+        "best": "A successful count restamp cannot prove that a new topic has a useful reading order or meaningful exercises."
       }
     },
     "design-qa.md": {
@@ -14682,18 +14682,18 @@
       "notes": "C1-C8 genuine file-by-file refinement (Wave 11C historical reports and review ledgers)."
     },
     "docs/api-contract.md": {
-      "sha256": "7aa38bb857140ffd413111c3eaf4f979110b5f6d7021886614ee2fb7ea23bc4b",
+      "sha256": "bd659b478474fd99bbdb1e233726a4f48fb61ff526e00ed8e54f263d4e329f74",
       "lines": 115,
       "genre": "doc",
       "status": "read",
       "reviewed": "2027-01-01",
       "evidence": {
-        "current": "Verified against api/index.json. Read minutes sum to 5639, and filtering the broker records by genre yields three teaching chapters.",
-        "readable": "Full read of 115 lines. The revised total stays in the response example alongside the unchanged fields and their definitions.",
-        "concise": "260 words. The generator changed one numeric value in the contract example.",
-        "focused": "The generator owns the canonical catalog and the contract keeps consumer examples separate from study order.",
-        "fast": "24.1 KB raw / 5.6 KB gzip. Only the example total changed. The page still uses static code blocks.",
-        "best": "The metadata update does not change the schema or establish compatibility for a future field removal."
+        "current": "Verified with the current generated api/index.json totals for chapters, sections, categories and minutes.",
+        "readable": "Full read of 115 lines. The payload sample stays aligned with the field definitions and the two example consumers.",
+        "concise": "260 words. The sample shows one record and leaves the changing digest to the generator.",
+        "focused": "The generator remains the canonical source of metadata. Both consumers use the same field names.",
+        "fast": "24.1 KB raw / 5.6 KB gzip. The example includes a single record without embedding the corpus dataset.",
+        "best": "A correct content digest cannot establish deployment freshness or guarantee consumer compatibility."
       }
     },
     "docs/deployment.md": {
@@ -15208,49 +15208,49 @@
       "notes": "C1-C8 genuine file-by-file refinement (Wave 11D-1 historical design specs)."
     },
     "docs/topic-importance.md": {
-      "sha256": "ebbb8f010715897690652281e3ee8d3c854ec7ce466bf1acbb6eed28fbcac7a9",
-      "lines": 55,
+      "sha256": "3b7f813871348c172eb0aee1c0cf4b3abd56091cd3f3cd23ad56e73c2e2bef17",
+      "lines": 57,
       "genre": "doc",
       "status": "read",
-      "reviewed": "2026-11-24",
+      "reviewed": "2027-01-01",
       "evidence": {
-        "current": "2026-11 repository governance/reference doc (topic-importance) verified against current 34-gate tooling.",
-        "readable": "Full read of 55 lines (586 prose words) end-to-end; verified structure, formatting, and reading flow.",
-        "concise": "586 words across 55 lines. Clear operational documentation for topic-importance grounded in current scripts and contracts.",
-        "focused": "Canonical docs/ home for topic-importance; avoids duplicating AGENTS.md or script logic.",
-        "fast": "Measured 11.5 KB raw / 4.4 KB gzip (fast scan via headings and direct links.)",
-        "best": "States explicit gate boundary, failure condition, and verification limit for topic-importance."
+        "current": "Checked against each new topic's metadata, badges and corresponding priority CSV record.",
+        "readable": "Full read of 57 lines. A reader can start with the missing click-to-screen explanation before choosing a role-specific study queue.",
+        "concise": "631 words. One opening paragraph adds the foundation and project routes while preserving specialist guidance.",
+        "focused": "The separate priority table owns the per-topic rationale and the roadmap owns sequencing.",
+        "fast": "12.5 KB raw / 4.7 KB gzip. Only two direct links were added to the existing priority guidance.",
+        "best": "An essential priority does not guarantee that an interview covers the subject or prescribe a fixed application date."
       },
       "notes": "C1-C8 genuine file-by-file refinement (Wave 11B live operational and governance docs)."
     },
     "docs/verification-gates.md": {
-      "sha256": "cf10fbf3924b06bf4a91ececaf906aab2cb3652d0e16aeebaf787e5e333a9a13",
-      "lines": 137,
+      "sha256": "6b0e8b7e60c2e2e5b67ae82bd599864e7d5e5fc7f65c13b503112b51774ecf21",
+      "lines": 139,
       "genre": "doc",
       "status": "read",
-      "reviewed": "2026-12-30",
+      "reviewed": "2027-01-01",
       "evidence": {
-        "current": "Verified against scripts/check_counts.py --write; gate 1's repo-scale example was restamped to 166K lines after the strategy edits.",
-        "readable": "Full read of 137 lines accounted for by the prior full review plus a scoped review of this diff. Only the 166K-line count in gate 1 changed.",
-        "concise": "707 words. The gate table keeps one explanation per gate and points at the canonical scripts.",
-        "focused": "Canonical gate description home; counts point at check_counts.py and the generated catalog.",
-        "fast": "Baseline 78.9 KB raw / 23.7 KB gzip from page-weight.json; no structural or asset changes.",
-        "best": "The updated example does not attest to deployment or learner performance; remaining limit is unchanged."
+        "current": "Verified with the gate harness, the workflow command, the jsdom suite and live disk counts. The first-request tests use Node's loopback server.",
+        "readable": "Full read of 139 lines. The test scope now distinguishes local protocol behavior from control state and a real browser trace.",
+        "concise": "751 words. A short note by the existing testing guidance links the new suites without repeating their cases.",
+        "focused": "The gate guide links out to the actual tests and keeps the browser observation in the teaching chapter.",
+        "fast": "79.6 KB raw / 23.8 KB gzip. The large gate table remains text. The added paragraph links to tests instead of embedding test output.",
+        "best": "A simulated document cannot establish real navigation and timing. The lab exercises and published checks have different scopes."
       }
     },
     "lanes/INDEX.md": {
-      "sha256": "fe5d3b8f41b2482e81938e0d65c07169b628d17e639e2bd591826989f1344b87",
+      "sha256": "fc4cf269af1dcd992049188cd6652ca5fc7efa0eb22ece1af291d7c42b8f7541",
       "lines": 37,
       "genre": "index",
       "status": "read",
-      "reviewed": "2026-11-15",
+      "reviewed": "2027-01-01",
       "evidence": {
-        "current": "Checked against scripts/check_counts.py --write; the only change is the Files badge from 995 to 996.",
-        "readable": "Full read of 37 lines accounted for by the prior full review plus a scoped review of this diff. Only the Files badge changed.",
-        "concise": "304 words. The lane index keeps its short routing text and one badge.",
-        "focused": "Canonical lane chooser; it links out to both lane indexes without retelling them.",
-        "fast": "Baseline 9.3 KB raw / 3.5 KB gzip; only one badge digit changed.",
-        "best": "The badge measures repository scope and cannot predict interview outcomes; the lane destinations are unchanged."
+        "current": "Verified with the path to the first course, the generated library badge and the hosted lane destinations.",
+        "readable": "Full read of 37 lines. The opening distinguishes starting a course from choosing between assessment formats.",
+        "concise": "312 words. The reader gets one course link before the existing role comparison and recall loop.",
+        "focused": "The lane selector points at separate shared teaching stacks, keeping role-specific practice in its own place.",
+        "fast": "10.0 KB raw / 3.7 KB gzip. The new route is a single link above the static decision table.",
+        "best": "A location or employer label cannot determine the interview format. Readers still need to confirm what will be assessed."
       }
     },
     "projects/INDEX.md": {
@@ -15919,6 +15919,216 @@
         "focused": "This guide is the canonical home for the RetryLab exercise contract and practice ladder; the provider and worker tests own executable behavior.",
         "fast": "Baseline no page-weight measurement; the page adds text, code examples and links only.",
         "best": "The starter fails 8 checks by design so the learner sees a real duplicate-refund failure; the in-memory provider limits the exercise to local semantics and cannot prove live provider behavior."
+      }
+    },
+    "10-frontend/10.0-foundations/10.0.01-open-a-web-page.md": {
+      "sha256": "ba90d21f439d7042a9e1d208d2d7e71d9100ceeda862a0df5524957a0adac634",
+      "lines": 82,
+      "genre": "chapter",
+      "status": "read",
+      "reviewed": "2027-01-01",
+      "evidence": {
+        "current": "Verified with the loopback request log and the form test. The query arrived at the server and the fragment stayed in the simulated tab.",
+        "readable": "Full read of 82 lines. Two changes to Sunday hours lead into the distinction between the page, the address and the data.",
+        "concise": "807 words. One example address and three actions make the Network exercise repeatable.",
+        "focused": "The first visit is the canonical introduction to browsing. Routing and cross-origin rules have their own chapters.",
+        "fast": "15.1 KB raw / 5.4 KB gzip. The live exercise loads separately from the text and address diagram.",
+        "best": "A visible change does not establish network traffic. Reuse and script interception can change the trace."
+      }
+    },
+    "10-frontend/10.0-foundations/10.0.02-internet-routing.md": {
+      "sha256": "ddb12fcc354639243223fe14badd3f10c35461bf659c1894e1845cd7061f6e09",
+      "lines": 83,
+      "genre": "chapter",
+      "status": "read",
+      "reviewed": "2027-01-01",
+      "evidence": {
+        "current": "Checked against the linked router and IPv6 specifications. The worked transfer separates payload time from round trips.",
+        "readable": "Full read of 83 lines. The route out of a local network starts with a concrete destination before introducing next hops and prefixes.",
+        "concise": "908 words. A single path through a router carries the discussion from frames to routing policy.",
+        "focused": "Name lookup, transport and certificates stay separate from the forwarding example.",
+        "fast": "15.3 KB raw / 5.5 KB gzip. The route and latency estimate need only text and a small set of calculations.",
+        "best": "A routing decision does not fix an end-to-end route. An illustrative link rate cannot predict arrival time under congestion."
+      }
+    },
+    "10-frontend/10.0-foundations/10.0.03-http-exchange.md": {
+      "sha256": "c82456b939f981b21bbb7faba5682398e0e5721eeb97d5a8b2ba67a16fedc44a",
+      "lines": 94,
+      "genre": "chapter",
+      "status": "read",
+      "reviewed": "2027-01-01",
+      "evidence": {
+        "current": "Executed the redirect and validator tests. A matching tag produced an empty 304 and a different schedule produced a 200.",
+        "readable": "Full read of 94 lines. The reader can follow a normal read first and compare it with a redirect and a repeat visit.",
+        "concise": "766 words. A small wire example makes target, headers and body legible before the caching cases.",
+        "focused": "This is the canonical first HTTP trace. Transport and cache design have separate deeper treatments.",
+        "fast": "16.6 KB raw / 5.7 KB gzip. The response example is literal text and needs no network call while reading.",
+        "best": "The lab uses simple validators. A status code cannot establish that the presented schedule is current or valid."
+      }
+    },
+    "10-frontend/10.0-foundations/10.0.04-document-lifecycle.md": {
+      "sha256": "325d97253188bfa4f2458b53d4c423383cb8175336914ac7593fbcfac2982fd8",
+      "lines": 75,
+      "genre": "chapter",
+      "status": "read",
+      "reviewed": "2027-01-01",
+      "evidence": {
+        "current": "Checked against Chrome navigation and renderer documentation and MDN on document readiness. Verified the list updates with a simulated document.",
+        "readable": "Full read of 75 lines. The initial response, a live row and a trip through history give concrete checkpoints for each stage.",
+        "concise": "843 words. A single timetable illustrates dependency discovery, timing and restoration.",
+        "focused": "The page keeps browser navigation separate from the linked React subscription and component examples.",
+        "fast": "14.4 KB raw / 5.3 KB gzip. The diagnostic steps describe what to inspect without embedding a recording.",
+        "best": "Document readiness does not establish schedule readiness. Back navigation can restore old availability."
+      }
+    },
+    "10-frontend/10.0-foundations/10.0.05-first-program.md": {
+      "sha256": "a94be0f8601e6277a508788e1bb444a00f87bcd863ccde8080ef2056cbf16878",
+      "lines": 90,
+      "genre": "chapter",
+      "status": "read",
+      "reviewed": "2027-01-01",
+      "evidence": {
+        "current": "Executed the teaching loop with the Saturday fixture and empty input. The two available times and empty result agree with the trace.",
+        "readable": "Full read of 90 lines. A record and a prediction introduce data, branches and iteration before the invariant.",
+        "concise": "716 words. The local accumulator and one test input carry the full example.",
+        "focused": "The programming rule has one treatment here. The lab module owns response validation and rendering.",
+        "fast": "16.9 KB raw / 5.2 KB gzip. The code can be read or transcribed independently of the optional lab.",
+        "best": "A nonempty string can pass a truth test. Structural validation does not prove a time exists on the calendar."
+      }
+    },
+    "10-frontend/10.0-foundations/10.0.06-local-development.md": {
+      "sha256": "e4784d2639b7b81124891bbac2b963184fea79c3ec01a382888e36af966cc379",
+      "lines": 90,
+      "genre": "chapter",
+      "status": "read",
+      "reviewed": "2027-01-01",
+      "evidence": {
+        "current": "Executed the four Node 24.22.2 lab tests using an ephemeral loopback port. Checked the local redirect and fixture read behavior.",
+        "readable": "Full read of 90 lines. The progression from an editor and working directory to a second terminal explains which change needs a restart.",
+        "concise": "833 words. One fixture edit turns a working check into a concrete prediction about a regression.",
+        "focused": "The local lab is separate from the deeper Git history material and requires no third-party package install.",
+        "fast": "15.1 KB raw / 5.4 KB gzip. The chapter links to the local source without bundling a runtime.",
+        "best": "Reloading the browser cannot install new server instructions in an existing process. Shell examples state their platform scope."
+      }
+    },
+    "10-frontend/10.0-foundations/10.0.07-data-representation.md": {
+      "sha256": "13d417eea73ba96ba00f316fd8593f24f03c9a30e70992680063bc3be691c8ee",
+      "lines": 82,
+      "genre": "chapter",
+      "status": "read",
+      "reviewed": "2027-01-01",
+      "evidence": {
+        "current": "Executed the string and encoding examples under Node. Checked the composed and decomposed name lengths and the multibyte character case.",
+        "readable": "Full read of 82 lines. A visible name, a large identifier and a calendar choice each make the representation problem concrete.",
+        "concise": "729 words. Each example changes which property must survive conversion.",
+        "focused": "The value representation chapter links out to language and database details while retaining the round-trip examples.",
+        "fast": "16.9 KB raw / 5.5 KB gzip. The Unicode samples are encoded directly in a short listing.",
+        "best": "A code unit count cannot predict a byte limit. A recurring local appointment also needs a policy for clock changes."
+      }
+    },
+    "10-frontend/10.0-foundations/10.0.08-algorithms-and-cost.md": {
+      "sha256": "01dead41ef55222b148a5db05face3e97521145b3adbc068c29fa07ec1998ef0",
+      "lines": 84,
+      "genre": "chapter",
+      "status": "read",
+      "reviewed": "2027-01-01",
+      "evidence": {
+        "current": "Executed the first-repeat example for a repeated value and a distinct sequence. Recomputed the pair count for 1,024 inputs.",
+        "readable": "Full read of 84 lines. Asking what work repeats makes the cost of a scan or an index visible before describing growth rates.",
+        "concise": "706 words. The cost comparison counts construction and changes as well as lookups.",
+        "focused": "The introductory argument stays separate from the coding pattern problem sets.",
+        "fast": "16.5 KB raw / 5.6 KB gzip. The examples use small lists and a calculation instead of loading benchmark data.",
+        "best": "An index trades setup and space for future lookups. A growth bound cannot supply wall-clock latency."
+      }
+    },
+    "10-frontend/10.0-foundations/10.0.09-operating-system.md": {
+      "sha256": "cde10966032ffb1b636f62f09a054a8f0825ea4781d9a469813b9bc1b8a0ff2f",
+      "lines": 82,
+      "genre": "chapter",
+      "status": "read",
+      "reviewed": "2027-01-01",
+      "evidence": {
+        "current": "Checked against the referenced operating systems text and system call documentation. Compared the request path with the actual synchronous fixture read.",
+        "readable": "Full read of 82 lines. A request moving through a process gives threads, memory mappings and descriptors distinct jobs.",
+        "concise": "908 words. The request trace proceeds from startup to socket handling and durability.",
+        "focused": "Operating system behavior is separate from the application runtime and linked streaming mechanisms.",
+        "fast": "15.2 KB raw / 5.6 KB gzip. The chapter uses a static sequence and plain descriptions of the resources.",
+        "best": "A write returning does not by itself promise durable storage. The local synchronous read also limits concurrent work."
+      }
+    },
+    "10-frontend/10.0-foundations/10.0.10-concurrent-updates.md": {
+      "sha256": "cf8ee50939673bc4da941824e19bfa736e894c73b0f59745c3ea851bd1b3ad77",
+      "lines": 104,
+      "genre": "chapter",
+      "status": "read",
+      "reviewed": "2027-01-01",
+      "evidence": {
+        "current": "Executed the JavaScript race and the SQL with two independent PostgreSQL sessions. Verified a waiting claim after both commit and rollback.",
+        "readable": "Full read of 104 lines. Two buyers get a confirmation even when the remaining count looks correct. That result motivates the storage predicate.",
+        "concise": "625 words. A forced interleaving and one row update isolate the decision point.",
+        "focused": "The race is canonical here. Broader isolation levels and reliable notification are linked to their own chapters.",
+        "fast": "17.7 KB raw / 5.5 KB gzip. The example runs with small local inputs and the database work is opt-in.",
+        "best": "A single-row transaction cannot cover mail delivery or settle a lost reply without a retry identity."
+      }
+    },
+    "10-frontend/10.0-foundations/10.0.11-debug-a-request.md": {
+      "sha256": "ce72b1236234ea8b1af1cd57d08bf225e29e25c1c836e54021547f60f016f22d",
+      "lines": 84,
+      "genre": "chapter",
+      "status": "read",
+      "reviewed": "2027-01-01",
+      "evidence": {
+        "current": "Verified with the studio UI tests for zero rows, a string in a Boolean field and a failed HTTP response. Checked the overlapping intervals separately.",
+        "readable": "Full read of 84 lines. The missing Sunday schedule becomes a reproducible investigation before the discussion of production impact.",
+        "concise": "681 words. One changed input per trial reveals which observation separates the likely causes.",
+        "focused": "The diagnostic workflow points at the local setup and the module that owns validation.",
+        "fast": "14.7 KB raw / 5.5 KB gzip. A text timeline replaces screenshots and includes no live service dependency.",
+        "best": "The synthetic waterfall cannot establish an actual production bottleneck. Recovery must be verified from the user's action."
+      }
+    },
+    "10-frontend/10.0-foundations/10.0.12-interview-questions.md": {
+      "sha256": "924163970401ad704112cc2b8d9867ef439cba3455148f9c465df01146d09ebe",
+      "lines": 159,
+      "genre": "interview",
+      "status": "read",
+      "reviewed": "2027-01-01",
+      "evidence": {
+        "current": "Checked against the studio tests, the SQL outcomes and the linked foundations lessons. Confirmed the numbered cases run through Q30.",
+        "readable": "Full read of 159 lines. The questions progress from visible browser behavior to partial failures and deciding what evidence would change a diagnosis.",
+        "concise": "1,345 words. Each answer explains the distinguishing mechanism or how to test the claim.",
+        "focused": "The interview bank is separate from the source-linked recall companion and the teaching sequence.",
+        "fast": "22.3 KB raw / 8.6 KB gzip. The cases use compact prose and link back to the supporting experiments.",
+        "best": "A rehearsed answer does not establish competence. The final case asks for transfer under a different constraint."
+      }
+    },
+    "10-frontend/10.0-foundations/INDEX.md": {
+      "sha256": "9d7f05ae7a58925e1c8ceb8b94d701118c94f7661accce47d62e3ffb86676039",
+      "lines": 54,
+      "genre": "index",
+      "status": "read",
+      "reviewed": "2027-01-01",
+      "evidence": {
+        "current": "Verified with the generated reading estimates, the topic priority table and direct links to the eleven lessons, revision and practice.",
+        "readable": "Full read of 54 lines. Three stages move from an observed request to writing programs and explaining failures. Each lesson names an observable milestone.",
+        "concise": "204 words. The tables give one exercise per lesson and route readers to the engineering project afterward.",
+        "focused": "This is the canonical first pass. The companion and interview bank remain separate after the learning chapters.",
+        "fast": "13.0 KB raw / 4.2 KB gzip. The studio is a link to a standalone exercise and adds no active script to this index.",
+        "best": "The read-only lab cannot take a real booking. Later milestones ask the learner to add writes."
+      }
+    },
+    "10-frontend/10.0-foundations/REVISION.md": {
+      "sha256": "1919712362ed92c24b4032952b49e9c424687a668dc30e7d9798cea279bad4f2",
+      "lines": 158,
+      "genre": "revision",
+      "status": "read",
+      "reviewed": "2027-01-01",
+      "evidence": {
+        "current": "Checked against all eleven source chapters and their exercises. The companion contains 22 question and answer pairs.",
+        "readable": "Full read of 158 lines. Questions are grouped by the mechanism being recalled and lead back to the relevant lesson.",
+        "concise": "1,047 words. Two prompts per group keep a recall pass shorter than the reading route.",
+        "focused": "Revision remains separate from the numbered interview practice and from the chapter summaries.",
+        "fast": "15.8 KB raw / 5.5 KB gzip. Source links reuse the examples without including a second copy of their code.",
+        "best": "Recall alone cannot demonstrate implementation or recovery. The closing route continues to changed constraints."
       }
     }
   },

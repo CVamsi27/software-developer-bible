@@ -1,0 +1,14 @@
+[
+  {
+    "time": "09:00",
+    "open": false
+  },
+  {
+    "time": "10:00",
+    "open": true
+  },
+  {
+    "time": "11:00",
+    "open": false
+  }
+]

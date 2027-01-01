@@ -1,13 +1,128 @@
 # The Senior Engineer Roadmap
 
-> **Learning by building?** Follow the [six-week SlotLedger project](dedicated-roadmap.html) from S1 to S36. Five builds, one cumulative review and one isolated senior mastery check (`npm run test:senior -- week-N`) make up each week. Set up the full lab once, then resume with `npm run next`. Use the phases below as a reference when a test exposes a gap. The weekly schedules here are separate alternatives.
+> **Begin with [what happens when you open a web page](10-frontend/10.0-foundations/10.0.01-open-a-web-page.md).** You need a browser for the first session. Follow the [foundations course](10-frontend/10.0-foundations/INDEX.md) and then build the service below. Move on when you can demonstrate the result. Take as long as the work requires.
 >
-> Use this order to build senior full-stack interview skills, then adjust the depth to the job description and confirmed interview format. Each phase ends with a practical checkpoint; revisit a weak area before adding more material.
->
-> Start with [lane selection](#phase-0--pick-your-lane-day-1-2-hours). Use the [full index](INDEX.md) for individual chapters and the [senior readiness rubric](80-lanes-abroad-full-stack/80.29-topic-brushup-roadmap.md) to assess explanations, implementation, failure analysis, and ownership.
+> **Already building?** The [six-week SlotLedger project](dedicated-roadmap.html) supplies a separate guided implementation. Set up the lab once and resume with `npm run next`. The [interview plan](#the-path-at-a-glance) below is for preparing for a particular role. Use the [full index](INDEX.md) to find an individual topic.
 
-[![Checkpoints](https://img.shields.io/badge/checkpoints-8-green)](#checkpoints--do-not-skip)
-[![Last Updated](https://img.shields.io/badge/last%20updated-January%202027-purple)](#)
+## Learn full-stack engineering
+
+A visitor checks a studio's timetable, reserves the last place and receives confirmation. Later the studio changes its cancellation policy, traffic spikes and one worker fails midway. You are responsible for what the visitor sees, what survives a crash and how another engineer can safely change the system.
+
+Start with the read-only [weekend studio](examples/first-request/index.html). Build the later features in your own practice project with fictional users. The lab supplies the initial page and test data. The milestones below describe work for you to implement. Keep the first version small enough to understand end to end.
+
+| Where you are | Start here | What to keep |
+| ------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| I have never inspected a page | [From browser to server](#from-browser-to-server) | An annotated request and a prediction you corrected |
+| I can follow a page but need programming practice | [From values to programs](#from-values-to-programs) | A working rule, tests and a cost estimate |
+| I can code a feature | [From a form to one durable booking](#from-a-form-to-one-durable-booking) | A usable application with a tested business rule |
+| I can ship a working service | [From one process to many](#from-one-process-to-many) | Reproduction of a race, a replay and a safe recovery |
+| I can debug a distributed request | [From deployment to operations](#from-deployment-to-operations) | A release, a trace, a restore drill and a rollback decision |
+| I can operate the service | [From implementation to ownership](#from-implementation-to-ownership) | A decision others can challenge and a change another engineer can deliver |
+| I want to go deeper | [Specialize and prove transfer](#specialize-and-prove-transfer) | A second design with different constraints and measured trade-offs |
+
+### From browser to server
+
+**First session.** Open the studio and the browser's Network panel. Reload, jump to the times, change the day and filter the list. For each action, write down the address, which requests appeared and which part of the screen changed. Compare the original document with the live tree. Explain why Sunday can fail while the page itself loads successfully.
+
+**Next, follow the trip outside the computer.** Draw the laptop, local gateway, provider, edge and service. Label the name, destination address and port. Compare the first visit with a second one. The [routing lesson](10-frontend/10.0-foundations/10.0.02-internet-routing.md) covers links and forwarding. Then work through [name resolution](30-architecture/30.2-system-design/01-theory/30.2.1.22-dns-and-name-resolution.md), [transport and lost packets](30-architecture/30.2-system-design/01-theory/30.2.1.21-tcp-udp-transport-fundamentals.md), [HTTPS and certificates](30-architecture/30.2-system-design/01-theory/30.2.1.23-tls-https-and-certificates.md) and [the HTTP exchange](10-frontend/10.0-foundations/10.0.03-http-exchange.md). Identify where a connection can be reused and which party can answer without contacting the application.
+
+**Return to the tab.** Study [document creation and navigation](10-frontend/10.0-foundations/10.0.04-document-lifecycle.md), then [HTML, CSS, rendering, storage and offline behavior](10-frontend/10.7-html-css/INDEX.md). Recreate the form with native controls, a label, a submit button and an anchor. Check the keyboard order and narrow-screen layout. Predict what still works with JavaScript disabled. Compare the prediction with what happens.
+
+**Ready to move on when** you can distinguish a name lookup failure, a successful document with failed data, a slow render and a stale page restored from history. Give one observation that separates each from its nearest alternative.
+
+### From values to programs
+
+Start with [a loop over the timetable](10-frontend/10.0-foundations/10.0.05-first-program.md) and [a local working copy](10-frontend/10.0-foundations/10.0.06-local-development.md). Learn to read a stack trace, reduce a failing input, run one test, inspect a diff and explain a commit. Start [testing](50-quality/50.1-testing/INDEX.md) with the first function. Use [Git history](40-platform/40.6-git-advanced/INDEX.md) to find which change introduced a regression.
+
+| Work through | Build from a blank file | Change the requirement |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| [Bytes, strings, dates and numeric precision](10-frontend/10.0-foundations/10.0.07-data-representation.md) | Decode a schedule, preserve IDs and display local times. | Give two viewers different time zones and one name two equivalent encodings. |
+| [Complexity and structures](10-frontend/10.0-foundations/10.0.08-algorithms-and-cost.md) and [algorithm practice](70-interview-toolkit/70.2-coding-patterns/INDEX.md) | Find overlaps, merge intervals, maintain a waitlist and locate the next opening. | Move from a sorted list to an unsorted stream. Prove the invariant and bound memory. |
+| [JavaScript](10-frontend/10.1-javascript/INDEX.md) | Implement a search with closures, event handlers, promises, cancellation and error handling. | Make an older reply arrive last. Prove it cannot replace the current result or leak listeners. |
+| [TypeScript](10-frontend/10.2-typescript/INDEX.md) | Parse unknown input into explicit loading, empty, ready and failed states. | Add a new server response variant. Demonstrate what the compiler catches and what still needs a runtime test. |
+| [Processes and memory](10-frontend/10.0-foundations/10.0.09-operating-system.md) and [concurrent updates](10-frontend/10.0-foundations/10.0.10-concurrent-updates.md) | Force two operations to read one remaining place. | Introduce a second process. Identify which state is still shared and where the decision must move. |
+
+**Keep an algorithms practice line running.** Begin with arrays, maps, stacks and queues. Move to binary search and intervals, trees and graphs, heaps, recursion and dynamic programming. For each, give a small counterexample to a tempting shortcut. Compare a simple correct implementation with the optimized one on generated small inputs, then profile a large skewed input. Move back to the underlying structure if you can recognize a problem but cannot derive the solution.
+
+**Ready to move on when** you can rebuild the timetable without copying it, detect an invalid response, test an unlucky execution order and use the [debugging lesson](10-frontend/10.0-foundations/10.0.11-debug-a-request.md) to explain an unfamiliar failure. Try [revision](10-frontend/10.0-foundations/REVISION.md) before the [spoken cases](10-frontend/10.0-foundations/10.0.12-interview-questions.md).
+
+### From a form to one durable booking
+
+Keep a single application and database initially. Put the rule “one confirmed owner per slot” in writing. Identify who can book, cancel or read a booking. Build one small working path from a keyboard action to stored state before introducing more infrastructure.
+
+1. **Build an accessible interface.** Use [forms](10-frontend/10.5-form-handling/INDEX.md) and [accessibility](50-quality/50.2-accessibility/INDEX.md) to handle focus, input errors, pending submission, a lost connection and a conflict. Rebuild it with [React](10-frontend/10.3-react/INDEX.md). Explain identity, rendering, effects and why derived state can drift. With [Next.js](10-frontend/10.4-next.js/INDEX.md), decide what runs on the server, what ships to the browser and who may reuse a cached response.
+2. **Serve a contract.** Start with [Node.js](20-backend/20.1-node.js/INDEX.md) and [HTTP and REST](20-backend/20.3-rest-apis/INDEX.md). Implement a paginated list and a booking operation. Specify validation, deadlines, retry identity, errors and compatibility. Trace sockets, streams and backpressure. Then use [NestJS](20-backend/20.2-nestjs/INDEX.md) to locate the same responsibilities in a framework.
+3. **Protect the data.** Work through [identity, authorization and secure development](20-backend/20.5-security/INDEX.md). Draw who trusts whom, derive account scope on the server, check access to each record and keep secrets and customer data out of diagnostics. Test two invented studios with overlapping local IDs. Plan session expiry, permission changes, key rotation and deletion.
+4. **Model the write.** Use [relational data and PostgreSQL](20-backend/20.4-database/INDEX.md). Draw keys and relationships, practice inserts, joins, grouping and constraints, then inspect a query plan. Compare isolation levels and indexes. Use independent clients for a booking race, roll one transaction back and retry a lost reply. Restore a backup into a separate database and verify the owners.
+5. **Keep changes local.** Apply [design principles and patterns](30-architecture/30.1-design-patterns/INDEX.md) to separate the booking rule from storage and delivery. Add cancellation without copying rules between controllers. Show which dependency a test can replace and where an integration test still needs the real database.
+
+**Ready to move on when** another person can run the feature from a clean checkout. Show a keyboard-only booking, a denied cross-account read, a competing claim, a duplicate submission and a recoverable error. Keep a test for each failure and a short decision record for the storage constraint.
+
+### From one process to many
+
+Make the working service fail in controlled ways. A change earns its place when you can name the bottleneck or failure it addresses and measure the new cost.
+
+| Pressure | Learn and implement | Evidence that matters |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| A popular timetable overwhelms storage | [Caching](20-backend/20.8-caching/INDEX.md), expiration, invalidation, coalescing and bounded work | Count origin calls during simultaneous misses. Change the price mid-load and check who sees the earlier result. |
+| A queue grows faster than workers can drain it | [Message brokers](20-backend/20.9-message-brokers/INDEX.md), per-key ordering, checkpoints, admission limits and replay | Reopen the database after a partial batch. Prove both progress and the absence of a duplicate effect. |
+| A booking commits but notification fails | [Service boundaries](20-backend/20.6-microservices/INDEX.md), durable publication, consumer identity and compensation | Stop after each durable step. Recover without duplicating a side effect, or document how uncertain outcomes reach reconciliation. |
+| Two regions disagree about availability | [System design](30-architecture/30.2-system-design/INDEX.md), consistency, replication, partitioning, consensus and failover | Draw which region may accept the last place during a partition. State when the user waits, receives a refusal or sees stale data. |
+| The provider stalls while requests keep arriving | [Infrastructure patterns](30-architecture/30.3-infra-patterns/INDEX.md), timeout budgets, retry limits, load shedding and graceful shutdown | Hold a dependency open. Measure queue depth, rejected work, resources still occupied and time to recover. |
+
+Build the [senior coding rounds](70-interview-toolkit/INDEX.md#senior-backend-coding-rounds) from scratch. Then use [Refund Replay](examples/refund-replay/README.md) to test a failure your process cannot settle alone. For scale, work a [capacity estimate](30-architecture/30.2-system-design/01-theory/30.2.1.12-capacity-planning.md) from visits per second, peak concentration, payload bytes, fan-out and retention. Compare it with measured throughput and tail latency under a stated workload.
+
+**Ready to move on when** you can draw every durable step and the owner of each retry, put a bound on waiting work, and explain why keeping the current design might be better than splitting the service.
+
+### From deployment to operations
+
+Build a repeatable release in a disposable environment. Bring the tests from earlier stages with you. Keep a record of the exact artifact, a healthy baseline and the point where you would halt or reverse the change.
+
+- **Produce the artifact.** Trace source through [build tools](40-platform/40.5-build-tools/INDEX.md) and [continuous integration and delivery](40-platform/40.3-ci-cd/INDEX.md). Pin inputs, run tests, examine dependencies, promote the same artifact and rehearse reverting it. Use [monorepo tooling](40-platform/40.8-monorepo/INDEX.md) when shared packages need coordinated builds.
+- **Run it predictably.** Compare [configuration and process lifecycle](40-platform/40.9-twelve-factor/INDEX.md), [containers](40-platform/40.1-docker/INDEX.md), [Kubernetes](40-platform/40.2-kubernetes/INDEX.md) and [serverless execution](40-platform/40.7-serverless-edge/INDEX.md). Choose one runtime, enforce memory and connection budgets and handle termination during a request. Describe how [infrastructure as code](40-platform/40.12-iac/INDEX.md) recreates the environment and how to recover from drift.
+- **Trace the production network.** Add a [reverse proxy](40-platform/40.11-reverse-proxy/INDEX.md) and reason about a [content delivery network](40-platform/40.10-cdn/INDEX.md). Identify where TLS ends, which timeouts apply and what can be cached. Prove that a public schedule and a private receipt follow different policies.
+- **See what users experience.** Combine [observability](40-platform/40.4-observability/INDEX.md) with [performance measurement](50-quality/50.3-performance-monitoring/INDEX.md). Correlate a user action, network request, query and background job. Track success and latency separately. Measure slow devices and poor networks, compare percentiles and investigate a slow trace before optimizing.
+- **Operate a change.** Follow [production engineering](50-quality/50.4-production-engineering/INDEX.md). Define a service objective from the user's task. Exercise a bad release, a saturated database and a failed restore in isolation. Record detection time, customer impact, mitigation, verified recovery and an owner for prevention.
+
+**Ready to move on when** a teammate can deploy, observe and reverse your change using the runbook. Demonstrate that an old application instance still works during a [schema transition](30-architecture/30.3-infra-patterns/05-shipping-and-evolution/30.3.5.01-zero-downtime-deployments.md). Distinguish rolling back code from repairing data.
+
+### From implementation to ownership
+
+The studio now wants to let staff move confirmed bookings between rooms. “Make rescheduling easier” leaves several decisions open. Can a participant lose their original place if the destination fills up? Who can override a conflict? What happens to the earlier confirmation?
+
+**Write a decision someone else can review.** State the user problem, affected roles, non-goals, proposed success measure and unacceptable outcomes. Compare an atomic move within one database with holding a destination across independent providers. Draw failure points for both. Include operating cost, accessibility, data retention, a rollout sequence and the condition that would change your recommendation.
+
+**Practice running the work.** Split the change into compatible releases with explicit owners and a rollback point. Review a teammate's patch against the user promise. Separate a correctness problem from a style preference, write the missing failing test and explain the risk without assigning blame. Have a second engineer take the next slice from your notes. Use [communication](00-strategy/00.01-communication.md) and [leadership and judgment](70-interview-toolkit/70.1-behavioral/INDEX.md) to practice disagreement, feedback, mentoring and incident updates.
+
+**Close the loop.** Compare the result with the baseline. Did successful moves increase while duplicate confirmations, support contacts and cost stayed acceptable? If there is no real usage, label the measurement as a simulation. Revisit [cost](30-architecture/30.3-infra-patterns/05-shipping-and-evolution/30.3.5.03-cost-engineering-finops.md), [retention](30-architecture/30.3-infra-patterns/05-shipping-and-evolution/30.3.5.04-data-retention-archival.md) and [technical debt](30-architecture/30.3-infra-patterns/05-shipping-and-evolution/30.3.5.02-technical-debt.md). Document the result, unresolved uncertainty and which temporary mechanism can now be removed.
+
+### Specialize and prove transfer
+
+Study broadly enough to know when each tool applies. For deeper work, choose a problem you can build and operate through a failure. Revisit the other branches as you encounter their constraints.
+
+| Specialization | Extend the studio | Harder test |
+| ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Real-time systems](60-realtime/60.1-websockets/INDEX.md) | Push live availability to multiple tabs. Compare polling, server-sent events and sockets. | Disconnect a slow reader. Reconnect across a missed cancellation, bound buffered work and reconcile with an authoritative snapshot. |
+| [Mobile](10-frontend/10.8-mobile/INDEX.md) and [animation](10-frontend/10.6-animation/INDEX.md) | Preserve a draft on a low-end device. Make status changes understandable with reduced motion. | Resume after an application update with a queued action, an expired session and a stale timetable. |
+| [GraphQL](20-backend/20.7-graphql/INDEX.md) | Serve a dashboard that joins rooms, bookings and staff. | Bound query work, count database calls, preserve field permissions and support an older client. |
+| [Java](20-backend/20.13-java/INDEX.md) | Implement the same booking contract with another runtime and its own concurrency model. | Run the original contract tests against both implementations. Compare memory, cancellation and behavior under contention. |
+| [AI engineering](20-backend/20.12-ai-engineering/INDEX.md) | Answer policy questions from versioned studio documents. | Evaluate missing, stale and conflicting sources. Check tenant isolation, refusal behavior, latency and cost against a simpler search baseline. |
+
+For depth beyond this product, solve a [different system design case](30-architecture/30.2-system-design/02-case-studies/INDEX.md). For example, move from exclusive reservations to collaborative editing. Identify which ordering, conflict and replay assumptions break. Compare a prototype with the original design under the same evaluation criteria.
+
+### Decide what to study next
+
+Keep one record per capability. Write down the input, prediction, actual result, strongest remaining uncertainty and a link to a test, trace or decision. Return to it after a delay with a changed constraint.
+
+| Current evidence | Next move |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| I can recognize the term. | Draw the mechanism from memory and predict an output. |
+| I can explain a trace. | Implement the smallest useful case without copying the example. |
+| It works with familiar data. | Introduce a race, malformed input, resource limit, interrupted migration or lost reply. Keep the failing test. |
+| It survives the failure. | Compare an alternative under the same workload. Measure the cost and document recovery. |
+| I can defend this design. | Teach it, review someone else's solution and transfer the reasoning to an unfamiliar problem. |
+
+Use the category revision companions to check recall, then the interview banks to practice explanation. [Reference sheets](70-interview-toolkit/70.3-cheatsheets/INDEX.md) help locate a missing detail. Use the [readiness rubric](80-lanes-abroad-full-stack/80.29-topic-brushup-roadmap.md) when preparing for an interview. The practice schedule below is independent of the time it takes to build these skills.
 
 ---
 
@@ -266,7 +381,7 @@ software-developer-bible/
 ├── ROADMAP.md ← you are here
 ├── INDEX.md ← navigation to stacks, lanes, and projects
 ├── 00-strategy/ ← resume · STAR · HR · communication
-├── 10-frontend/ ← JavaScript → TypeScript → React → Next.js (+ forms, animation, html-css, mobile)
+├── 10-frontend/ ← browser and internet → programming → HTML and CSS → JavaScript → TypeScript → React → Next.js (+ forms, animation, mobile)
 ├── 20-backend/ ← 11 sub-stacks:
 │ ├── 20.1-node.js runtime internals
 │ ├── 20.2-nestjs framework

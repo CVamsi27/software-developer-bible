@@ -23,6 +23,8 @@ General importance is independent of your role priority. A specialized mechanism
 
 ## Your study order
 
+Start with [web and computing foundations](../10-frontend/10.0-foundations/INDEX.md) if you cannot yet trace a click from the address bar to a screen update. Use the [full engineering path](../ROADMAP.md#learn-full-stack-engineering) to build and operate a service. The priorities below help you choose what to rehearse for a particular role.
+
 1. **Core language and runtime:** JavaScript execution, values, closures, promises, errors, TypeScript contracts, and Node.js request and resource behavior.
 2. **Product implementation:** React state, identity, effects, and forms; NestJS and HTTP boundaries, PostgreSQL queries and transactions, authorization, tenant isolation, and meaningful testing.
 3. **System design:** requirements and invariants, consistency, caching, queues, retries, idempotency, capacity, overload, and recovery. Practice representative cases rather than memorizing all architectures.

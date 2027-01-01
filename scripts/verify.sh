@@ -357,6 +357,7 @@ node_tests=(
     scripts/roadmap-return.test.cjs
     examples/refund-replay/replay.test.mjs
     examples/ordered-worker/worker.test.mjs
+    examples/first-request/desk.test.mjs
 )
 if python3 scripts/test_gates.py > /dev/null 2>&1 && python3 scripts/test_read_time.py > /dev/null 2>&1 && python3 scripts/test_senior_coverage.py > /dev/null 2>&1 && python3 scripts/test_curriculum_examples.py > /dev/null 2>&1 && node --test "${node_tests[@]}" > /dev/null 2>&1; then
     echo "  PASS"

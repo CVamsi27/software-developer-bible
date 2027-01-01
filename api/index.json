@@ -4,12 +4,12 @@
   "repos/resume-generator",
   "repos/docita"
  ],
- "corpus_digest": "618ae87c236c4a44696946aea6c0d5e671df1873047f5722af495dd05b4b137f",
+ "corpus_digest": "3327d14610b966f0d79644507819343fd306c760eed91b147687f9235606c437",
  "totals": {
-  "chapters": 680,
-  "sections": 46,
+  "chapters": 693,
+  "sections": 47,
   "categories": 13,
-  "read_minutes": 5639
+  "read_minutes": 5702
  },
  "chapters": [
   {
@@ -76,6 +76,199 @@
    "c": "Reference",
    "g": [
     "retrieval-practice",
+    "revision"
+   ],
+   "m": 3
+  },
+  {
+   "p": "10-frontend/10.0-foundations/10.0.01-open-a-web-page.html",
+   "t": "What happens when you open a web page?",
+   "s": "Web and Computing Foundations",
+   "c": "Core",
+   "g": [
+    "DevTools",
+    "URL",
+    "browser",
+    "client and server",
+    "concept",
+    "internet"
+   ],
+   "m": 5
+  },
+  {
+   "p": "10-frontend/10.0-foundations/10.0.02-internet-routing.html",
+   "t": "How the internet delivers a packet",
+   "s": "Web and Computing Foundations",
+   "c": "Core",
+   "g": [
+    "BGP",
+    "IP routing",
+    "NAT",
+    "concept",
+    "latency",
+    "packets",
+    "subnets"
+   ],
+   "m": 5
+  },
+  {
+   "p": "10-frontend/10.0-foundations/10.0.03-http-exchange.html",
+   "t": "Read the conversation behind a page",
+   "s": "Web and Computing Foundations",
+   "c": "Core",
+   "g": [
+    "HTTP",
+    "HTTPS",
+    "QUIC",
+    "TCP",
+    "TLS",
+    "cache validation",
+    "concept"
+   ],
+   "m": 5
+  },
+  {
+   "p": "10-frontend/10.0-foundations/10.0.04-document-lifecycle.html",
+   "t": "Inside a tab, from bytes to a usable page",
+   "s": "Web and Computing Foundations",
+   "c": "Core",
+   "g": [
+    "DOM",
+    "HTML parser",
+    "browser history",
+    "concept",
+    "navigation",
+    "rendering"
+   ],
+   "m": 5
+  },
+  {
+   "p": "10-frontend/10.0-foundations/10.0.05-first-program.html",
+   "t": "Write the rule behind the schedule",
+   "s": "Web and Computing Foundations",
+   "c": "Core",
+   "g": [
+    "JavaScript",
+    "concept",
+    "conditions",
+    "functions",
+    "loops",
+    "programming",
+    "variables"
+   ],
+   "m": 5
+  },
+  {
+   "p": "10-frontend/10.0-foundations/10.0.06-local-development.html",
+   "t": "Run a program you can change and reproduce",
+   "s": "Web and Computing Foundations",
+   "c": "Core",
+   "g": [
+    "Git",
+    "Node.js",
+    "concept",
+    "files",
+    "ports",
+    "terminal",
+    "testing"
+   ],
+   "m": 5
+  },
+  {
+   "p": "10-frontend/10.0-foundations/10.0.07-data-representation.html",
+   "t": "What a value costs in bytes",
+   "s": "Web and Computing Foundations",
+   "c": "Core",
+   "g": [
+    "UTF-8",
+    "Unicode",
+    "binary",
+    "concept",
+    "precision",
+    "time zones"
+   ],
+   "m": 5
+  },
+  {
+   "p": "10-frontend/10.0-foundations/10.0.08-algorithms-and-cost.html",
+   "t": "Choose a data structure by counting work",
+   "s": "Web and Computing Foundations",
+   "c": "Core",
+   "g": [
+    "Big O",
+    "algorithms",
+    "concept",
+    "data structures",
+    "invariants",
+    "sorting"
+   ],
+   "m": 5
+  },
+  {
+   "p": "10-frontend/10.0-foundations/10.0.09-operating-system.html",
+   "t": "Follow a request through the operating system",
+   "s": "Web and Computing Foundations",
+   "c": "Core",
+   "g": [
+    "I/O",
+    "concept",
+    "file descriptors",
+    "operating systems",
+    "processes",
+    "threads",
+    "virtual memory"
+   ],
+   "m": 5
+  },
+  {
+   "p": "10-frontend/10.0-foundations/10.0.10-concurrent-updates.html",
+   "t": "Two buyers and the last place",
+   "s": "Web and Computing Foundations",
+   "c": "Core",
+   "g": [
+    "atomicity",
+    "concept",
+    "concurrency",
+    "deadlock",
+    "race conditions",
+    "transactions"
+   ],
+   "m": 5
+  },
+  {
+   "p": "10-frontend/10.0-foundations/10.0.11-debug-a-request.html",
+   "t": "Diagnose a missing or slow schedule",
+   "s": "Web and Computing Foundations",
+   "c": "Core",
+   "g": [
+    "concept",
+    "debugging",
+    "failure analysis",
+    "network waterfall",
+    "profiling"
+   ],
+   "m": 4
+  },
+  {
+   "p": "10-frontend/10.0-foundations/10.0.12-interview-questions.html",
+   "t": "Web and computing foundations — Interview questions",
+   "s": "Web and Computing Foundations",
+   "c": "Interview",
+   "g": [
+    "browser",
+    "computer science",
+    "debugging",
+    "interview-questions",
+    "networking"
+   ],
+   "m": 5
+  },
+  {
+   "p": "10-frontend/10.0-foundations/REVISION.html",
+   "t": "Web and computing foundations — Revision",
+   "s": "Web and Computing Foundations",
+   "c": "Reference",
+   "g": [
     "revision"
    ],
    "m": 3
@@ -797,7 +990,7 @@
    "g": [
     "concept"
    ],
-   "m": 5
+   "m": 6
   },
   {
    "p": "10-frontend/10.3-react/01-react-internals/REVISION.html",
